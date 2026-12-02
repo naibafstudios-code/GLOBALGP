@@ -1,0 +1,23 @@
+{
+  "name": "globalgp",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/naibafstudios-code/GLOBALGP.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/naibafstudios-code/GLOBALGP/issues"
+  },
+  "homepage": "https://github.com/naibafstudios-code/GLOBALGP#readme",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
+  }
+}
