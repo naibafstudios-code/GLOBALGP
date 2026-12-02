@@ -1,19 +1,31 @@
 ---
 name: prototype-pipeline
-description: "Automatiza el flujo completo de prototipos web de NAIBAF STUDIOS: consulta encuestas pendientes en Neon PostgreSQL, construye cada sitio siguiendo la skill de diseño, publica en Hostinger bajo <slug>.naibaf.fun, verifica HTTPS 200 y marca el estado como 'Ya se hizo' en Neon."
+description: "Automatiza el flujo completo de prototipos web de NAIBAF STUDIOS: detecta encuestas pendientes en Neon PostgreSQL, construye primero un prototipo estático (HTML + CSS + JS) siguiendo las reglas de diseño de skills/design/, publica en Hostinger bajo <slug>.naibaf.fun, verifica HTTPS 200 y marca el estado como 'Ya se hizo' en Neon. Reserva WordPress + Divi + powercode-admin para el despliegue final tras la aprobación del cliente."
 ---
 
-# NAIBAF STUDIOS — Pipeline de Prototipos Web
+# NAIBAF STUDIOS — Pipeline de Prototipos Web (2 Fases)
 
-Usa esta skill cuando el usuario pida revisar sitios web pendientes, construir prototipos desde la base de datos Neon, o publicar prototipos en Hostinger.
+Usa esta skill cuando el usuario (o el watcher automático `scripts/watch-neon.js`) solicite procesar empresas pendientes en Neon PostgreSQL o desplegar prototipos en Hostinger.
+
+## Arquitectura en 2 Fases
+
+- **Fase 1 (Automática — Prototipo Inicial en HTML + CSS + JS puro):**
+  - Ahorra tokens y tiempo al inicio: construye un prototipo estático limpio y rápido en `sites/<slug>/` (`index.html`, CSS, JS e imágenes WebP) aplicando **todas las reglas estéticas, UX, copywriting, Anti-AI y PageSpeed 100** definidas en `skills/design/`.
+  - Se publica automáticamente en `https://<slug>.naibaf.fun` y se marca `prototipo_estado = 'Ya se hizo'` en Neon.
+- **Fase 2 (Post-aprobación del cliente — Despliegue Final en WordPress):**
+  - Solo cuando el cliente aprueba el prototipo y envía sus modificaciones finales, se sigue el flujo completo de WordPress de `skills/design/SKILL.md` (Divi Child, `powercode-admin`, `naibaf-maintenance-mode`, blog SEO, WPvivid y despliegue).
+
+---
 
 ## Requisitos previos
 
-Las credenciales se leen desde `.env` (nunca se suben a git):
+Las credenciales se leen únicamente desde `.env` local (nunca se suben a Git):
 - `DATABASE_URL` (Neon PostgreSQL)
 - `HOSTINGER_API_TOKEN` (Bearer token de `https://developers.hostinger.com`)
 - `HOSTINGER_ORDER_ID=1007116439`
 - `HOSTINGER_BASE_DOMAIN=naibaf.fun`
+
+---
 
 ## Reglas de seguridad obligatorias
 
@@ -29,66 +41,70 @@ Las credenciales se leen desde `.env` (nunca se suben a git):
    - `quinchacolors.naibaf.fun`
 2. **Secretos:** Nunca imprimas ni subas a GitHub el `DATABASE_URL` ni el `HOSTINGER_API_TOKEN`.
 
-## Flujo paso a paso
+---
+
+## Flujo Automático Paso a Paso (Fase 1 — Prototipo Estático HTML/CSS/JS)
 
 ### Paso 1: Revisar encuestas pendientes en Neon
 ```bash
 node scripts/neon.js pending
 ```
-- Si no hay filas con `prototipo_estado = 'No se ha hecho'`, informa al usuario que todo está al día y detente.
-- Para cada encuesta pendiente, obtén el JSON completo de sus respuestas:
+- Si no hay filas con `prototipo_estado = 'No se ha hecho'`, informa que todo está al día y detente.
+- Para cada encuesta pendiente (o el UUID recibido por el watcher), obtén el JSON completo:
 ```bash
 node scripts/neon.js get <UUID>
 ```
 
-### Paso 2: Definir subdominio del prototipo
-Genera el subdominio usando la convención `<slug-empresa>.naibaf.fun` (minúsculas, sin tildes, sin espacios):
+### Paso 2: Definir subdominio y verificar que no exista
 ```bash
 node scripts/hostinger.js slug "<business_name>"
-```
-Verifica primero que ese dominio no exista ya en Hostinger:
-```bash
 node scripts/hostinger.js list
 ```
+Convención: `<slug-empresa>.naibaf.fun` (minúsculas, sin tildes, sin espacios).
 
-### Paso 3: Construir el sitio siguiendo la Skill de Diseño
-- Revisa la skill de diseño en `skills/design/` (si existe en el repositorio) y sigue estrictamente sus reglas de arquitectura, estilo, secciones, tipografía y calidad.
-- Crea el proyecto dentro de `sites/<slug>/`.
-- Usa todos los datos reales de `answers` (nombre del negocio, servicios, colores, contacto, WhatsApp, redes, etc.).
-- Compila el proyecto (`npm run build`) y verifica que exista `index.html` en la carpeta de salida (`dist/`).
+### Paso 3: Leer la Skill de Diseño antes de diseñar
+Consulta obligatoriamente antes de escribir código:
+- `skills/design/SKILL.md` (Reglas de Oro 1–9 y 16)
+- `skills/design/references/01-arquitectura-ux-y-copys.md`
+- `skills/design/references/02-sistema-visual-y-animaciones.md`
+- `skills/design/references/08-rendimiento-accesibilidad-100-pagespeed.md`
 
-### Paso 4: Crear subdominio y publicar en Hostinger
-- **En la nube / REST API (por defecto en este repo):**
-  1. Si el subdominio aún no existe en `node scripts/hostinger.js list`, créalo y espera a que el setup termine en `completed`:
-     ```bash
-     node scripts/hostinger.js create <slug>.naibaf.fun
-     ```
-  2. Despliega la carpeta compilada (`dist/`):
-     ```bash
-     node scripts/hostinger.js deploy-static <slug>.naibaf.fun sites/<slug>/dist
-     ```
-- **En PC local con MCP de Hostinger (`hostinger-hosting`):**
-  Usa `hosting_websites_create` (`order_id: 1007116439`, `domain: "<slug>.naibaf.fun"`), haz polling a `hosting_websites_list-setups` hasta `completed`, y publica con `hosting_deploy`.
+### Paso 4: Construir el prototipo estático en `sites/<slug>/`
+Crea un sitio estático puro (**HTML + CSS + JS**, con `sites/<slug>/index.html` listo para publicar sin paso de compilación pesado) cumpliendo estrictamente:
+- **Identidad propia por nicho** (prohibido clonar plantillas; logotipo tipográfico editorial o monograma SVG minimalista, nunca un cuadro/círculo con ícono genérico).
+- **Cero Pill Badges / Chips / Eyebrow Badges** (`border-radius: 999px` prohibido en etiquetas). Usa `.brand-kicker` tipográfico sin contenedor.
+- **Anti-AI Patterns:** sin gradientes morados/neón, sin repetir 3 cards idénticas en secciones consecutivas, sin emojis como iconografía UI, sin métricas inventadas.
+- **Copywriting sugestivo de alto deseo** basado en los datos reales de `answers` (prohibido escribir literal "Lo veo lo quiero").
+- **Iconografía Font Awesome 6 SVG Inline (Zero-CDN):** sin cargar `cdnjs.cloudflare.com/.../font-awesome`.
+- **Enlaces vivos:** teléfono `tel:+...` con botón copiar al portapapeles (`.brand-copy-btn` con feedback "¡Copiado!"), `mailto:`, dirección con enlace a Google Maps y botón flotante de WhatsApp.
+- **PageSpeed 100 & Accesibilidad 100:** CSS minificado/inline, fuentes asíncronas, imágenes WebP optimizadas (`width`/`height`, `fetchpriority="high"` solo en Hero LCP, `loading="lazy"` below-the-fold), contraste WCAG AA >= 4.5:1, orden secuencial de encabezados y archivo `/llms.txt` en la raíz del sitio.
 
-### Paso 5: Verificación final obligatoria
+### Paso 5: Crear subdominio y publicar en Hostinger
+1. Si `<slug>.naibaf.fun` aún no existe:
+   ```bash
+   node scripts/hostinger.js create <slug>.naibaf.fun
+   ```
+   *(El script hace polling automático hasta que `status` sea `completed`.)*
+2. Despliega la carpeta estática:
+   ```bash
+   node scripts/hostinger.js deploy-static <slug>.naibaf.fun sites/<slug>
+   ```
+
+### Paso 6: Verificación final obligatoria
 ```bash
 node scripts/hostinger.js verify <slug>.naibaf.fun
 ```
-Confirma:
-1. `https://<slug>.naibaf.fun` responde **HTTP 200**.
-2. Certificado SSL válido (sin errores).
-3. Ningún otro sitio de la cuenta fue afectado.
+Confirma HTTP 200, certificado SSL válido y que ningún otro sitio existente fue afectado.
 
-### Paso 6: Actualizar estado en Neon
-Solo después de verificar que el sitio está en vivo con HTTP 200:
+### Paso 7: Actualizar estado en Neon
+Solo después de verificar que el sitio responde HTTP 200:
 ```bash
 node scripts/neon.js done <UUID> https://<slug>.naibaf.fun
 ```
-*(Si la columna `prototipo_url` existe en la tabla, también guardará la URL; de lo contrario, actualizará `prototipo_estado = 'Ya se hizo'`.)*
 
-### Paso 7: Reporte final al usuario
-Entrega por cada sitio procesado:
-- Empresa y UUID de la encuesta
+### Paso 8: Reporte final
+Entrega:
+- Empresa y UUID
 - URL final en vivo (`https://<slug>.naibaf.fun`)
-- Tipo de despliegue (`Static` / `Node.js`)
-- Confirmación de actualización en Neon (`Ya se hizo`) y de que ningún sitio existente fue afectado.
+- Tipo de despliegue (`Static — HTML/CSS/JS`)
+- Confirmación de actualización en Neon (`Ya se hizo`) y confirmación de que ningún otro sitio de la cuenta fue afectado.

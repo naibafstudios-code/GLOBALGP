@@ -4,7 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "neon:list": "node scripts/neon.js list",
+    "neon:pending": "node scripts/neon.js pending",
+    "hostinger:list": "node scripts/hostinger.js list",
+    "watch:dry": "node scripts/watch-neon.js --once --dry-run",
+    "watch:sidecar": "TRIGGER_MODE=agentapi node scripts/watch-neon.js",
+    "watch:vps": "TRIGGER_MODE=agy node scripts/watch-neon.js"
   },
   "repository": {
     "type": "git",

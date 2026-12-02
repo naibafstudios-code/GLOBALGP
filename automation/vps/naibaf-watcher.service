@@ -1,0 +1,18 @@
+[Unit]
+Description=NAIBAF STUDIOS Neon Prototype Watcher (Antigravity CLI Headless)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/GLOBALGP
+Environment=TRIGGER_MODE=agy
+Environment=POLL_INTERVAL_MS=30000
+Environment=REPO_DIR=/home/ubuntu/GLOBALGP
+ExecStart=/usr/bin/node /home/ubuntu/GLOBALGP/scripts/watch-neon.js
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

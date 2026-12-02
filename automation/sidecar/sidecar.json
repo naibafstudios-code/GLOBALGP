@@ -1,0 +1,12 @@
+{
+  "display_name": "NAIBAF Neon Prototype Watcher",
+  "description": "Monitorea Neon PostgreSQL cada 30 segundos y dispara automáticamente una conversación nueva de Antigravity apenas entra una empresa pendiente.",
+  "command": "node",
+  "args": ["<RUTA_ABSOLUTA_A_GLOBALGP>/scripts/watch-neon.js"],
+  "restart_policy": "always",
+  "env": {
+    "TRIGGER_MODE": "agentapi",
+    "POLL_INTERVAL_MS": "30000",
+    "REPO_DIR": "<RUTA_ABSOLUTA_A_GLOBALGP>"
+  }
+}
