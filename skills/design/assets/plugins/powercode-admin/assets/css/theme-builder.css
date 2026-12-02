@@ -1,0 +1,422 @@
+/**
+ * POWERCode Admin - Settings Page & Theme Builder Stylesheet
+ *
+ * @package POWERCode_Admin
+ * @version 3.0.0
+ */
+
+.powercode-settings-wrap {
+  max-width: 1100px;
+  margin: 20px auto 40px auto;
+}
+
+/* Header */
+.powercode-settings-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border-default);
+  border-radius: var(--pc-radius-xl);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--pc-shadow-sm);
+}
+
+.powercode-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.powercode-header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.powercode-header-logo {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: var(--pc-radius-lg);
+  background: var(--pc-color-primary);
+  border: 1px solid var(--pc-color-accent, #C9A45C);
+  color: var(--pc-color-accent, #C9A45C);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 4px 12px rgba(var(--pc-color-primary-rgb), 0.35);
+}
+
+.powercode-header-left h1 {
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  margin: 0 !important;
+  color: var(--pc-text-heading) !important;
+  line-height: 1.2 !important;
+}
+
+.powercode-header-left h1 span {
+  color: var(--pc-color-primary);
+}
+
+.powercode-header-left p {
+  margin: 4px 0 0 0 !important;
+  font-size: 13px !important;
+  color: var(--pc-text-muted) !important;
+}
+
+.powercode-version-badge {
+  background: var(--pc-color-primary-subtle);
+  color: var(--pc-color-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--pc-radius-full);
+}
+
+/* Tabs Navigation */
+.powercode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  border-bottom: 2px solid var(--pc-border-default);
+  margin-bottom: 24px;
+  overflow-x: visible;
+}
+
+.powercode-tab-btn {
+  background: none;
+  border: none;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: var(--pc-transition-fast);
+}
+
+.powercode-tab-btn:hover {
+  color: var(--pc-text-heading);
+}
+
+.powercode-tab-btn.active {
+  color: var(--pc-color-primary);
+  border-bottom-color: var(--pc-color-primary);
+}
+
+/* Tab Content */
+.powercode-tab-content {
+  display: none;
+}
+
+.powercode-tab-content.active {
+  display: block;
+}
+
+/* Sections */
+.powercode-section {
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border-default);
+  border-radius: var(--pc-radius-xl);
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: var(--pc-shadow-sm);
+}
+
+.powercode-section h2 {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--pc-text-heading) !important;
+  margin: 0 0 4px 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.powercode-section-desc {
+  color: var(--pc-text-muted) !important;
+  font-size: 13px !important;
+  margin: 0 0 20px 0 !important;
+}
+
+/* Presets Grid */
+.powercode-presets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.powercode-preset-card {
+  border: 2px solid var(--pc-border-default);
+  border-radius: var(--pc-radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--pc-bg-surface);
+  transition: var(--pc-transition-fast);
+}
+
+.powercode-preset-card:hover {
+  border-color: var(--pc-color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--pc-shadow-md);
+}
+
+.preset-preview-box {
+  height: 90px;
+  display: flex;
+  background: #f1f5f9;
+}
+
+.preset-preview-sidebar {
+  width: 45px;
+  height: 100%;
+}
+
+.preset-preview-main {
+  flex: 1;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.preset-preview-topbar {
+  height: 12px;
+  border-radius: 3px;
+}
+
+.preset-preview-content {
+  flex: 1;
+  border-radius: 4px;
+}
+
+.powercode-preset-info {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-top: 1px solid var(--pc-border-default);
+}
+
+.preset-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.preset-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pc-text-heading);
+}
+
+/* Colors Grid */
+.powercode-color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.powercode-color-field-wrap {
+  background: var(--pc-bg-hover);
+  border: 1px solid var(--pc-border-default);
+  border-radius: var(--pc-radius-md);
+  padding: 14px;
+}
+
+.powercode-color-field-wrap label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pc-text-heading);
+  margin-bottom: 8px;
+}
+
+.color-picker-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.powercode-color-picker {
+  -webkit-appearance: none;
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--pc-radius-sm);
+  cursor: pointer;
+  background: transparent;
+}
+
+.powercode-color-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.powercode-color-picker::-webkit-color-swatch {
+  border: 1px solid var(--pc-border-default);
+  border-radius: var(--pc-radius-sm);
+}
+
+.powercode-hex-input {
+  width: 90px !important;
+  font-family: var(--pc-font-mono) !important;
+  text-transform: uppercase !important;
+  font-size: 12px !important;
+  text-align: center !important;
+}
+
+.powercode-subpanel {
+  border-left: 4px solid var(--pc-color-primary) !important;
+  margin-bottom: 20px !important;
+  transition: var(--pc-transition-fast);
+}
+
+.powercode-subpanel:hover {
+  border-left-color: var(--pc-color-accent) !important;
+}
+
+.powercode-color-desc {
+  font-size: 11px;
+  color: var(--pc-text-muted);
+  display: block;
+  margin-top: 6px;
+  line-height: 1.35;
+}
+
+/* Roles Matrix Table */
+.powercode-roles-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.powercode-role-tab {
+  background: var(--pc-bg-hover);
+  border: 1px solid var(--pc-border-default);
+  border-radius: var(--pc-radius-md);
+  padding: 8px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--pc-text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--pc-transition-fast);
+}
+
+.powercode-role-tab.active {
+  background: var(--pc-color-primary);
+  border-color: var(--pc-color-primary);
+  color: #ffffff;
+}
+
+.powercode-role-panel {
+  display: none;
+}
+
+.powercode-role-panel.active {
+  display: block;
+}
+
+.powercode-matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border-default);
+  border-radius: var(--pc-radius-lg);
+  overflow: hidden;
+}
+
+.powercode-matrix-table th {
+  background: var(--pc-bg-hover);
+  padding: 12px 16px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--pc-text-heading);
+  text-align: center;
+  border-bottom: 1px solid var(--pc-border-default);
+}
+
+.powercode-matrix-table th.col-section {
+  text-align: left;
+  width: 35%;
+}
+
+.powercode-matrix-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--pc-border-subtle);
+  text-align: center;
+}
+
+.powercode-matrix-table td.cell-section {
+  text-align: left;
+  font-weight: 600;
+  color: var(--pc-text-heading);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.powercode-matrix-table td.cell-section i {
+  color: var(--pc-color-primary);
+  width: 16px;
+}
+
+.powercode-na-dash {
+  color: var(--pc-text-faint);
+}
+
+.powercode-roles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+/* Botones principales de la suite */
+.powercode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 9px 18px;
+  border-radius: var(--pc-radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: var(--pc-transition-fast);
+}
+
+.powercode-btn-primary {
+  background: var(--pc-color-primary);
+  color: #ffffff;
+  border-color: var(--pc-color-primary);
+}
+
+.powercode-btn-primary:hover {
+  background: var(--pc-color-primary-hover);
+}
+
+.powercode-btn-secondary {
+  background: var(--pc-bg-surface);
+  color: var(--pc-text-body);
+  border-color: var(--pc-border-default);
+}
+
+.powercode-btn-secondary:hover {
+  background: var(--pc-bg-hover);
+}

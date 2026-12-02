@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maqueta Visual Interactiva — {{BRAND_NAME}} | NAIBAF STUDIOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-primary: {{COLOR_PRIMARY}};       /* Color dominante de marca */
+      --color-primary-dark: {{COLOR_PRIMARY_DARK}};
+      --color-secondary: {{COLOR_SECONDARY}};   /* Color de soporte */
+      --color-accent: {{COLOR_ACCENT}};         /* Color de llamado a la acción */
+      --color-dark: #0f172a;
+      --color-light: #f8fafc;
+      --color-surface: #ffffff;
+      --color-muted: #64748b;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --shadow-soft: 0 10px 30px -10px rgba(0,0,0,0.08);
+      --shadow-hover: 0 20px 40px -15px rgba(0,0,0,0.15);
+      --font-heading: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-light);
+      color: var(--color-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* BARRA SUPERIOR DE APROBACIÓN PREVIA NAIBAF STUDIOS */
+    .approval-bar {
+      background: #090d16;
+      color: #e2e8f0;
+      padding: 12px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 100000;
+      border-bottom: 2px solid var(--color-primary);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+    .approval-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .status-badge {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .approval-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .btn-approve {
+      background: #22c55e;
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-approve:hover { background: #16a34a; transform: translateY(-1px); }
+    .btn-feedback {
+      background: rgba(255,255,255,0.1);
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-feedback:hover { background: rgba(255,255,255,0.2); }
+
+    /* PALETA FLOTANTE DE INSPECCIÓN */
+    .palette-drawer {
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 10px 20px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .color-swatch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .swatch-circle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #ffffff;
+    }
+
+    /* HEADER Y MENÚ */
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 57px;
+      z-index: 99999;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-logo {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--color-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-logo span { color: var(--color-primary); }
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 32px;
+      align-items: center;
+    }
+    nav a {
+      text-decoration: none;
+      color: var(--color-dark);
+      font-weight: 600;
+      font-size: 15px;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--color-primary); }
+    .header-cta {
+      background: var(--color-accent);
+      color: #ffffff;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      transition: all 0.2s;
+    }
+    .header-cta:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+
+    /* HERO SECTION — EFECTO DESEO Y SUGESTIÓN INMEDIATA */
+    .hero {
+      padding: 90px 5% 80px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 60px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,0,0,0.04);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 52px;
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--color-dark);
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 19px;
+      color: var(--color-muted);
+      margin-bottom: 36px;
+      max-width: 540px;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+    .btn-main {
+      background: var(--color-accent);
+      color: #ffffff;
+      padding: 16px 36px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2);
+      transition: all 0.2s;
+    }
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(0,0,0,0.3); }
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--color-dark);
+      border: 1px solid #cbd5e1;
+      padding: 16px 28px;
+      border-radius: var(--radius-sm);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover { background: #f8fafc; border-color: #94a3b8; }
+    
+    .social-proof-strip {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
+    }
+    .stars { color: #f59e0b; font-size: 18px; }
+    .proof-text { font-size: 14px; font-weight: 600; color: #475569; }
+
+    .hero-card-preview {
+      background: var(--color-surface);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-hover);
+      border: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+    }
+    .hero-card-img {
+      width: 100%;
+      height: 380px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #64748b;
+      position: relative;
+      overflow: hidden;
+    }
+    .floating-card-badge {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      right: 24px;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* SECCIÓN DE SERVICIOS / VALOR */
+    .services-section {
+      padding: 100px 5%;
+      background: #ffffff;
+    }
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 60px;
+    }
+    .section-tag {
+      font-weight: 800;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--color-primary);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-header h2 {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-card {
+      background: var(--color-light);
+      padding: 40px 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid #e2e8f0;
+      transition: all 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-primary);
+    }
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(0,0,0,0.04);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 24px;
+      color: var(--color-primary);
+    }
+    .service-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+    .service-card p { color: var(--color-muted); font-size: 15px; margin-bottom: 20px; line-height: 1.6; }
+    .service-link {
+      font-weight: 700;
+      color: var(--color-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* FOOTER DE CONVERSIÓN CON COPIADO RÁPIDO */
+    footer {
+      background: #090d16;
+      color: #94a3b8;
+      padding: 80px 5% 40px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto 60px;
+    }
+    .footer-brand h4 { color: #ffffff; font-size: 22px; font-weight: 800; margin-bottom: 16px; }
+    .footer-col h5 { color: #ffffff; font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 12px; }
+    .footer-links a { color: #94a3b8; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: #ffffff; }
+
+    /* INTERACTIVE CONTACT WIDGET */
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .contact-btn {
+      color: #f1f5f9;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+    .copy-pill {
+      background: rgba(255,255,255,0.1);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .copy-pill:hover { background: #38bdf8; color: #0f172a; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 30px;
+      text-align: center;
+      font-size: 14px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* MODAL DE CONFIRMACIÓN */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      z-index: 200000;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: #ffffff;
+      padding: 40px;
+      border-radius: var(--radius-md);
+      max-width: 520px;
+      width: 90%;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .modal-content h3 { font-size: 24px; font-weight: 800; margin-bottom: 12px; color: var(--color-dark); }
+    .modal-content p { color: var(--color-muted); margin-bottom: 24px; }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DE APROBACIÓN DE MAQUETA PREVIA -->
+  <div class="approval-bar">
+    <div class="approval-left">
+      <span class="status-badge">Fase 1: Maqueta Visual Interactiva</span>
+      <strong>{{BRAND_NAME}}</strong> &mdash; <span>Revisión visual antes de ensamblado en WordPress</span>
+    </div>
+    <div class="approval-actions">
+      <button class="btn-feedback" onclick="copyFeedbackPrompt()">Copiar Prompt de Cambios</button>
+      <button class="btn-approve" onclick="openApprovalModal()">¡Listo, armémoslo en WordPress!</button>
+    </div>
+  </div>
+
+  <!-- PALETA DE COLORES DE LA MARCA -->
+  <div class="palette-drawer">
+    <span>Paleta Asignada:</span>
+    <div class="color-swatch"><span class="swatch-circle" style="background: var(--color-primary);"></span> Primario</div>
+    <div class="color-swatch"><span class="swatch-circle" style="background: var(--color-secondary);"></span> Secundario</div>
+    <div class="color-swatch"><span class="swatch-circle" style="background: var(--color-accent);"></span> Acento CTA</div>
+    <div class="color-swatch"><span class="swatch-circle" style="background: var(--color-dark);"></span> Fondo Oscuro</div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <a href="#inicio" class="brand-logo">{{BRAND_LOGO_TEXT}} <span>.</span></a>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#testimonios">Opiniones</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <a href="#contacto" class="header-cta">{{HEADER_CTA_TEXT}}</a>
+  </header>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div>
+      <div class="hero-badge">★ {{HERO_BADGE_TEXT}}</div>
+      <h1>{{HERO_TITLE_PART1}} <span>{{HERO_TITLE_ACCENT}}</span> {{HERO_TITLE_PART2}}</h1>
+      <p>{{HERO_SUBTITLE}}</p>
+      <div class="hero-actions">
+        <a href="#contacto" class="btn-main">{{HERO_CTA_PRIMARY}}</a>
+        <a href="#servicios" class="btn-secondary">{{HERO_CTA_SECONDARY}}</a>
+      </div>
+      <div class="social-proof-strip">
+        <div class="stars">★★★★★</div>
+        <div class="proof-text"><strong>4.9 / 5.0</strong> en Google Reviews (+{{REVIEWS_COUNT}} clientes satisfechos)</div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card-preview">
+        <div class="hero-card-img">
+          <span>Vista Previa Fotográfica / Video</span>
+        </div>
+        <div class="floating-card-badge">
+          <div>
+            <div style="font-size: 13px; font-weight: 700; color: #0f172a;">{{CARD_BADGE_TITLE}}</div>
+            <div style="font-size: 12px; color: #64748b;">{{CARD_BADGE_SUB}}</div>
+          </div>
+          <span style="background: #22c55e; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;">VERIFICADO</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios" class="services-section">
+    <div class="section-header">
+      <span class="section-tag">Nuestras Soluciones</span>
+      <h2>Servicios Diseñados para Garantizar Resultados</h2>
+      <p style="color: #64748b;">Cada propuesta responde con exactitud a lo que buscas, eliminando dudas y facilitando tu decisión hoy mismo.</p>
+    </div>
+    <div class="services-grid">
+      {{SERVICES_CARDS_HTML}}
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contacto">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h4>{{BRAND_NAME}}</h4>
+        <p style="line-height: 1.6; margin-bottom: 20px;">Transformando necesidades en resultados tangibles con el más alto estándar de calidad, cercanía y cumplimiento.</p>
+        <div style="font-size: 13px; color: #64748b;">Arquitectura web optimizada por NAIBAF STUDIOS.</div>
+      </div>
+      <div class="footer-col">
+        <h5>Navegación</h5>
+        <ul class="footer-links">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#experiencia">Trayectoria</a></li>
+          <li><a href="#contacto">Agendar Cita / Cotizar</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Normativa Legal</h5>
+        <ul class="footer-links">
+          <li><a href="#">Política de Tratamiento de Datos</a></li>
+          <li><a href="#">Términos y Condiciones</a></li>
+          <li><a href="#">Aviso de Cookies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Contacto Directo</h5>
+        <div class="contact-item">
+          <a href="tel:{{PHONE_CLEAN}}" class="contact-btn">📞 {{PHONE}}</a>
+          <button class="copy-pill" onclick="copyToClipboard('{{PHONE}}', this)">Copiar</button>
+        </div>
+        <div class="contact-item">
+          <a href="mailto:{{EMAIL}}" class="contact-btn">✉ {{EMAIL}}</a>
+        </div>
+        <div class="contact-item">
+          <a href="https://maps.google.com/?q={{ADDRESS_ENCODED}}" target="_blank" rel="noopener" class="contact-btn">📍 {{ADDRESS}}</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 {{BRAND_NAME}}. Todos los derechos reservados.
+    </div>
+  </footer>
+
+  <!-- MODAL DE APROBACIÓN -->
+  <div id="approvalModal" class="modal-overlay">
+    <div class="modal-content">
+      <h3>¡Maqueta Aprobada!</h3>
+      <p>Copia el siguiente mensaje y envíalo en el chat de tu agente para que ensamble WordPress de inmediato con estos mismos colores, estructura y copys:</p>
+      <div style="background: #f1f5f9; padding: 14px; border-radius: 8px; font-family: monospace; font-size: 13px; margin-bottom: 20px; color: #0f172a;" id="approvalText">
+        Listo, la maqueta visual de {{BRAND_NAME}} me gustó. Armémoslo en WordPress respetando esta paleta, estructura y enlaces de contacto.
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 12px;">
+        <button class="btn-feedback" onclick="closeApprovalModal()">Volver</button>
+        <button class="btn-approve" onclick="copyApprovalText()">Copiar y Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyToClipboard(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = btn.innerText;
+        btn.innerText = "¡Copiado!";
+        btn.style.background = "#22c55e";
+        btn.style.color = "#ffffff";
+        setTimeout(() => {
+          btn.innerText = originalText;
+          btn.style.background = "";
+          btn.style.color = "";
+        }, 2000);
+      });
+    }
+
+    function openApprovalModal() {
+      document.getElementById('approvalModal').style.display = 'flex';
+    }
+
+    function closeApprovalModal() {
+      document.getElementById('approvalModal').style.display = 'none';
+    }
+
+    function copyApprovalText() {
+      const text = document.getElementById('approvalText').innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Mensaje copiado al portapapeles. Pégalo en el chat con tu agente.");
+        closeApprovalModal();
+      });
+    }
+
+    function copyFeedbackPrompt() {
+      const prompt = "Revisé la maqueta visual y me gustaría hacer los siguientes ajustes antes de pasarlo a WordPress:\n1. Colores:\n2. Tipografía:\n3. Títulos / Copys:\n4. Secciones:";
+      navigator.clipboard.writeText(prompt).then(() => {
+        alert("Prompt de feedback copiado. Pégalo en el chat detallando los cambios deseados.");
+      });
+    }
+  </script>
+</body>
+</html>

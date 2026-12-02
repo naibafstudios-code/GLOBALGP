@@ -1,0 +1,462 @@
+/**
+ * POWERCode Admin - Frontend Top Toolbar / Admin Bar (#wpadminbar)
+ * High-Contrast Modern Dark Toolbar with Coherent Design Tokens
+ */
+
+/* Container and Base Heights */
+#wpadminbar {
+  background-color: var(--pc-topbar-bg, var(--naibaf-topbar-bg, #0A0A0A)) !important;
+  border-bottom: 1px solid var(--pc-topbar-border, rgba(255, 255, 255, 0.08)) !important;
+  color: var(--pc-topbar-text, #f1f5f9) !important;
+  font-family: var(--pc-font-family, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+  height: var(--pc-topbar-height, 42px) !important;
+  min-height: var(--pc-topbar-height, 42px) !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2) !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  z-index: 99990 !important;
+}
+
+#wpadminbar,
+#wpadminbar * {
+  white-space: nowrap !important;
+}
+
+/* Adjust Body Margin */
+html.wp-toolbar {
+  padding-top: var(--pc-topbar-height, 42px) !important;
+}
+
+/* Quicklinks Split: Left Menu vs Right Secondary Menu */
+#wpadminbar .quicklinks {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+}
+
+/* Left-side items */
+#wpadminbar #wp-admin-bar-root-default,
+#wpadminbar .quicklinks > ul:not(.ab-top-secondary) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Right-side items */
+#wpadminbar #wp-admin-bar-top-secondary,
+#wpadminbar .quicklinks > ul.ab-top-secondary {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  gap: 8px !important;
+  height: 100% !important;
+  overflow: visible !important;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+}
+
+#wpadminbar #wp-admin-bar-root-default > li,
+#wpadminbar #wp-admin-bar-top-secondary > li,
+#wpadminbar .quicklinks > ul > li {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  height: 100% !important;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+/* Hide Default WordPress Logo and Duplicate Search Nodes */
+#wpadminbar .quicklinks > ul > li#wp-admin-bar-wp-logo,
+#wpadminbar .quicklinks > ul > li#wp-admin-bar-search,
+#wpadminbar .quicklinks > ul > li.admin-bar-search,
+#wpadminbar .ab-search {
+  display: none !important;
+}
+
+/* Top Toolbar Main Links & Text Elements */
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item,
+#wpadminbar .ab-label,
+#wpadminbar .display-name,
+#wpadminbar .ab-item span {
+  color: var(--pc-topbar-text, #f1f5f9) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+#wpadminbar .ab-item,
+#wpadminbar a.ab-item {
+  height: 28px !important;
+  line-height: 28px !important;
+  padding: 0 8px !important;
+  border-radius: var(--pc-radius-sm, 6px) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  transition: var(--pc-transition-fast, all 0.12s ease) !important;
+  background: transparent !important;
+  border: none !important;
+  box-sizing: border-box !important;
+}
+
+#wpadminbar li:hover > .ab-item,
+#wpadminbar li.hover > .ab-item,
+#wpadminbar li a.ab-item:focus {
+  background-color: var(--pc-topbar-hover, rgba(255, 255, 255, 0.1)) !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+
+#wpadminbar li:hover > .ab-item .display-name,
+#wpadminbar li:hover > .ab-item .ab-label,
+#wpadminbar li:hover > .ab-item span {
+  color: #ffffff !important;
+}
+
+/* Site Name in Toolbar */
+#wp-admin-bar-site-name > a.ab-item {
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  font-size: 13px !important;
+}
+
+#wp-admin-bar-site-name > a.ab-item:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* Icons in Toolbar */
+#wpadminbar .ab-icon,
+#wpadminbar .ab-icon::before {
+  color: var(--pc-topbar-text, #cbd5e1) !important;
+  font-size: 14px !important;
+  line-height: 1 !important;
+  transition: var(--pc-transition-fast, all 0.12s ease) !important;
+}
+
+#wpadminbar li:hover .ab-icon::before {
+  color: var(--pc-color-accent, #C9A45C) !important;
+}
+
+/* ==========================================================================
+   COMMAND PALETTE (CTRL+K), NOTICES BELL & THEME TOGGLE
+   ========================================================================== */
+#wp-admin-bar-powercode-search-trigger > a.ab-item,
+#wp-admin-bar-naibaf-search-trigger > a.ab-item,
+#wpadminbar .powercode-toolbar-search-node > a.ab-item,
+#wpadminbar .naibaf-toolbar-search-node > a.ab-item {
+  padding: 0 2px !important;
+  background: transparent !important;
+  border: none !important;
+  height: auto !important;
+  line-height: normal !important;
+}
+
+#wp-admin-bar-powercode-search-trigger > a.ab-item::before,
+#wp-admin-bar-powercode-search-trigger > a.ab-item::after,
+#wp-admin-bar-naibaf-search-trigger > a.ab-item::before,
+#wp-admin-bar-naibaf-search-trigger > a.ab-item::after {
+  display: none !important;
+}
+
+.powercode-search-pill,
+.naibaf-search-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  border-radius: var(--pc-radius-full, 9999px) !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  color: var(--pc-topbar-text, #f1f5f9) !important;
+  height: 26px !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
+  transition: var(--pc-transition-fast, all 0.12s ease) !important;
+  cursor: pointer !important;
+  user-select: none !important;
+}
+
+.powercode-search-pill svg,
+.naibaf-search-pill svg {
+  color: var(--pc-color-accent, #C9A45C) !important;
+  flex-shrink: 0 !important;
+}
+
+.powercode-search-pill span,
+.naibaf-search-pill span {
+  color: var(--pc-topbar-text, #f1f5f9) !important;
+  font-weight: 500 !important;
+  font-size: 12px !important;
+  line-height: 1 !important;
+}
+
+.powercode-search-pill kbd,
+.naibaf-search-pill kbd {
+  background: rgba(0, 0, 0, 0.35) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 4px !important;
+  padding: 2px 5px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  font-family: var(--pc-font-mono, ui-monospace, "SF Mono", monospace) !important;
+  color: var(--pc-topbar-text, #f1f5f9) !important;
+  line-height: 1.1 !important;
+  height: auto !important;
+  box-shadow: none !important;
+  letter-spacing: 0.3px !important;
+}
+
+.powercode-search-pill:hover,
+.naibaf-search-pill:hover,
+#wp-admin-bar-powercode-search-trigger:hover .powercode-search-pill,
+#wp-admin-bar-naibaf-search-trigger:hover .naibaf-search-pill {
+  background: rgba(255, 255, 255, 0.16) !important;
+  border-color: var(--pc-color-accent, #C9A45C) !important;
+  color: #ffffff !important;
+}
+
+.powercode-search-pill:hover span,
+.naibaf-search-pill:hover span,
+.powercode-search-pill:hover svg,
+.naibaf-search-pill:hover svg {
+  color: #ffffff !important;
+}
+
+.powercode-notice-trigger-btn,
+.powercode-theme-toggle-btn {
+  color: var(--pc-topbar-text, #f1f5f9) !important;
+}
+
+.powercode-notice-trigger-btn:hover,
+.powercode-theme-toggle-btn:hover {
+  color: var(--pc-color-accent, #C9A45C) !important;
+}
+
+/* User Account Profile in Top Right */
+#wp-admin-bar-my-account > a.ab-item {
+  padding: 0 8px !important;
+  color: var(--pc-topbar-text, #f1f5f9) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+#wpadminbar #wp-admin-bar-my-account .avatar {
+  border-radius: var(--pc-radius-full, 9999px) !important;
+  border: 1.5px solid var(--pc-color-accent, rgba(255, 255, 255, 0.25)) !important;
+  margin-right: 2px !important;
+  width: 22px !important;
+  height: 22px !important;
+}
+
+/* ==========================================================================
+   DROPDOWN SUBMENUS IN TOOLBAR
+   ========================================================================== */
+#wpadminbar .menupop .ab-sub-wrapper {
+  background-color: var(--pc-topbar-bg, #0A0A0A) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: var(--pc-radius-md, 8px) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5) !important;
+  padding: 6px !important;
+  top: 100% !important;
+  margin-top: 0 !important;
+  min-width: 170px !important;
+}
+
+#wpadminbar #wp-admin-bar-user-actions > li {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+#wpadminbar #wp-admin-bar-user-info {
+  margin: 0 0 6px 0 !important;
+  padding: 0 !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+#wpadminbar #wp-admin-bar-user-info > a.ab-item {
+  position: relative !important;
+  display: block !important;
+  height: auto !important;
+  min-height: 54px !important;
+  line-height: 1.35 !important;
+  padding: 6px 10px 8px 60px !important;
+}
+
+#wpadminbar #wp-admin-bar-user-info img.avatar {
+  position: absolute !important;
+  left: 8px !important;
+  top: 6px !important;
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 9999px !important;
+  border: 1.5px solid var(--pc-color-accent, #C9A45C) !important;
+  margin: 0 !important;
+}
+
+#wpadminbar .menupop ul.ab-submenu {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#wpadminbar .menupop li {
+  margin: 1px 0 !important;
+  padding: 0 !important;
+}
+
+#wpadminbar .menupop .ab-sub-wrapper .ab-item,
+#wpadminbar .menupop .ab-sub-wrapper a.ab-item,
+#wpadminbar .menupop .ab-sub-wrapper span.ab-item {
+  color: var(--pc-topbar-text, #f1f5f9) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  padding: 0 10px !important;
+  border-radius: var(--pc-radius-xs, 4px) !important;
+  display: flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+  transition: var(--pc-transition-fast, all 0.12s ease) !important;
+  background: transparent !important;
+}
+
+#wpadminbar .menupop .ab-sub-wrapper li:hover > .ab-item,
+#wpadminbar .menupop .ab-sub-wrapper li a.ab-item:hover,
+#wpadminbar .menupop .ab-sub-wrapper li a.ab-item:focus {
+  background-color: rgba(201, 164, 92, 0.2) !important;
+  color: #ffffff !important;
+}
+
+/* User Info Card inside Toolbar Popup */
+#wpadminbar #wp-admin-bar-user-info .display-name {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+}
+
+#wpadminbar #wp-admin-bar-user-info .username {
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+}
+
+#wpadminbar #wp-admin-bar-user-info:hover .display-name,
+#wpadminbar #wp-admin-bar-user-info:hover .username {
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   RESPONSIVE SINGLE-ROW ENFORCEMENT
+   ========================================================================== */
+@media (max-width: 1100px) {
+  #wpadminbar .quicklinks > ul > li#wp-admin-bar-rank-math,
+  #wpadminbar .quicklinks > ul > li#wp-admin-bar-new-content,
+  #wpadminbar .quicklinks > ul > li#wp-admin-bar-edit,
+  #wpadminbar .quicklinks > ul > li#wp-admin-bar-customize,
+  #wpadminbar .quicklinks > ul > li#wp-admin-bar-command-palette,
+  #wpadminbar .quicklinks > ul > li#wp-admin-bar-llar-root {
+    display: none !important;
+  }
+
+  #wpadminbar .powercode-search-pill kbd,
+  #wpadminbar .naibaf-search-pill kbd {
+    display: none !important;
+  }
+}
+
+@media (max-width: 782px) {
+  html #wpadminbar {
+    height: var(--pc-topbar-height, 42px) !important;
+    min-height: var(--pc-topbar-height, 42px) !important;
+  }
+
+  html.wp-toolbar {
+    padding-top: var(--pc-topbar-height, 42px) !important;
+  }
+
+  #wpadminbar .quicklinks {
+    padding: 0 8px !important;
+  }
+
+  #wpadminbar .quicklinks > ul > li > a,
+  #wpadminbar .quicklinks .ab-empty-item {
+    height: 28px !important;
+    line-height: 28px !important;
+    padding: 0 6px !important;
+  }
+
+  #wpadminbar .ab-icon {
+    width: auto !important;
+    height: auto !important;
+    font-size: 16px !important;
+  }
+
+  #wpadminbar #wp-admin-bar-site-name > a.ab-item {
+    width: auto !important;
+    text-indent: 0 !important;
+    font-size: 0 !important;
+    padding: 0 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  #wpadminbar #wp-admin-bar-site-name > a.ab-item img.site-icon {
+    position: static !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px !important;
+    max-width: 22px !important;
+    max-height: 22px !important;
+    margin: 0 !important;
+    display: block !important;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  #wpadminbar #wp-admin-bar-my-account > a.ab-item {
+    width: auto !important;
+    text-indent: 0 !important;
+    font-size: 0 !important;
+    padding: 0 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  #wpadminbar #wp-admin-bar-my-account .display-name {
+    display: none !important;
+  }
+
+  #wpadminbar .quicklinks li#wp-admin-bar-my-account.with-avatar > a.ab-item img.avatar {
+    position: static !important;
+    margin: 0 !important;
+    width: 24px !important;
+    height: 24px !important;
+    top: auto !important;
+    right: auto !important;
+  }
+
+  #wpadminbar .menupop li:hover > .ab-sub-wrapper,
+  #wpadminbar .menupop li.hover > .ab-sub-wrapper {
+    margin-top: 0 !important;
+  }
+}
