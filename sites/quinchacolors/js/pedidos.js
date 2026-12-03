@@ -1,4 +1,4 @@
-import { initSiteChrome, formatCOP, openWhatsApp, showToast } from './common.js';
+import { initSiteChrome, formatCOP, openWhatsApp, showToast } from './common.js?v=20261202c';
 
 /**
  * Quincha Colors — Custom Order Builder + National Shipping (Servientrega / Interrapidísimo / Soatá Store)

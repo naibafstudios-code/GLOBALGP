@@ -1,4 +1,4 @@
-import { initSiteChrome, openWhatsApp, showToast } from './common.js';
+import { initSiteChrome, openWhatsApp, showToast } from './common.js?v=20261202c';
 
 /**
  * Quincha Colors — "Crea Tu Marca" Interactive Logo Maker & Private Label Quote

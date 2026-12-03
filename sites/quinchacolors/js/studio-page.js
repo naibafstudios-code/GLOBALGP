@@ -1,5 +1,5 @@
-import { QuinchaRealStudio } from './studio-real.js';
-import { formatCOP, showToast, openWhatsApp, initSiteChrome } from './common.js';
+import { QuinchaRealStudio } from './studio-real.js?v=20261202c';
+import { formatCOP, showToast, openWhatsApp, initSiteChrome } from './common.js?v=20261202c';
 
 const PRODUCTS = {
   tshirt: {
@@ -61,7 +61,7 @@ function svgUri(svg) {
 }
 
 const SAMPLE_STAMPS = [
-  { id: 'quincha', name: 'Quincha Oficial', src: './assets/logo-quincha.png' },
+  { id: 'quincha', name: 'Quincha Oficial', src: './assets/logo-quincha.png?v=20261202c' },
   {
     id: 'soata',
     name: 'Soatá Boyacá',
@@ -293,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
     studio.setSideImage('front', savedBrandLogo, 'Mi Logo Creado');
     showToast('Tu logo de "Crea Tu Marca" fue cargado en el Estudio');
   } else {
-    studio.setSideImage('front', './assets/logo-quincha.png', 'Logo Quincha Colors');
+    studio.setSideImage('front', './assets/logo-quincha.png?v=20261202c', 'Logo Quincha Colors');
   }
 
   // Product switcher

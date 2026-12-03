@@ -58,7 +58,10 @@ function buildGarmentMask(imgData) {
 
   const isNearWhite = (idx) => {
     const p = idx * 4;
-    return data[p] > 240 && data[p + 1] > 240 && data[p + 2] > 240;
+    const r = data[p], g = data[p + 1], b = data[p + 2];
+    const maxC = r > g ? (r > b ? r : b) : (g > b ? g : b);
+    const minC = r < g ? (r < b ? r : b) : (g < b ? g : b);
+    return r >= 251 && g >= 251 && b >= 251 && (maxC - minC) <= 5;
   };
 
   const seeds = [0, w - 1, (h - 1) * w, h * w - 1, Math.floor(w / 2), (h - 1) * w + Math.floor(w / 2)];
