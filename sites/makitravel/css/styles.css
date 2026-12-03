@@ -1047,6 +1047,134 @@ section[id] { scroll-margin-top: 88px; }
   color: var(--cyan);
 }
 
+/* ==========================================================================
+   QUOTE INCLUSIONS & OPTIONAL ADD-ONS (INTERACTIVE INSIDE #COTIZAR)
+   ========================================================================== */
+.inclusions-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.inclusions-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.inclusions-head strong {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--navy);
+}
+.inclusions-head span {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--teal);
+}
+.inc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.inc-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--navy);
+  transition: border-color 0.18s, background 0.18s;
+}
+.inc-item:hover { border-color: var(--teal); }
+.inc-item input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--teal);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.inc-item.is-active {
+  border-color: var(--teal);
+  background: #EDFBFD;
+}
+.inc-item small {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  line-height: 1.2;
+}
+.inc-item.is-optional small { color: var(--teal); }
+
+/* ==========================================================================
+   PREMIUM COMPARISON TABLE (MAKITRAVEL VS PORTALES AUTOMÁTICOS)
+   ========================================================================== */
+.compare-wrap {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.compare-table th,
+.compare-table td {
+  padding: 18px 22px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table thead th {
+  background: var(--navy-deep);
+  color: var(--white);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.compare-table thead th.col-maki {
+  background: linear-gradient(135deg, #007A8C 0%, #04394E 100%);
+  color: var(--cyan);
+}
+.compare-table td.col-feat {
+  font-weight: 800;
+  color: var(--navy);
+  width: 28%;
+}
+.compare-table td.col-maki {
+  background: #F4FCFD;
+  color: var(--navy);
+  font-weight: 600;
+}
+.compare-table td.col-other {
+  color: var(--ink-muted);
+}
+.cmp-ok {
+  color: var(--wa);
+  font-weight: 800;
+  margin-right: 6px;
+}
+.cmp-no {
+  color: #C2410C;
+  font-weight: 800;
+  margin-right: 6px;
+}
+
 /* Responsive */
 @media (max-width: 1060px) {
   .hero-grid, .trust-showcase, .founder-grid, .quote-qr-grid, .coverage-grid, .dest-duo, .tips-layout {
@@ -1085,9 +1213,11 @@ section[id] { scroll-margin-top: 88px; }
   .hero-planner { padding: 18px 16px; }
   .inline-thumb { width: 54px; height: 28px; }
   .cyan-stats-bar { grid-template-columns: 1fr; margin: 16px 0 0; }
-  .vision-trio, .dest-wide-card, .form-row-2, .footer-grid, .tips-pane.active { grid-template-columns: 1fr; }
+  .vision-trio, .dest-wide-card, .form-row-2, .footer-grid, .tips-pane.active, .inc-grid { grid-template-columns: 1fr; }
   .tips-tabs { border-radius: 18px; width: 100%; }
   .tip-tab { flex: 1; text-align: center; padding: 9px 10px; font-size: 0.8rem; }
+  .compare-wrap { overflow-x: auto; }
+  .compare-table th, .compare-table td { padding: 13px 14px; font-size: 0.82rem; }
   .quote-panel, .qr-card, .contact-panel { padding: 24px 18px; }
   .bgr-card { flex: 0 0 88%; min-width: 255px; }
   .section { padding: 56px 0; }

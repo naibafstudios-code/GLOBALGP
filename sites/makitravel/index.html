@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="./css/styles.css?v=20261203c" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261203d" />
 </head>
 <body>
 
@@ -558,21 +558,73 @@
       </div>
     </section>
 
-    <!-- AGENDA DE COTIZACIÓN (FECHA Y AÑO) + CÓDIGO QR COMPARTIBLE -->
+    <!-- COMPARATIVA PREMIUM: MAKITRAVEL VS PORTALES AUTOMÁTICOS -->
+    <section class="section" id="comparativa">
+      <div class="container">
+        <div style="text-align:center;max-width:740px;margin:0 auto 38px;">
+          <span class="brand-kicker">Diferencia que se Siente</span>
+          <h2 class="section-title">¿Por qué viajar con MAKITRAVEL y no comprar solo en un portal?</h2>
+          <p class="section-desc">
+            Más allá del precio, la diferencia real aparece cuando necesitas claridad antes de pagar o respaldo inmediato durante tu viaje.
+          </p>
+        </div>
+
+        <div class="compare-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Lo que más importa al viajar</th>
+                <th class="col-maki">MAKITRAVEL (+20 Años)</th>
+                <th>Portales Automáticos / Comprar Solo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-feat">Respaldo si cambia un vuelo</td>
+                <td class="col-maki"><span class="cmp-ok">✓</span> Atención humana directa por WhatsApp para resolverlo contigo</td>
+                <td class="col-other"><span class="cmp-no">✕</span> Bots, correos sin respuesta y filas telefónicas eternas</td>
+              </tr>
+              <tr>
+                <td class="col-feat">Claridad en lo que incluye</td>
+                <td class="col-maki"><span class="cmp-ok">✓</span> Tiquetes, hotel, maleta 10 kg y asistencia médica claros desde el inicio</td>
+                <td class="col-other"><span class="cmp-no">✕</span> Cargos ocultos de equipaje, tasas e impuestos al final del pago</td>
+              </tr>
+              <tr>
+                <td class="col-feat">Diseño del itinerario</td>
+                <td class="col-maki"><span class="cmp-ok">✓</span> 100% personalizado para tu familia, pareja o adultos mayores</td>
+                <td class="col-other"><span class="cmp-no">✕</span> Paquetes genéricos rígidos sin asesoría previa</td>
+              </tr>
+              <tr>
+                <td class="col-feat">Acompañamiento real</td>
+                <td class="col-maki"><span class="cmp-ok">✓</span> Antes, durante y después de regresar a casa</td>
+                <td class="col-other"><span class="cmp-no">✕</span> Sin seguimiento una vez realizas el pago</td>
+              </tr>
+              <tr>
+                <td class="col-feat">Consulta y cotización</td>
+                <td class="col-maki"><span class="cmp-ok">✓</span> Consulta Gratuita + pagos con Tarjeta, Transferencia, Nequi y Daviplata</td>
+                <td class="col-other"><span class="cmp-no">✕</span> Sin orientación gratuita ni flexibilidad cercana</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENDA DE COTIZACIÓN (FECHA Y AÑO) + QUÉ INCLUYE + CÓDIGO QR COMPARTIBLE -->
     <section class="section section-surface" id="cotizar">
       <div class="container">
         <div style="max-width:700px;margin-bottom:36px;">
           <span class="brand-kicker">Consulta Gratuita · Cotiza y Comparte</span>
           <h2 class="section-title">Agenda tu fecha de viaje o comparte nuestro QR</h2>
           <p class="section-desc">
-            Selecciona tu destino, fecha exacta y año en el calendario, y te conectamos en un clic con WhatsApp.
+            Selecciona tu destino, fecha exacta, año y los servicios que quieres incluir en tu cotización. Te conectamos en un clic con WhatsApp.
           </p>
         </div>
 
         <div class="quote-qr-grid">
           <div class="quote-panel">
             <h3>Agenda tu Consulta Gratuita y Cotiza</h3>
-            <p>Elige las fechas y el año de tu viaje; al enviar se abre WhatsApp con toda tu solicitud organizada.</p>
+            <p>Personaliza tu plan general y opcionales; al enviar se abre WhatsApp con toda tu solicitud organizada.</p>
 
             <form class="form-stack" id="booking-form">
               <div class="form-row-2">
@@ -611,6 +663,40 @@
                 <div class="field">
                   <label for="bf-end">Fecha de regreso</label>
                   <input type="date" id="bf-end" />
+                </div>
+              </div>
+
+              <!-- ZONA INTERACTIVA: QUÉ INCLUYE LA COTIZACIÓN + OPCIONALES -->
+              <div class="inclusions-box" aria-label="Servicios incluidos y opcionales en la cotización">
+                <div class="inclusions-head">
+                  <strong>Incluido en tu cotización general</strong>
+                  <span>Personaliza tus opcionales</span>
+                </div>
+                <div class="inc-grid">
+                  <label class="inc-item is-active">
+                    <input type="checkbox" data-quote-inc value="Tiquetes incluidos" checked />
+                    <div>Tiquetes incluidos<small>Aéreos o transporte según plan</small></div>
+                  </label>
+                  <label class="inc-item is-active">
+                    <input type="checkbox" data-quote-inc value="Hotel y alojamiento" checked />
+                    <div>Hotel y alojamiento<small>Hospedaje verificado</small></div>
+                  </label>
+                  <label class="inc-item is-active">
+                    <input type="checkbox" data-quote-inc value="Equipaje (Maleta 10 kg)" checked />
+                    <div>Equipaje · Maleta 10 kg<small>Incluida en plan general</small></div>
+                  </label>
+                  <label class="inc-item is-active">
+                    <input type="checkbox" data-quote-inc value="Asistencia médica" checked />
+                    <div>Asistencia médica<small>Cobertura de viaje incluida</small></div>
+                  </label>
+                  <label class="inc-item is-optional">
+                    <input type="checkbox" data-quote-inc value="Maleta 20 kg (Opcional)" />
+                    <div>Maleta 20 kg<small>Opcional en bodega</small></div>
+                  </label>
+                  <label class="inc-item is-optional">
+                    <input type="checkbox" data-quote-inc value="Tours opcionales" />
+                    <div>Tours opcionales<small>Opcional · Experiencias locales</small></div>
+                  </label>
                 </div>
               </div>
 
@@ -657,6 +743,7 @@
 
               <button type="submit" class="btn btn-wa btn-lg" style="width:100%;">
                 Agendar y Cotizar por WhatsApp
+                <svg class="btn-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
               </button>
             </form>
           </div>
@@ -978,6 +1065,6 @@
   </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./js/main.js?v=20261203c" defer></script>
+  <script src="./js/main.js?v=20261203d" defer></script>
 </body>
 </html>

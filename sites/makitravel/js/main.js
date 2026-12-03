@@ -129,6 +129,17 @@
     });
   });
 
+  // Interactive Quote Inclusions visual highlight
+  const quoteIncInputs = document.querySelectorAll('[data-quote-inc]');
+  quoteIncInputs.forEach((inp) => {
+    const sync = () => {
+      const card = inp.closest('.inc-item');
+      if (card) card.classList.toggle('is-active', inp.checked);
+    };
+    inp.addEventListener('change', sync);
+    sync();
+  });
+
   // Full Agenda + Quote Form -> WhatsApp
   const bookingForm = document.getElementById('booking-form');
   if (bookingForm) {
@@ -144,6 +155,10 @@
       const pay = document.getElementById('bf-pay').value;
       const notes = document.getElementById('bf-notes').value.trim();
 
+      const selectedIncs = Array.from(document.querySelectorAll('[data-quote-inc]:checked')).map(
+        (el) => el.value
+      );
+
       const msg = [
         'Hola María Cristina (MAKITRAVEL), quiero agendar mi *Consulta Gratuita* y cotizar mi viaje:',
         '',
@@ -152,13 +167,14 @@
         `- Viajeros: ${people}`,
         `- Fecha de ida: ${start}`,
         `- Fecha de regreso: ${end}`,
+        selectedIncs.length ? `- Servicios en mi cotización: ${selectedIncs.join(', ')}` : '',
         `- Cita de asesoría: ${apptDate} (${slot})`,
         `- Medio de pago: ${pay}`,
         notes ? `- Detalles adicionales: ${notes}` : ''
       ].filter(Boolean).join('\n');
 
       openWhatsApp(msg);
-      showToast('Enviando tu agenda a WhatsApp...');
+      showToast('Enviando tu cotización completa a WhatsApp...');
     });
   }
 
