@@ -1,5 +1,6 @@
 (() => {
   const WA_NUMBER = '573114941373';
+  const SITE_QUOTE_URL = 'https://makitravel.naibaf.fun/#cotizar';
 
   function showToast(msg) {
     const el = document.getElementById('toast');
@@ -11,9 +12,72 @@
   }
 
   function openWhatsApp(text) {
-    const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-    window.open(url, '_blank', 'noopener,noreferrer');
+    window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
+
+  function formatDateES(iso) {
+    if (!iso) return 'Por definir';
+    const [y, m, d] = iso.split('-');
+    if (!y || !m || !d) return iso;
+    return `${d}/${m}/${y}`;
+  }
+
+  // Set default min dates (today) on all date inputs
+  const todayIso = new Date().toISOString().split('T')[0];
+  document.querySelectorAll('input[type="date"]').forEach((inp) => {
+    inp.min = todayIso;
+  });
+
+  // Keep return date >= start date
+  function pairDates(startId, endId) {
+    const s = document.getElementById(startId);
+    const e = document.getElementById(endId);
+    if (!s || !e) return;
+    s.addEventListener('change', () => {
+      if (s.value) {
+        e.min = s.value;
+        if (e.value && e.value < s.value) e.value = s.value;
+      }
+    });
+  }
+  pairDates('qp-start', 'qp-end');
+  pairDates('bf-start', 'bf-end');
+
+  // Quick Year Selector buttons (update date picker year cleanly)
+  function setupYearButtons(groupSelector, targetInputId) {
+    const btns = document.querySelectorAll(groupSelector);
+    const input = document.getElementById(targetInputId);
+    if (!btns.length || !input) return;
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const year = btn.dataset.year;
+        btns.forEach((b) => b.classList.toggle('active', b === btn));
+        const base = input.value ? input.value.slice(5) : todayIso.slice(5);
+        const candidate = `${year}-${base}`;
+        input.value = candidate < todayIso ? todayIso : candidate;
+        input.dispatchEvent(new Event('change'));
+        showToast(`Año seleccionado: ${year}`);
+      });
+    });
+  }
+  setupYearButtons('[data-qp-year]', 'qp-start');
+  setupYearButtons('[data-bf-year]', 'bf-start');
+
+  // Hero Planner Mode Tabs (Todo Incluido | Aéreo | Terrestre)
+  let heroMode = 'Todo Incluido';
+  const plannerTabs = document.querySelectorAll('.planner-tab');
+  const qpDest = document.getElementById('qp-dest');
+  plannerTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      plannerTabs.forEach((t) => t.classList.toggle('active', t === tab));
+      heroMode = tab.dataset.mode || 'Todo Incluido';
+      if (qpDest) {
+        if (heroMode === 'Terrestre') qpDest.value = 'Eje Cafetero (Terrestre)';
+        else if (heroMode === 'Aéreo') qpDest.value = 'San Andrés (Nacional Aéreo)';
+        else qpDest.value = 'Punta Cana (Internacional Todo Incluido)';
+      }
+    });
+  });
 
   // Mobile Menu
   const toggle = document.getElementById('mobile-toggle');
@@ -31,39 +95,41 @@
     });
   }
 
-  // Quick Hero Planner -> WhatsApp
+  // Hero Quick Planner Submit -> WhatsApp
   const quickForm = document.getElementById('quick-planner-form');
   if (quickForm) {
     quickForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const dest = document.getElementById('qp-dest').value;
+      const start = formatDateES(document.getElementById('qp-start').value);
+      const end = formatDateES(document.getElementById('qp-end').value);
       const people = document.getElementById('qp-people').value;
-      const month = document.getElementById('qp-date').value.trim() || 'Por definir';
       const msg = [
         'Hola María Cristina (MAKITRAVEL), quiero solicitar mi *Consulta Gratuita*:',
         '',
-        `- Destino de interés: ${dest}`,
+        `- Modalidad: ${heroMode}`,
+        `- Destino: ${dest}`,
+        `- Fecha de ida: ${start}`,
+        `- Fecha de regreso: ${end}`,
         `- Viajeros: ${people}`,
-        `- Fecha aproximada: ${month}`,
         '',
-        'Me gustaría recibir asesoría personalizada para cotizar mi viaje de forma segura.'
+        'Me gustaría cotizar mi viaje de forma segura.'
       ].join('\n');
       openWhatsApp(msg);
-      showToast('Abriendo WhatsApp con tu solicitud...');
+      showToast('Abriendo WhatsApp con tu cotización...');
     });
   }
 
-  // Destination Direct WhatsApp Buttons
+  // Direct Destination WhatsApp Buttons
   document.querySelectorAll('[data-wa-dest]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const dest = btn.dataset.waDest;
-      const msg = `Hola MAKITRAVEL, quiero información y mi *Consulta Gratuita* para viajar a *${dest}*. ¿Me ayudas a cotizarlo?`;
-      openWhatsApp(msg);
+      openWhatsApp(`Hola MAKITRAVEL, quiero mi *Consulta Gratuita* y cotización para viajar a *${dest}*.`);
       showToast(`Cotizando ${dest} en WhatsApp...`);
     });
   });
 
-  // Full Booking & Custom Quote Form -> WhatsApp
+  // Full Agenda + Quote Form -> WhatsApp
   const bookingForm = document.getElementById('booking-form');
   if (bookingForm) {
     bookingForm.addEventListener('submit', (e) => {
@@ -71,7 +137,9 @@
       const name = document.getElementById('bf-name').value.trim() || 'Viajero';
       const dest = document.getElementById('bf-dest').value;
       const people = document.getElementById('bf-people').value;
-      const date = document.getElementById('bf-date').value.trim() || 'Por definir';
+      const start = formatDateES(document.getElementById('bf-start').value);
+      const end = formatDateES(document.getElementById('bf-end').value);
+      const apptDate = formatDateES(document.getElementById('bf-appt-date').value);
       const slot = document.getElementById('bf-slot').value;
       const pay = document.getElementById('bf-pay').value;
       const notes = document.getElementById('bf-notes').value.trim();
@@ -81,15 +149,56 @@
         '',
         `- Nombre: ${name}`,
         `- Destino: ${dest}`,
-        `- Número de viajeros: ${people}`,
-        `- Fecha estimada: ${date}`,
-        `- Horario preferido para asesoría: ${slot}`,
-        `- Medio de pago de interés: ${pay}`,
+        `- Viajeros: ${people}`,
+        `- Fecha de ida: ${start}`,
+        `- Fecha de regreso: ${end}`,
+        `- Cita de asesoría: ${apptDate} (${slot})`,
+        `- Medio de pago: ${pay}`,
         notes ? `- Detalles adicionales: ${notes}` : ''
       ].filter(Boolean).join('\n');
 
       openWhatsApp(msg);
-      showToast('Redirigiendo a WhatsApp con tu cotización...');
+      showToast('Enviando tu agenda a WhatsApp...');
+    });
+  }
+
+  // Copy Link / Copy Phone Buttons
+  async function copyText(val, label) {
+    try {
+      await navigator.clipboard.writeText(val);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = val;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    showToast(label || `Copiado: ${val}`);
+  }
+
+  document.querySelectorAll('.brand-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const val = btn.dataset.copy || '+57 311 494 1373';
+      copyText(val, 'Teléfono copiado: ' + val);
+      const prev = btn.textContent;
+      btn.textContent = '¡Copiado!';
+      setTimeout(() => { btn.textContent = prev; }, 2000);
+    });
+  });
+
+  const copyQrBtn = document.getElementById('btn-copy-qr-link');
+  if (copyQrBtn) {
+    copyQrBtn.addEventListener('click', () => {
+      copyText(SITE_QUOTE_URL, 'Enlace de cotización copiado para compartir');
+    });
+  }
+
+  const shareQrBtn = document.getElementById('btn-share-qr-wa');
+  if (shareQrBtn) {
+    shareQrBtn.addEventListener('click', () => {
+      const shareMsg = `Te comparto el enlace de *MAKITRAVEL* (más de 20 años de experiencia en viajes seguros) para cotizar con Consulta Gratuita:\n${SITE_QUOTE_URL}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(shareMsg)}`, '_blank', 'noopener,noreferrer');
     });
   }
 
@@ -106,27 +215,6 @@
         item.classList.add('open');
         btn.setAttribute('aria-expanded', 'true');
       }
-    });
-  });
-
-  // Copy Phone Button
-  document.querySelectorAll('.brand-copy-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const val = btn.dataset.copy || '+57 311 494 1373';
-      try {
-        await navigator.clipboard.writeText(val);
-      } catch {
-        const ta = document.createElement('textarea');
-        ta.value = val;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-      }
-      const prev = btn.textContent;
-      btn.textContent = '¡Copiado!';
-      showToast('Teléfono copiado: ' + val);
-      setTimeout(() => { btn.textContent = prev; }, 2000);
     });
   });
 
