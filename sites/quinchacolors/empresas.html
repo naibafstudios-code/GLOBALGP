@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empresas y Dotaciones Corporativas (B2B) | Quincha Colors</title>
+  <link rel="icon" type="image/png" href="./assets/logo-quincha.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-item">
+        <i class="fa-solid fa-building"></i><span>Dotaciones empresariales, promociones escolares y kits corporativos</span>
+      </div>
+      <a class="topbar-link" href="https://wa.me/573223974069" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> 322 397 4069</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo-quincha.png" alt="Logo Quincha Colors" class="brand-logo" />
+        <div class="brand-text"><span class="brand-name">Quincha</span><span class="brand-sub">COLORS STUDIO</span></div>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./estudio.html">Estudio 3D</a></li>
+          <li><a href="./marca.html">Crea Tu Marca</a></li>
+          <li><a href="./pedidos.html">Pedidos y Envíos</a></li>
+          <li><a href="./empresas.html" class="active">Empresas B2B</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="./marca.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-crown"></i> Crea Tu Marca</a>
+        <a href="./pedidos.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-truck-fast"></i> Pedidos</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner page-banner--dark">
+      <div class="container" style="text-align:center;max-width:780px;">
+        <span class="section-eyebrow"><i class="fa-solid fa-briefcase"></i> División Corporativa Quincha Colors</span>
+        <h1 class="section-title">Dotación, Merch y <span class="script-accent">Kits Empresariales</span></h1>
+        <p class="section-desc">
+          Precios escalonados por volumen desde 12 unidades, muestra digital previa sin costo y envíos nacionales asegurados por Servientrega para empresas, colegios y eventos.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="corp-layout">
+          <div>
+            <div class="corp-visual-card">
+              <img src="./assets/corporate-kit.jpg" alt="Kit Corporativo Quincha Colors" />
+            </div>
+
+            <div class="corp-perks">
+              <div class="corp-perk">
+                <h4><i class="fa-solid fa-percent"></i> Precios Escalonados</h4>
+                <p>Descuentos reales desde 12, 25, 50 y 100+ unidades.</p>
+              </div>
+              <div class="corp-perk">
+                <h4><i class="fa-solid fa-laptop-file"></i> Muestra Digital Gratis</h4>
+                <p>Apruebas visualmente cada prenda antes de entrar a producción.</p>
+              </div>
+              <div class="corp-perk">
+                <h4><i class="fa-solid fa-gift"></i> Kits de Bienvenida</h4>
+                <p>Polo + Buzo + Gorra + Pocillo + Llavero con tu identidad.</p>
+              </div>
+              <div class="corp-perk">
+                <h4><i class="fa-solid fa-truck-fast"></i> Despacho Nacional</h4>
+                <p>Entrega directa en Soatá o envío por Servientrega a todo el país.</p>
+              </div>
+            </div>
+
+            <table class="volume-table" aria-label="Tabla de descuentos por volumen">
+              <thead>
+                <tr>
+                  <th>Volumen</th>
+                  <th>Descuento</th>
+                  <th>Beneficio Adicional</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>12 – 24 uds</td><td><strong>15% OFF</strong></td><td>Muestra digital previa</td></tr>
+                <tr><td>25 – 49 uds</td><td><strong>22% OFF</strong></td><td>Prioridad en taller</td></tr>
+                <tr><td>50 – 99 uds</td><td><strong>30% OFF</strong></td><td>Asesoría de marca + envío coordinado</td></tr>
+                <tr><td>100+ uds</td><td><strong>Precio Fábrica</strong></td><td>Tarifa especial + etiquetado personalizado</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="corp-form-card">
+            <h3>Solicita tu Cotización Corporativa</h3>
+            <p style="font-size:0.9rem;color:var(--ink-secondary);margin-bottom:20px;">Completa los datos y te respondemos directo por WhatsApp con propuesta formal.</p>
+
+            <form class="corp-form" id="corp-form">
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="corp-company">Empresa / Institución</label>
+                  <input type="text" id="corp-company" class="text-input" placeholder="Nombre de tu empresa" required />
+                </div>
+                <div class="field-group">
+                  <label for="corp-contact">Persona de Contacto</label>
+                  <input type="text" id="corp-contact" class="text-input" placeholder="Tu nombre" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label>Artículos de Interés</label>
+                <div class="corp-checks">
+                  <label class="corp-check-pill"><input type="checkbox" name="corp-item" value="Camisetas / Polos" checked /><span>Camisetas / Polos</span></label>
+                  <label class="corp-check-pill"><input type="checkbox" name="corp-item" value="Buzos" /><span>Buzos</span></label>
+                  <label class="corp-check-pill"><input type="checkbox" name="corp-item" value="Chaquetas" /><span>Chaquetas</span></label>
+                  <label class="corp-check-pill"><input type="checkbox" name="corp-item" value="Gorras" checked /><span>Gorras</span></label>
+                  <label class="corp-check-pill"><input type="checkbox" name="corp-item" value="Pocillos" checked /><span>Pocillos</span></label>
+                  <label class="corp-check-pill"><input type="checkbox" name="corp-item" value="Llaveros" /><span>Llaveros</span></label>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="corp-qty">Cantidad Estimada</label>
+                <select id="corp-qty" class="select-input">
+                  <option value="12-24">12 a 24 unidades</option>
+                  <option value="25-49" selected>25 a 49 unidades</option>
+                  <option value="50-99">50 a 99 unidades</option>
+                  <option value="100+">100+ unidades (Alto Volumen)</option>
+                </select>
+              </div>
+
+              <div class="corp-discount-banner">
+                <strong id="corp-discount-text">Tarifa Corporativa + Muestra Digital gratis</strong>
+                <span class="corp-discount-pill" id="corp-discount-badge">22% DTO</span>
+              </div>
+
+              <div class="field-group">
+                <label for="corp-notes">Detalles de Entrega y Proyecto</label>
+                <textarea id="corp-notes" class="text-input" rows="3" placeholder="Fecha requerida, ciudad de envío por Servientrega o detalles del logo..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp btn-lg" style="width:100%;">
+                <i class="fa-brands fa-whatsapp"></i> Enviar Cotización Corporativa
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 Quincha Colors — División Corporativa B2B</span>
+        <a href="./index.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-house"></i> Volver al Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/573223974069" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="font-size:1.25rem;"></i><span>WhatsApp 322 397 4069</span></a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initSiteChrome } from './js/common.js';
+    document.addEventListener('DOMContentLoaded', initSiteChrome);
+  </script>
+</body>
+</html>

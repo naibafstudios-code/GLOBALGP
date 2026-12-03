@@ -56,13 +56,19 @@ function toSlug(name) {
     .slice(0, 48);
 }
 
+const ALLOW_PROTECTED = process.argv.includes('--allow-protected');
+
 function assertSafeDomain(domain) {
   if (!domain) {
     console.error('ERROR: Debes indicar el dominio.');
     process.exit(1);
   }
-  if (PROTECTED_DOMAINS.has(domain.toLowerCase())) {
-    console.error(`BLOQUEADO: "${domain}" es un sitio protegido y no puede modificarse automáticamente.`);
+  if (domain.toLowerCase() === 'naibaf.fun') {
+    console.error('BLOQUEADO: "naibaf.fun" es el dominio principal y está protegido.');
+    process.exit(1);
+  }
+  if (!ALLOW_PROTECTED && PROTECTED_DOMAINS.has(domain.toLowerCase())) {
+    console.error(`BLOQUEADO: "${domain}" es un sitio protegido y no puede modificarse automáticamente (usa --allow-protected solo con orden directa del usuario).`);
     process.exit(1);
   }
 }

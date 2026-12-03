@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pedidos Personalizados y Envíos Servientrega | Quincha Colors</title>
+  <link rel="icon" type="image/png" href="./assets/logo-quincha.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-item">
+        <i class="fa-solid fa-truck-fast"></i><span>Despachos seguros por Servientrega, Interrapidísimo y Coordinadora a toda Colombia</span>
+      </div>
+      <a class="topbar-link" href="https://wa.me/573223974069" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> 322 397 4069</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo-quincha.png" alt="Logo Quincha Colors" class="brand-logo" />
+        <div class="brand-text"><span class="brand-name">Quincha</span><span class="brand-sub">COLORS STUDIO</span></div>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./estudio.html">Estudio 3D</a></li>
+          <li><a href="./marca.html">Crea Tu Marca</a></li>
+          <li><a href="./pedidos.html" class="active">Pedidos y Envíos</a></li>
+          <li><a href="./empresas.html">Empresas B2B</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="./estudio.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-shirt"></i> Estudio 3D</a>
+        <a href="./marca.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-crown"></i> Crea Tu Marca</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner page-banner--clean">
+      <div class="container" style="text-align:center;max-width:780px;">
+        <span class="section-eyebrow"><i class="fa-solid fa-box-open"></i> Pedidos Personalizados a tu Medida</span>
+        <h1 class="section-title">Arma tu Pedido y Recíbelo en <span class="script-accent">Todo Colombia</span></h1>
+        <p class="section-desc">
+          Elige los productos, tallas, colores y tipo de estampado. Te generamos el mensaje completo directo a nuestro WhatsApp y coordinamos tu entrega en Soatá o envío nacional por <strong>Servientrega</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="order-builder-grid">
+          <!-- LEFT: Add items to order -->
+          <div class="order-panel">
+            <h3><i class="fa-solid fa-cart-plus"></i> 1. Selecciona tus Productos</h3>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="ord-product">Producto</label>
+                <select id="ord-product" class="select-input">
+                  <option value="Camiseta Algodón">Camiseta Algodón ($38.000)</option>
+                  <option value="Camiseta Oversize">Camiseta Oversize ($45.000)</option>
+                  <option value="Camiseta Polo">Camiseta Polo ($48.000)</option>
+                  <option value="Buzo con Capota (Hoodie)">Buzo con Capota ($89.000)</option>
+                  <option value="Chaqueta Bomber">Chaqueta Bomber ($125.000)</option>
+                  <option value="Gorra Personalizada">Gorra Personalizada ($32.000)</option>
+                  <option value="Pocillo 11oz Clásico">Pocillo 11oz Clásico ($22.000)</option>
+                  <option value="Pocillo Mágico Negro">Pocillo Mágico Negro ($28.000)</option>
+                  <option value="Llavero Personalizado">Llavero Personalizado ($8.500)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="ord-size">Talla</label>
+                <select id="ord-size" class="select-input">
+                  <option value="S">Talla S</option>
+                  <option value="M" selected>Talla M</option>
+                  <option value="L">Talla L</option>
+                  <option value="XL">Talla XL</option>
+                  <option value="XXL">Talla XXL</option>
+                  <option value="XS / Niño">XS / Niño</option>
+                  <option value="Única (Gorra/Pocillo/Llavero)">Única (Gorra / Pocillo / Llavero)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="ord-color">Color del Producto</label>
+                <select id="ord-color" class="select-input">
+                  <option value="Blanco">Blanco Puro</option>
+                  <option value="Negro">Negro Carbón</option>
+                  <option value="Morado Quincha">Morado Quincha</option>
+                  <option value="Lila Pastel">Lila Pastel</option>
+                  <option value="Azul Marino">Azul Marino</option>
+                  <option value="Gris Jaspe">Gris Jaspe</option>
+                  <option value="Otro color (indicar en chat)">Otro color (confirmar por chat)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="ord-qty">Cantidad</label>
+                <input type="number" id="ord-qty" class="text-input" value="1" min="1" max="500" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="ord-zone">Zona de Estampado</label>
+              <select id="ord-zone" class="select-input">
+                <option value="Solo Frontal">Solo Frontal</option>
+                <option value="Solo Respaldo">Solo Respaldo</option>
+                <option value="Ambos lados (Frontal + Respaldo)">Ambos lados (Frontal + Respaldo +$8.000)</option>
+                <option value="Sublimación 360° (Pocillo)">Sublimación 360° (Pocillo)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="ord-design-note">Idea del Estampado (opcional)</label>
+              <input type="text" id="ord-design-note" class="text-input" placeholder="Ej: Mi logo en el pecho izquierdo y frase atrás..." />
+            </div>
+
+            <button type="button" class="btn btn-black" id="btn-add-item">
+              <i class="fa-solid fa-plus"></i> Agregar Producto al Pedido
+            </button>
+
+            <div style="border-top:1px solid var(--border-subtle);padding-top:18px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+                <strong style="font-size:0.86rem;text-transform:uppercase;letter-spacing:0.06em;">Tu Lista de Pedido</strong>
+                <strong id="order-total-display" style="font-family:var(--font-display);font-size:1.25rem;color:var(--purple-deep);">$0 COP</strong>
+              </div>
+              <div class="cart-list" id="order-cart-list"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Shipping & WhatsApp Checkout -->
+          <div class="order-panel" style="background:var(--purple-soft);">
+            <h3><i class="fa-solid fa-truck-fast"></i> 2. Envío Nacional y WhatsApp</h3>
+
+            <form class="corp-form" id="custom-order-form">
+              <div class="form-grid-2">
+                <div class="field-group">
+                  <label for="cust-name">Tu Nombre Completo</label>
+                  <input type="text" id="cust-name" class="text-input" placeholder="Ej: Juan Pérez" required />
+                </div>
+                <div class="field-group">
+                  <label for="cust-phone">Celular / WhatsApp</label>
+                  <input type="tel" id="cust-phone" class="text-input" placeholder="Ej: 310 000 0000" required />
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label>Método de Entrega</label>
+                <div class="shipping-options">
+                  <label class="shipping-card">
+                    <input type="radio" name="shipping-method" value="Servientrega a Domicilio" checked />
+                    <div class="shipping-card-box">
+                      <i class="fa-solid fa-truck-fast"></i>
+                      <strong>Servientrega Domicilio</strong>
+                      <small>Envío asegurado a tu casa u oficina en cualquier ciudad.</small>
+                    </div>
+                  </label>
+                  <label class="shipping-card">
+                    <input type="radio" name="shipping-method" value="Servientrega Reclamar en Oficina" />
+                    <div class="shipping-card-box">
+                      <i class="fa-solid fa-building-circle-check"></i>
+                      <strong>Oficina Servientrega</strong>
+                      <small>Reclama en el punto Servientrega más cercano.</small>
+                    </div>
+                  </label>
+                  <label class="shipping-card">
+                    <input type="radio" name="shipping-method" value="Interrapidísimo / Coordinadora" />
+                    <div class="shipping-card-box">
+                      <i class="fa-solid fa-boxes-packing"></i>
+                      <strong>Interrapidísimo</strong>
+                      <small>Cobertura nacional a municipios y veredas.</small>
+                    </div>
+                  </label>
+                  <label class="shipping-card">
+                    <input type="radio" name="shipping-method" value="Recoger en tienda Soatá" />
+                    <div class="shipping-card-box">
+                      <i class="fa-solid fa-store"></i>
+                      <strong>Recoger en Tienda</strong>
+                      <small>Carrera 5 #10-72, Soatá, Boyacá (Gratis).</small>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div id="shipping-address-fields" style="display:flex;flex-direction:column;gap:14px;">
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label for="ship-dept">Departamento</label>
+                    <select id="ship-dept" class="select-input">
+                      <option value="Boyacá">Boyacá</option>
+                      <option value="Cundinamarca / Bogotá D.C.">Bogotá D.C. / Cundinamarca</option>
+                      <option value="Santander">Santander</option>
+                      <option value="Antioquia">Antioquia</option>
+                      <option value="Valle del Cauca">Valle del Cauca</option>
+                      <option value="Atlántico">Atlántico</option>
+                      <option value="Meta">Meta</option>
+                      <option value="Norte de Santander">Norte de Santander</option>
+                      <option value="Tolima">Tolima</option>
+                      <option value="Otro departamento de Colombia">Otro departamento</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label for="ship-city">Ciudad o Municipio</label>
+                    <input type="text" id="ship-city" class="text-input" placeholder="Ej: Tunja, Duitama, Bogotá, Bucaramanga..." />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="ship-address">Dirección o Nombre de Oficina Servientrega</label>
+                  <input type="text" id="ship-address" class="text-input" placeholder="Ej: Calle 15 #8-20 Barrio Centro o Punto Servientrega..." />
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-whatsapp btn-lg" style="width:100%;">
+                <i class="fa-brands fa-whatsapp"></i> Enviar Pedido Personalizado a WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 Quincha Colors — Envíos por Servientrega a toda Colombia</span>
+        <a href="./index.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-house"></i> Volver al Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/573223974069" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="font-size:1.25rem;"></i><span>WhatsApp 322 397 4069</span></a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/pedidos.js"></script>
+</body>
+</html>

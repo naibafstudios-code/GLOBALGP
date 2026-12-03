@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crea Tu Marca — Logo Maker, Etiquetas y Producción en Masa | Quincha Colors</title>
+  <link rel="icon" type="image/png" href="./assets/logo-quincha.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-item">
+        <i class="fa-solid fa-crown"></i><span>Lanza tu marca de ropa con etiquetas propias desde 24 unidades</span>
+      </div>
+      <a class="topbar-link" href="https://wa.me/573223974069" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> 322 397 4069</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo-quincha.png" alt="Logo Quincha Colors" class="brand-logo" />
+        <div class="brand-text"><span class="brand-name">Quincha</span><span class="brand-sub">COLORS STUDIO</span></div>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./estudio.html">Estudio 3D</a></li>
+          <li><a href="./marca.html" class="active">Crea Tu Marca</a></li>
+          <li><a href="./pedidos.html">Pedidos y Envíos</a></li>
+          <li><a href="./empresas.html">Empresas B2B</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="./estudio.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-shirt"></i> Estudio 3D</a>
+        <a href="#cotizar-marca" class="btn btn-primary btn-sm"><i class="fa-solid fa-boxes-stacked"></i> Cotizar Lote</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner page-banner--dark">
+      <div class="container" style="text-align:center;max-width:780px;">
+        <span class="section-eyebrow"><i class="fa-solid fa-crown"></i> Incubadora Textil Quincha Colors</span>
+        <h1 class="section-title">Crea Tu Propia <span class="script-accent">Marca de Ropa</span></h1>
+        <p class="section-desc">
+          Inventa tu logo aquí mismo, pruébalo sobre nuestras camisetas, buzos o gorras y produce en masa con <strong>etiqueta tejida en cuello, estampado interno, hang-tag y empaque listo para vender</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE LOGO MAKER -->
+    <section class="section">
+      <div class="container">
+        <div class="brand-maker-grid">
+          <div class="logo-preview-card">
+            <canvas id="logo-maker-canvas" aria-label="Vista previa de tu logo creado"></canvas>
+
+            <div class="label-preview-strip">
+              <div>
+                <span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--purple-light);font-weight:800;">Vista Previa Etiqueta de Cuello</span>
+                <p style="font-size:0.8rem;color:rgba(255,255,255,0.75);margin-top:2px;">Imprimimos tu marca y talla dentro de cada prenda.</p>
+              </div>
+              <div class="woven-label-mock">
+                <strong id="label-brand-preview">MI MARCA</strong>
+                <small id="label-sub-preview">100% ALGODÓN • TALLA M</small>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;width:100%;">
+              <button type="button" class="btn btn-primary" id="btn-send-to-studio" style="flex:1;">
+                <i class="fa-solid fa-shirt"></i> Probar mi Logo en Prenda
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-download-logo">
+                <i class="fa-solid fa-download"></i> Descargar PNG
+              </button>
+            </div>
+          </div>
+
+          <div class="order-panel">
+            <h3><i class="fa-solid fa-pen-nib"></i> 1. Inventa tu Logo</h3>
+
+            <div class="field-group">
+              <label for="lm-name">Nombre de tu Marca</label>
+              <input type="text" id="lm-name" class="text-input" value="MI MARCA" maxlength="20" placeholder="Ej: SOLARIS, URBANO 99..." />
+            </div>
+
+            <div class="field-group">
+              <label for="lm-tagline">Eslogan / Subtítulo</label>
+              <input type="text" id="lm-tagline" class="text-input" value="EST. 2026 • COLOMBIA" maxlength="28" placeholder="Ej: STREETWEAR CO." />
+            </div>
+
+            <div class="field-group">
+              <label>Ícono Principal</label>
+              <div class="icon-picker-grid">
+                <button type="button" class="icon-choice active" data-icon="crown" title="Corona"><i class="fa-solid fa-crown"></i></button>
+                <button type="button" class="icon-choice" data-icon="mountain" title="Montaña"><i class="fa-solid fa-mountain"></i></button>
+                <button type="button" class="icon-choice" data-icon="bolt" title="Rayo"><i class="fa-solid fa-bolt"></i></button>
+                <button type="button" class="icon-choice" data-icon="diamond" title="Diamante"><i class="fa-solid fa-gem"></i></button>
+                <button type="button" class="icon-choice" data-icon="star" title="Estrella"><i class="fa-solid fa-star"></i></button>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="lm-layout">Estilo de Insignia</label>
+              <select id="lm-layout" class="select-input">
+                <option value="circle">Sello Circular Clásico</option>
+                <option value="shield">Escudo Emblemático</option>
+                <option value="minimal">Caja Streetwear Minimal</option>
+              </select>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <label class="custom-color-wrap"><input type="color" id="lm-bg" value="#120B15" /><span>Fondo</span></label>
+              <label class="custom-color-wrap"><input type="color" id="lm-accent" value="#F7A1FF" /><span>Acento</span></label>
+              <label class="custom-color-wrap"><input type="color" id="lm-text" value="#FFFFFF" /><span>Texto</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MASS PRODUCTION + LABELS QUOTE -->
+    <section class="section section-soft" id="cotizar-marca">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow"><i class="fa-solid fa-tag"></i> Maquila y Marca Propia</span>
+          <h2 class="section-title">Pide en Masa con <span class="script-accent">Etiqueta y Empaque</span></h2>
+          <p class="section-desc">Nosotros nos encargamos del estampado, el etiquetado interno y el despacho por Servientrega para que tú solo te enfoques en vender.</p>
+        </div>
+
+        <div class="corp-form-card" style="max-width:780px;margin:0 auto;">
+          <form class="corp-form" id="brand-launch-form">
+            <div class="field-group">
+              <label>Prendas de tu Colección</label>
+              <div class="corp-checks">
+                <label class="corp-check-pill"><input type="checkbox" name="bl-garment" value="Camisetas Oversize 220g" checked /><span>Camisetas Oversize</span></label>
+                <label class="corp-check-pill"><input type="checkbox" name="bl-garment" value="Camisetas Clásicas 180g" /><span>Camisetas Clásicas</span></label>
+                <label class="corp-check-pill"><input type="checkbox" name="bl-garment" value="Buzos / Hoodies" checked /><span>Buzos / Hoodies</span></label>
+                <label class="corp-check-pill"><input type="checkbox" name="bl-garment" value="Chaquetas" /><span>Chaquetas</span></label>
+                <label class="corp-check-pill"><input type="checkbox" name="bl-garment" value="Gorras" /><span>Gorras</span></label>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label>Servicios de Etiquetado y Marca Propia</label>
+              <div class="corp-checks">
+                <label class="corp-check-pill"><input type="checkbox" name="bl-extra" value="Estampado interno en cuello (Neck-Print)" checked /><span>Estampado interno en cuello</span></label>
+                <label class="corp-check-pill"><input type="checkbox" name="bl-extra" value="Etiqueta tejida cosida" /><span>Etiqueta tejida</span></label>
+                <label class="corp-check-pill"><input type="checkbox" name="bl-extra" value="Etiqueta colgante (Hang-Tag)" checked /><span>Etiqueta colgante (Hang-Tag)</span></label>
+                <label class="corp-check-pill"><input type="checkbox" name="bl-extra" value="Bolsa individual marcada" /><span>Bolsa individual</span></label>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label for="bl-qty">Lote Inicial</label>
+                <select id="bl-qty" class="select-input">
+                  <option value="24 unidades">24 unidades (Lote Piloto)</option>
+                  <option value="50 unidades" selected>50 unidades (Lanzamiento)</option>
+                  <option value="100 unidades">100 unidades (Colección)</option>
+                  <option value="200+ unidades">200+ unidades (Mayorista)</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="bl-city">Ciudad de Entrega (Servientrega)</label>
+                <input type="text" id="bl-city" class="text-input" placeholder="Ej: Bogotá, Tunja, Medellín, Soatá..." />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="bl-notes">Cuéntanos tu idea de colección</label>
+              <textarea id="bl-notes" class="text-input" rows="3" placeholder="Colores de prendas, tallas aproximadas o si ya tienes diseños listos..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp btn-lg" style="width:100%;">
+              <i class="fa-brands fa-whatsapp"></i> Cotizar Mi Marca Propia por WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 Quincha Colors — Carrera 5 #10-72, Soatá, Boyacá</span>
+        <a href="./index.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-house"></i> Volver al Inicio</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/573223974069" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="font-size:1.25rem;"></i><span>WhatsApp 322 397 4069</span></a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/marca.js"></script>
+</body>
+</html>

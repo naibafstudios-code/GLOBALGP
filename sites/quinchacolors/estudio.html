@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estudio 3D y Mockup Realista | Quincha Colors</title>
+  <link rel="icon" type="image/png" href="./assets/logo-quincha.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js" } }
+  </script>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-item">
+        <i class="fa-solid fa-location-dot"></i><a class="topbar-link" href="https://www.google.com/maps/place/Quincha+Colors+estampados/@6.3358946,-72.6817604,17z/data=!3m1!4b1!4m6!3m5!1s0x8e6977000b176131:0x1d4731c162c0499a!8m2!3d6.3358946!4d-72.6817604!16s%2Fg%2F11zf5trbmp?hl=es&entry=ttu" target="_blank" rel="noopener noreferrer">Carrera 5 #10-72, Soatá, Boyacá</a>
+        <span style="opacity:.4;">|</span>
+        <i class="fa-solid fa-truck-fast"></i><span>Envíos por Servientrega a todo Colombia</span>
+      </div>
+      <a class="topbar-link" href="https://wa.me/573223974069" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> 322 397 4069</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <img src="./assets/logo-quincha.png" alt="Logo Quincha Colors" class="brand-logo" />
+        <div class="brand-text"><span class="brand-name">Quincha</span><span class="brand-sub">COLORS STUDIO</span></div>
+      </a>
+      <nav>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./estudio.html" class="active">Estudio 3D</a></li>
+          <li><a href="./marca.html">Crea Tu Marca</a></li>
+          <li><a href="./pedidos.html">Pedidos y Envíos</a></li>
+          <li><a href="./empresas.html">Empresas B2B</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <a href="./marca.html" class="btn btn-outline btn-sm"><i class="fa-solid fa-crown"></i> Crear Logo</a>
+        <a href="./pedidos.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-bag-shopping"></i> Hacer Pedido</a>
+        <button class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner page-banner--lilac">
+      <div class="container" style="text-align:center;max-width:780px;">
+        <span class="section-eyebrow"><i class="fa-solid fa-wand-magic-sparkles"></i> Laboratorio de Estampado Quincha Colors</span>
+        <h1 class="section-title">Estudio Realista de <span class="script-accent">Prendas y Pocillo 3D</span></h1>
+        <p class="section-desc">
+          Prueba tus logos sobre prendas fotorealistas reales con cambio de color instantáneo, estampado frontal y respaldo, o gira nuestro pocillo 3D en 360 grados.
+        </p>
+      </div>
+    </section>
+
+    <section class="studio-section" id="estudio-3d" style="padding-top:36px;">
+      <div class="container">
+        <div class="studio-shell">
+          <div class="studio-stage">
+            <div class="stage-top-bar">
+              <div class="product-switcher">
+                <button type="button" class="product-pill active" data-product="tshirt"><i class="fa-solid fa-shirt"></i> Camiseta</button>
+                <button type="button" class="product-pill" data-product="hoodie"><i class="fa-solid fa-user-astronaut"></i> Buzo</button>
+                <button type="button" class="product-pill" data-product="jacket"><i class="fa-solid fa-vest"></i> Chaqueta</button>
+                <button type="button" class="product-pill" data-product="cap"><i class="fa-solid fa-hat-cowboy"></i> Gorra</button>
+                <button type="button" class="product-pill" data-product="mug"><i class="fa-solid fa-mug-hot"></i> Pocillo 3D</button>
+              </div>
+              <div class="stage-side-badge" id="stage-side-badge"><i class="fa-solid fa-layer-group"></i> Editando: Frontal</div>
+            </div>
+
+            <div class="stage-viewport">
+              <div class="stage-hint">
+                <i class="fa-solid fa-hand-pointer"></i>
+                <span id="stage-hint-text">Arrastra tu diseño directamente sobre la prenda</span>
+              </div>
+              <div class="garment-3d-wrap" id="garment-3d-wrap">
+                <canvas id="garment-canvas"></canvas>
+              </div>
+              <div id="mug3d-wrap">
+                <canvas id="mug3d-canvas"></canvas>
+              </div>
+            </div>
+
+            <div class="stage-bottom-bar">
+              <div class="camera-controls">
+                <button type="button" class="cam-btn side-btn active" data-side="front"><i class="fa-solid fa-eye"></i> Frontal</button>
+                <button type="button" class="cam-btn side-btn" data-side="back"><i class="fa-solid fa-repeat"></i> Respaldo</button>
+                <button type="button" class="cam-btn mug-only-btn" id="btn-autorotate" style="display:none;"><i class="fa-solid fa-rotate"></i> Giro 360°</button>
+              </div>
+              <button type="button" class="cam-btn" id="btn-capture"><i class="fa-solid fa-camera"></i> Capturar PNG</button>
+            </div>
+          </div>
+
+          <div class="studio-controls">
+            <div class="controls-tabs">
+              <button type="button" class="ctrl-tab active" data-tab="style"><i class="fa-solid fa-fill-drip"></i> Color</button>
+              <button type="button" class="ctrl-tab" data-tab="design"><i class="fa-solid fa-image"></i> Diseño</button>
+              <button type="button" class="ctrl-tab" data-tab="position"><i class="fa-solid fa-up-down-left-right"></i> Posición</button>
+            </div>
+
+            <div class="controls-body">
+              <div class="tab-pane active" id="pane-style">
+                <div class="control-group">
+                  <div class="control-label"><span>Zona de Estampado</span></div>
+                  <div class="side-toggle">
+                    <button type="button" class="side-btn active" data-side="front"><i class="fa-solid fa-shirt"></i> Frontal</button>
+                    <button type="button" class="side-btn" data-side="back"><i class="fa-solid fa-rotate"></i> Respaldo</button>
+                  </div>
+                </div>
+                <div class="control-group">
+                  <div class="control-label"><span>Tonos Disponibles</span></div>
+                  <div class="swatch-grid" id="swatch-grid"></div>
+                  <label class="custom-color-wrap" style="align-self:flex-start;margin-top:4px;">
+                    <input type="color" id="custom-color-input" value="#BA54C4" />
+                    <span>Otro tono personalizado</span>
+                  </label>
+                </div>
+                <div class="control-group" id="mug-variant-group" style="display:none;">
+                  <div class="control-label"><span>Estilo de Pocillo 3D</span></div>
+                  <div class="side-toggle" style="grid-template-columns:repeat(3,1fr);">
+                    <button type="button" class="side-btn active" data-mug-variant="classic">Clásico</button>
+                    <button type="button" class="side-btn" data-mug-variant="inner">Int. Color</button>
+                    <button type="button" class="side-btn" data-mug-variant="magic">Mágico</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="pane-design">
+                <div class="control-group">
+                  <div class="control-label"><span>Sube tu Logo o Imagen</span></div>
+                  <div class="upload-zone" id="upload-zone">
+                    <input type="file" id="logo-upload-input" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <div class="upload-zone-title">Haz clic o arrastra tu archivo aquí</div>
+                    <div class="upload-zone-sub">PNG transparente, JPG, SVG o WebP</div>
+                  </div>
+                </div>
+                <div class="control-group">
+                  <div class="control-label"><span>Galería Rápida</span></div>
+                  <div class="stamp-gallery" id="stamp-gallery"></div>
+                </div>
+                <div class="control-group">
+                  <div class="control-label"><span>Texto Personalizado</span></div>
+                  <input type="text" id="custom-text-input" class="text-input" placeholder="Escribe tu texto (se ajusta automáticamente)..." maxlength="44" />
+                  <div class="text-row">
+                    <select id="custom-font-select" class="select-input">
+                      <option value="Plus Jakarta Sans">Moderna Bold</option>
+                      <option value="Syne">Urbana Display</option>
+                      <option value="Caveat">Manuscrita</option>
+                      <option value="Georgia">Clásica Editorial</option>
+                    </select>
+                    <label class="custom-color-wrap">
+                      <input type="color" id="custom-text-color" value="#120B15" />
+                      <span>Color</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tab-pane" id="pane-position">
+                <div class="print-pad-wrapper">
+                  <div class="print-pad" id="print-pad">
+                    <div class="print-pad-marker" id="print-pad-marker"></div>
+                  </div>
+                  <span class="print-pad-caption">Arrastra aquí o directamente sobre la prenda</span>
+                </div>
+                <div class="control-group">
+                  <div class="control-label"><span>Tamaño</span><span class="val" id="val-scale">72%</span></div>
+                  <input type="range" id="slider-scale" class="range-slider" min="25" max="140" value="72" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label"><span>Horizontal (X)</span><span class="val" id="val-x">0%</span></div>
+                  <input type="range" id="slider-x" class="range-slider" min="-100" max="100" value="0" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label"><span>Vertical (Y)</span><span class="val" id="val-y">4%</span></div>
+                  <input type="range" id="slider-y" class="range-slider" min="-100" max="100" value="4" />
+                </div>
+                <div class="control-group">
+                  <div class="control-label"><span>Rotación</span><span class="val" id="val-rot">0°</span></div>
+                  <input type="range" id="slider-rot" class="range-slider" min="-180" max="180" value="0" />
+                </div>
+                <div class="quick-align-row">
+                  <button type="button" class="mini-btn" id="preset-center"><i class="fa-solid fa-crosshairs"></i> Centrar</button>
+                  <button type="button" class="mini-btn" id="preset-pocket"><i class="fa-solid fa-square-check"></i> Pecho Izq.</button>
+                  <button type="button" class="mini-btn" id="preset-large"><i class="fa-solid fa-maximize"></i> Grande</button>
+                  <button type="button" class="mini-btn danger" id="preset-clear"><i class="fa-solid fa-eraser"></i> Limpiar</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="studio-footer">
+              <div class="price-row">
+                <div>
+                  <span class="price-label">Estimado Referencial</span>
+                  <div class="price-amount" id="studio-price">$38.000 COP</div>
+                  <span style="font-size:0.74rem;color:var(--ink-muted);" id="studio-price-note">Estampado HD a un lado</span>
+                </div>
+                <label class="qty-selector">
+                  <span>Cant:</span>
+                  <select id="studio-qty">
+                    <option value="1">1 ud</option>
+                    <option value="6">6 uds (-8%)</option>
+                    <option value="12">12 uds (-14%)</option>
+                    <option value="24">24 uds (-20%)</option>
+                    <option value="50">50+ uds (-28%)</option>
+                  </select>
+                </label>
+              </div>
+              <div class="studio-cta-row">
+                <button type="button" class="btn btn-whatsapp" id="btn-studio-whatsapp">
+                  <i class="fa-brands fa-whatsapp"></i> Cotizar por WhatsApp
+                </button>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-studio-download">
+                  <i class="fa-solid fa-download"></i> PNG
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:0;">
+        <span>© 2026 Quincha Colors — Carrera 5 #10-72, Soatá, Boyacá</span>
+        <a href="./pedidos.html" class="btn btn-primary btn-sm"><i class="fa-solid fa-truck-fast"></i> Ir a Pedidos y Envíos</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa-float" href="https://wa.me/573223974069" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp" style="font-size:1.25rem;"></i><span>WhatsApp 322 397 4069</span></a>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/studio-page.js"></script>
+</body>
+</html>
