@@ -247,4 +247,65 @@
     track.addEventListener('touchstart', stop, { passive: true });
     track.addEventListener('touchend', start, { passive: true });
   }
+
+  // Interactive Travel Tips Tabs
+  const tipTabs = document.querySelectorAll('.tip-tab');
+  const tipPanes = document.querySelectorAll('.tips-pane');
+  tipTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tipTab;
+      tipTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      tipPanes.forEach((pane) => {
+        pane.classList.toggle('active', pane.id === `tips-${target}`);
+      });
+    });
+  });
+
+  // Live Traveler Readiness Checklist -> WhatsApp
+  const checkInputs = document.querySelectorAll('[data-readiness-check]');
+  const progressFill = document.getElementById('readiness-fill');
+  const progressPct = document.getElementById('readiness-pct');
+  const checklistBtn = document.getElementById('btn-checklist-wa');
+
+  function updateChecklist() {
+    if (!checkInputs.length) return;
+    let done = 0;
+    checkInputs.forEach((inp) => {
+      const lbl = inp.closest('.check-opt');
+      if (lbl) lbl.classList.toggle('checked', inp.checked);
+      if (inp.checked) done += 1;
+    });
+    const pct = Math.round((done / checkInputs.length) * 100);
+    if (progressFill) progressFill.style.width = `${pct}%`;
+    if (progressPct) progressPct.textContent = `${pct}% listo`;
+  }
+
+  checkInputs.forEach((inp) => inp.addEventListener('change', updateChecklist));
+  updateChecklist();
+
+  if (checklistBtn) {
+    checklistBtn.addEventListener('click', () => {
+      const ready = [];
+      const missing = [];
+      checkInputs.forEach((inp) => {
+        const label = inp.dataset.label || inp.value;
+        if (inp.checked) ready.push(label);
+        else missing.push(label);
+      });
+      const msg = [
+        'Hola María Cristina (MAKITRAVEL), acabo de revisar el *Checklist del Viajero* en la web y quiero mi *Consulta Gratuita*:',
+        '',
+        ready.length ? `- Ya tengo listo: ${ready.join(', ')}` : '- Aún estoy empezando a planear mi viaje',
+        missing.length ? `- Necesito asesoría en: ${missing.join(', ')}` : '- ¡Ya tengo todo listo para cotizar y reservar!',
+        '',
+        '¿Me ayudas a organizarlo de forma segura?'
+      ].join('\n');
+      openWhatsApp(msg);
+      showToast('Enviando tu checklist a WhatsApp...');
+    });
+  }
 })();

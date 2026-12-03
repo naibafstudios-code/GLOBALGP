@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="./css/styles.css?v=20261203b" />
+  <link rel="stylesheet" href="./css/styles.css?v=20261203c" />
 </head>
 <body>
 
@@ -46,15 +46,18 @@
         <ul class="nav-links" id="nav-links">
           <li><a href="#respaldo">Respaldo</a></li>
           <li><a href="#destinos">Destinos</a></li>
+          <li><a href="#tips">Tips</a></li>
           <li><a href="#historia">Historia</a></li>
           <li><a href="#cotizar">Agenda y QR</a></li>
           <li><a href="#opiniones">Opiniones</a></li>
-          <li><a href="#faq">Preguntas</a></li>
         </ul>
       </nav>
 
       <div class="header-actions">
-        <a href="#cotizar" class="btn btn-dark btn-sm">Cotizar Gratis</a>
+        <a href="#cotizar" class="btn btn-dark btn-sm">
+          Cotizar Gratis
+          <svg class="btn-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
         <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
@@ -308,6 +311,215 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIPS INTERACTIVOS PARA ELEGIR Y DISFRUTAR UN VIAJE SEGURO -->
+    <section class="section section-surface" id="tips">
+      <div class="container">
+        <div style="max-width:740px;margin-bottom:30px;">
+          <span class="brand-kicker">Guía Experta MAKITRAVEL · Plus para tu Viaje</span>
+          <h2 class="section-title">Tips clave para elegir bien y viajar con total seguridad</h2>
+          <p class="section-desc">
+            Con más de 20 años asesorando viajeros, reunimos lo más importante que debes tener presente antes de reservar y durante tu recorrido para evitar sobrecostos, imprevistos o estafas.
+          </p>
+        </div>
+
+        <div class="tips-layout">
+          <div>
+            <div class="tips-tabs" role="tablist" aria-label="Etapas de consejos de viaje">
+              <button type="button" class="tip-tab active" role="tab" aria-selected="true" data-tip-tab="elegir">01 · Antes de elegir</button>
+              <button type="button" class="tip-tab" role="tab" aria-selected="false" data-tip-tab="salir">02 · Antes de salir</button>
+              <button type="button" class="tip-tab" role="tab" aria-selected="false" data-tip-tab="durante">03 · Durante el viaje</button>
+            </div>
+
+            <!-- PANE 1: ANTES DE ELEGIR -->
+            <div class="tips-pane active" id="tips-elegir" role="tabpanel">
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 01</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                  </span>
+                </div>
+                <h3>Exige reservas verificables y asesoría real</h3>
+                <p>Desconfía de ofertas demasiado baratas en redes sin respaldo. Verifica siempre códigos localizadores oficiales, vouchers escritos y un asesor con trayectoria comprobada.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 02</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  </span>
+                </div>
+                <h3>Compara lo que incluye, no solo el precio</h3>
+                <p>Revisa si el plan cubre impuestos, traslados aeropuerto-hotel, alimentación y equipaje. Un paquete claro desde el inicio evita pagos sorpresa al llegar.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 03</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  </span>
+                </div>
+                <h3>Elige la temporada y ventana ideal</h3>
+                <p>Reservar con anticipación para puentes, mitad de año o diciembre te asegura mejores tarifas aéreas, hoteles mejor ubicados y cupo en rutas terrestres.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 04</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                </div>
+                <h3>Adapta el destino a quienes viajan contigo</h3>
+                <p>No es igual un plan en pareja que con niños o adultos mayores. En nuestra consulta gratuita elegimos distancias, hoteles y ritmos ideales para tu grupo.</p>
+              </article>
+            </div>
+
+            <!-- PANE 2: ANTES DE SALIR -->
+            <div class="tips-pane" id="tips-salir" role="tabpanel">
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 05</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                  </span>
+                </div>
+                <h3>Documentos, pasaporte y tarjeta de turismo</h3>
+                <p>Revisa vigencia de pasaporte (mínimo 6 meses para Punta Cana), permisos de menores y tarjeta de turismo para San Andrés con al menos 15 días de anticipación.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 06</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                  </span>
+                </div>
+                <h3>Viaja siempre con asistencia médica</h3>
+                <p>Una buena tarjeta de asistencia médica cubre urgencias, medicamentos o demoras de equipaje y cuesta una fracción mínima frente a cualquier imprevisto fuera de casa.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 07</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/></svg>
+                  </span>
+                </div>
+                <h3>Confirma equipaje y haz check-in a tiempo</h3>
+                <p>Valida peso y medidas de maleta de mano y bodega antes de ir al aeropuerto. Te recordamos realizar tu web check-in 24 a 48 horas antes del vuelo.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 08</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                </div>
+                <h3>Lleva tus vouchers y contacto directo a mano</h3>
+                <p>Guarda tus reservas en el celular (sin depender de internet) y ten fijado el WhatsApp de MAKITRAVEL para cualquier consulta rápida en aeropuerto o carretera.</p>
+              </article>
+            </div>
+
+            <!-- PANE 3: DURANTE EL VIAJE -->
+            <div class="tips-pane" id="tips-durante" role="tabpanel">
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 09</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                </div>
+                <h3>Si cambia un vuelo, avísanos de inmediato</h3>
+                <p>Ante retrasos o reprogramaciones, no pierdas tiempo solo en filas interminables: escríbenos por WhatsApp y coordinamos contigo conexiones y traslados.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 10</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                  </span>
+                </div>
+                <h3>Usa traslados y tours verificados</h3>
+                <p>Tanto en el Caribe como en rutas de Nariño, Santander o Eje Cafetero, trabajar con operadores aliados te garantiza puntualidad, vehículos seguros y cero sobrecostos.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 11</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                </div>
+                <h3>Protege tus documentos y medios de pago</h3>
+                <p>Usa la caja fuerte del hotel para pasaportes originales, lleva copia digital en tu correo y activa notificaciones en tus tarjetas antes de viajar al exterior.</p>
+              </article>
+
+              <article class="tip-card">
+                <div class="tip-head">
+                  <span class="tip-num">TIP 12</span>
+                  <span class="tip-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </span>
+                </div>
+                <h3>Disfruta con recomendaciones locales reales</h3>
+                <p>Te compartimos los mejores horarios para visitar Las Lajas, Barichara, el Acuario o fincas cafeteras sin multitudes para aprovechar cada día al máximo.</p>
+              </article>
+            </div>
+          </div>
+
+          <!-- CHECKLIST INTELIGENTE INTERACTIVO -->
+          <aside class="checklist-card" aria-label="Checklist interactivo del viajero">
+            <span class="brand-kicker brand-kicker--light" style="margin-bottom:0;">Checklist Interactivo</span>
+            <h3>¿Qué tan listo está tu próximo viaje?</h3>
+            <p>Marca lo que ya tienes definido y te ayudamos gratis con lo que te falte:</p>
+
+            <div>
+              <div class="progress-meta">
+                <span>Tu nivel de preparación</span>
+                <strong id="readiness-pct">20% listo</strong>
+              </div>
+              <div class="progress-track" style="margin-top:7px;">
+                <div class="progress-fill" id="readiness-fill"></div>
+              </div>
+            </div>
+
+            <div class="checklist-items">
+              <label class="check-opt checked">
+                <input type="checkbox" data-readiness-check data-label="Destino definido" checked />
+                <span>Ya tengo idea del destino</span>
+              </label>
+              <label class="check-opt">
+                <input type="checkbox" data-readiness-check data-label="Fechas y año elegidos" />
+                <span>Fechas y año definidos</span>
+              </label>
+              <label class="check-opt">
+                <input type="checkbox" data-readiness-check data-label="Presupuesto estimado" />
+                <span>Presupuesto estimado</span>
+              </label>
+              <label class="check-opt">
+                <input type="checkbox" data-readiness-check data-label="Documentos y pasaporte al día" />
+                <span>Documentos / pasaporte al día</span>
+              </label>
+              <label class="check-opt">
+                <input type="checkbox" data-readiness-check data-label="Asistencia médica y traslados" />
+                <span>Asistencia médica y traslados</span>
+              </label>
+            </div>
+
+            <button type="button" class="btn btn-cyan" id="btn-checklist-wa" style="width:100%;">
+              Revisar gratis con María Cristina
+              <svg class="btn-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </button>
+          </aside>
         </div>
       </div>
     </section>
@@ -766,6 +978,6 @@
   </a>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="./js/main.js?v=20261203b" defer></script>
+  <script src="./js/main.js?v=20261203c" defer></script>
 </body>
 </html>
