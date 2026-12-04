@@ -15,8 +15,8 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
     <section class="hero-outer" id="inicio">
       <div class="container">
         <div class="hero-card">
-          <div class="hero-bg" aria-hidden="true">
-            <img src="<?php echo esc_url( $img_uri . '/hero-real.webp' ); ?>" alt="" width="1376" height="768" fetchpriority="high" loading="eager" />
+          <div class="hero-bg">
+            <img src="<?php echo esc_url( $img_uri . '/hero-real.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/hero-real-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.webp' ); ?> 1200w" sizes="(max-width: 768px) 100vw, 1200px" alt="Destinos de viaje seguros con MAKITRAVEL" width="1200" height="669" fetchpriority="high" loading="eager" decoding="async" />
           </div>
 
           <div class="hero-grid">
@@ -109,9 +109,9 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
       <div class="container">
         <h2 class="statement-title">
           Da el paso y descubre
-          <img class="inline-thumb" src="<?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?>" alt="San Andrés" width="78" height="40" loading="lazy" />
+          <img class="inline-thumb" src="<?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-sanandres-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-sanandres-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="San Andrés" width="78" height="40" loading="lazy" />
           los destinos
-          <img class="inline-thumb" src="<?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?>" alt="Santuario de Las Lajas" width="78" height="40" loading="lazy" />
+          <img class="inline-thumb" src="<?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-las-lajas-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-las-lajas-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Santuario de Las Lajas" width="78" height="40" loading="lazy" />
           que siempre soñaste.
         </h2>
         <p class="statement-sub">
@@ -174,7 +174,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
         <div class="trust-showcase">
           <div class="trust-photo-col">
             <div class="trust-photo">
-              <img src="<?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?>" alt="Resort frente al mar turquesa en Punta Cana" width="1000" height="747" loading="lazy" decoding="async" />
+              <img src="<?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-puntacana-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-puntacana-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Resort frente al mar turquesa en Punta Cana" width="1000" height="747" loading="lazy" decoding="async" />
             </div>
             <div class="cyan-stats-bar" aria-label="Cifras de respaldo MAKITRAVEL">
               <div class="cyan-stat">
@@ -244,7 +244,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
         <!-- 3 Rutas Terrestres y Personalizadas en Colombia -->
         <div class="vision-trio">
           <article class="vision-card">
-            <img src="<?php echo esc_url( $img_uri . '/dest-eje-cafetero.webp' ); ?>" alt="Eje Cafetero, Colombia" width="1000" height="747" loading="lazy" decoding="async" />
+            <img src="<?php echo esc_url( $img_uri . '/dest-eje-cafetero.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-eje-cafetero-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-eje-cafetero-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-eje-cafetero.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Eje Cafetero, Colombia" width="1000" height="747" loading="lazy" decoding="async" />
             <div class="vision-overlay">
               <span class="vision-loc">Ruta Terrestre · Colombia</span>
               <h3>Eje Cafetero</h3>
@@ -256,7 +256,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
           </article>
 
           <article class="vision-card">
-            <img src="<?php echo esc_url( $img_uri . '/dest-santander.webp' ); ?>" alt="Cañón del Chicamocha y Barichara en Santander" width="1000" height="747" loading="lazy" decoding="async" />
+            <img src="<?php echo esc_url( $img_uri . '/dest-santander.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-santander-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-santander-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-santander.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Cañón del Chicamocha y Barichara en Santander" width="1000" height="747" loading="lazy" decoding="async" />
             <div class="vision-overlay">
               <span class="vision-loc">Ruta Terrestre · Colombia</span>
               <h3>Santander</h3>
@@ -268,7 +268,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
           </article>
 
           <article class="vision-card">
-            <img src="<?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?>" alt="Santuario de Las Lajas en Nariño, Sur de Colombia" width="1000" height="747" loading="lazy" decoding="async" />
+            <img src="<?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-las-lajas-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-las-lajas-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Santuario de Las Lajas en Nariño, Sur de Colombia" width="1000" height="747" loading="lazy" decoding="async" />
             <div class="vision-overlay">
               <span class="vision-loc">Recorrido Personalizado · Nariño</span>
               <h3>Sur de Colombia &amp; Las Lajas</h3>
@@ -284,7 +284,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
         <div class="dest-duo">
           <article class="dest-wide-card">
             <div class="dest-wide-media">
-              <img src="<?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?>" alt="Punta Cana Todo Incluido" width="1000" height="747" loading="lazy" decoding="async" />
+              <img src="<?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-puntacana-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-puntacana-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Punta Cana Todo Incluido" width="1000" height="747" loading="lazy" decoding="async" />
             </div>
             <div class="dest-wide-body">
               <span class="vision-loc">Estrella Internacional</span>
@@ -298,7 +298,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
 
           <article class="dest-wide-card">
             <div class="dest-wide-media">
-              <img src="<?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?>" alt="San Andrés Islas, Mar de los Siete Colores" width="1000" height="747" loading="lazy" decoding="async" />
+              <img src="<?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-sanandres-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-sanandres-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="San Andrés Islas, Mar de los Siete Colores" width="1000" height="747" loading="lazy" decoding="async" />
             </div>
             <div class="dest-wide-body">
               <span class="vision-loc">Estrella Nacional</span>
@@ -330,7 +330,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
               <article class="flyer-card">
                 <a href="https://wa.me/573114941373?text=<?php echo rawurlencode( $flyer['wa_text'] ); ?>" target="_blank" rel="noopener noreferrer" data-track-flyer="<?php echo esc_attr( $flyer['id'] ); ?>">
                   <div class="flyer-card-img">
-                    <img src="<?php echo esc_url( $flyer['image'] ); ?>" alt="<?php echo esc_attr( $flyer['title'] ); ?>" loading="lazy" decoding="async" />
+                    <img src="<?php echo esc_url( $flyer['image'] ); ?>" alt="<?php echo esc_attr( $flyer['title'] ); ?>" width="800" height="600" loading="lazy" decoding="async" />
                   </div>
                   <div class="flyer-card-bar">
                     <span><?php echo esc_html( $flyer['title'] ); ?></span>

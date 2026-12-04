@@ -15,7 +15,7 @@ $popup_flyer = function_exists( 'maki_get_active_popup_flyer' ) ? maki_get_activ
 		<div class="footer-grid">
 			<div class="footer-brand">
 				<a href="<?php echo esc_url( $home ); ?>" aria-label="MAKITRAVEL">
-					<img src="<?php echo esc_url( $img_uri . '/logo-makitravel.png' ); ?>" alt="MAKITRAVEL" class="footer-logo" width="160" height="42" loading="lazy" decoding="async" />
+					<img src="<?php echo esc_url( $img_uri . '/logo-makitravel.webp' ); ?>" alt="MAKITRAVEL" class="footer-logo" width="232" height="42" loading="lazy" decoding="async" />
 				</a>
 				<p class="footer-desc">
 					Más de 20 años acompañando familias y viajeros en Colombia. Asesoría humana antes, durante y después de tu viaje, con reserva del 35% OFF y cuotas sin intereses ni cuotas de manejo.
@@ -105,7 +105,7 @@ $popup_flyer = function_exists( 'maki_get_active_popup_flyer' ) ? maki_get_activ
 			<?php echo sc_fa_svg( 'fa-solid fa-xmark', 'width:20px;height:20px;' ); ?>
 		</button>
 		<div class="maki-flyer-modal-media">
-			<img src="<?php echo esc_url( $popup_flyer['image'] ); ?>" alt="<?php echo esc_attr( $popup_flyer['title'] ); ?>" loading="lazy" decoding="async" />
+			<img src="<?php echo esc_url( $popup_flyer['image'] ); ?>" alt="<?php echo esc_attr( $popup_flyer['title'] ); ?>" width="800" height="600" loading="lazy" decoding="async" />
 		</div>
 		<div class="maki-flyer-modal-actions">
 			<a

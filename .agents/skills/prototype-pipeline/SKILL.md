@@ -9,11 +9,11 @@ Usa esta skill cuando el usuario (o el watcher automático `scripts/watch-neon.j
 
 ## Arquitectura en 2 Fases
 
-- **Fase 1 (Automática — Prototipo Inicial en HTML + CSS + JS puro):**
-  - Ahorra tokens y tiempo al inicio: construye un prototipo estático limpio y rápido en `sites/<slug>/` (`index.html`, CSS, JS e imágenes WebP) aplicando **todas las reglas estéticas, UX, copywriting, Anti-AI y PageSpeed 100** definidas en `skills/design/`.
-  - Se publica automáticamente en `https://<slug>.naibaf.fun` y se marca `prototipo_estado = 'Ya se hizo'` en Neon.
-- **Fase 2 (Post-aprobación del cliente — Despliegue Final en WordPress):**
-  - Solo cuando el cliente aprueba el prototipo y envía sus modificaciones finales, se sigue el flujo completo de WordPress de `skills/design/SKILL.md` (Divi Child, `powercode-admin`, `naibaf-maintenance-mode`, blog SEO, WPvivid y despliegue).
+- **Fase 1 (Automática — Prototipo Completo en HTML + CSS + JS puro):**
+  - Construye un prototipo estático limpio y rápido en `sites/<slug>/` (`index.html`, CSS, JS e imágenes WebP responsivas) aplicando **el 100% del sistema visual y UX de `skills/design/`**: identidad propia del nicho, **separadores de sección estilo Divi Zero-Seam (SVG multicapa)** entre cambios de fondo (nunca cortes planos), reseñas estilo Google, historia, cotizador interactivo, pie de página legal/cookies con contraste WCAG AA, `<meta name="description">` explícito, `/llms.txt` con enlaces Markdown `[Título](URL)` y cero popups/banners bloqueantes en la carga inicial (`CLS = 0.000`, `PageSpeed 100`).
+  - Se publica automáticamente en `https://<slug>.naibaf.fun` y se marca `prototipo_estado = 'Ya se hizo'` en Neon para revisión y ajustes visuales del cliente.
+- **Fase 2 (Post-aprobación del cliente — Migración 1:1 a WordPress):**
+  - **Solo cuando el cliente aprueba el prototipo final y sus cambios visuales**, se migra a WordPress (`webs/<slug>/`) **portando el HTML y CSS aprobado 1:1 verbatim** (prohibido cambiar colores, reseñas, historia ni simplificar el diseño aprobado) e integrando `powercode-admin` (con Analítica habilitada para Editor), `naibaf-maintenance-mode`, gestor de Flyers/Popups, blog SEO de 10 artículos pilares, políticas legales Colombia + Cookies y verificación PageSpeed 100/100/100/100 + 3/3 Agentes.
 
 ---
 

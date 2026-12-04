@@ -473,7 +473,15 @@
     let seen = false;
     try { seen = sessionStorage.getItem(seenKey) === '1'; } catch {}
     if (!seen && (!prefs || prefs.promo !== false)) {
-      setTimeout(() => setModal(flyerPopup, true), 5200);
+      let opened = false;
+      const openOnce = () => {
+        if (opened) return;
+        opened = true;
+        window.removeEventListener('scroll', onScroll);
+        setModal(flyerPopup, true);
+      };
+      const onScroll = () => { if (window.scrollY > 240) openOnce(); };
+      window.addEventListener('scroll', onScroll, { passive: true });
     }
   }
 
@@ -493,7 +501,13 @@
   }
 
   if (cookieBanner && !getCookiePrefs()) {
-    setTimeout(() => { cookieBanner.hidden = false; }, 1200);
+    const showCookie = () => {
+      cookieBanner.hidden = false;
+      window.removeEventListener('scroll', showCookie);
+      window.removeEventListener('pointerdown', showCookie);
+    };
+    window.addEventListener('scroll', showCookie, { passive: true, once: true });
+    window.addEventListener('pointerdown', showCookie, { passive: true, once: true });
   }
   const btnAccept = document.getElementById('cookie-btn-accept');
   const btnConfig = document.getElementById('cookie-btn-config');

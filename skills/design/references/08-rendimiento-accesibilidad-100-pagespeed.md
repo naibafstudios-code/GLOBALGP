@@ -71,4 +71,13 @@ Cada error en esta lista penaliza simultáneamente **Accesibilidad** y **Navegac
 6. **Enlaces Repetidos con Propósito Único (`identical-links-same-purpose`):**
    - En tarjetas de blog o servicios que repitan textos como *"Leer guía completa"* o *"Ver más"*, añadir siempre `<span class="screen-reader-text">: <?php the_title(); ?></span>` dentro del enlace `<a>`.
 7. **Descubribilidad Agéntica (`llms.txt`):**
-   - Garantizar un archivo `/llms.txt` válido en Markdown con al menos un encabezado `# Nombre de la Marca` (H1) describiendo servicios, ubicación, horarios y URLs clave.
+   - Garantizar un archivo `/llms.txt` válido en Markdown con al menos un encabezado `# Nombre de la Marca` (H1) y **enlaces en formato Markdown estricto `[Título](https://...)`** (nunca URLs planas sin corchetes, ya que Lighthouse 13+ marca error *"Al parecer, el archivo no contiene ningún vínculo"*).
+8. **Blindaje Anti-`NO_LCP` y Anti-`CLS` en Modales, Popups y Banner de Cookies:**
+   - **PROHIBIDO** abrir popups promocionales o banners flotantes con `setTimeout` en los primeros 0–10 segundos de carga inicial (disparan `NO_LCP` y `CLS > 0.1` en Lighthouse). Dispararlos únicamente tras la primera interacción real del usuario (`scroll > 220px` o `pointerdown`).
+   - **PROHIBIDO** poner `aria-hidden="true"` en el contenedor de la imagen Hero LCP o dejar `alt=""` en el LCP principal; siempre usar `srcset` + `sizes` + `width`/`height` exactos acordes a la proporción real (también en logotipos y flyers dinámicos).
+9. **SEO 100 & Contraste de Pie de Página (WCAG AA >= 4.5:1):**
+   - Imprimir siempre `<meta name="description" content="..." />` explícito en `wp_head` (nunca depender únicamente de un plugin sin verificar su salida en portada).
+   - Verificar siempre que el fondo del `<footer>` contraste >= 7:1 con enlaces legales, botones `Copiar`, `Configurar Cookies` y créditos, y que textos `<small>` dentro de tarjetas claras usen color oscuro (`#1B3B4B` o `#4A433D`).
+   - Enviar encabezados de seguridad HTTP (`Strict-Transport-Security`, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`).
+10. **Fidelidad 1:1 al migrar de Fase 1 (HTML) a Fase 2 (WordPress):**
+    - Al pasar un prototipo aprobado de Fase 1 a WordPress, **PROHIBIDO** reescribir o simplificar el CSS/HTML aprobado. Se debe portar **1:1 verbatim** conservando paleta exacta, reseñas, historia y estructura, añadiendo encima solo los módulos dinámicos de WordPress.

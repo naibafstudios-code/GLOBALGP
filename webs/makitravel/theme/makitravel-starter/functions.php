@@ -88,7 +88,15 @@ add_action( 'wp_enqueue_scripts', function () {
  */
 add_action( 'wp_head', function () {
 	$img_uri = MAKI_THEME_URI . '/assets/img';
+	$meta_desc = 'MAKITRAVEL: más de 20 años de experiencia en viajes nacionales e internacionales desde Colombia. Reserva con 35% de descuento y paga a cuotas sin intereses ni cuotas de manejo. Consulta Gratuita.';
+	if ( is_singular() && ! is_front_page() ) {
+		$ex = wp_strip_all_tags( get_the_excerpt() );
+		if ( $ex ) { $meta_desc = wp_trim_words( $ex, 26, '...' ); }
+	} elseif ( is_home() ) {
+		$meta_desc = 'Blog de MAKITRAVEL: 10 guías completas sobre Punta Cana, San Andrés, Eje Cafetero, Santander, Las Lajas, cuotas sin intereses, equipaje y asistencia médica.';
+	}
 	?>
+	<meta name="description" content="<?php echo esc_attr( $meta_desc ); ?>" />
 	<link rel="icon" type="image/png" href="<?php echo esc_url( $img_uri . '/favicon.png' ); ?>" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -96,7 +104,7 @@ add_action( 'wp_head', function () {
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
 	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
 	<?php if ( is_front_page() ) : ?>
-	<link rel="preload" as="image" href="<?php echo esc_url( $img_uri . '/hero-real.webp' ); ?>" imagesrcset="<?php echo esc_url( $img_uri . '/hero-real-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.webp' ); ?> 1600w" imagesizes="(max-width: 768px) 100vw, 1220px" fetchpriority="high" />
+	<link rel="preload" as="image" href="<?php echo esc_url( $img_uri . '/hero-real.webp' ); ?>" imagesrcset="<?php echo esc_url( $img_uri . '/hero-real-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.webp' ); ?> 1200w" imagesizes="(max-width: 768px) 100vw, 1220px" fetchpriority="high" />
 	<?php endif; ?>
 	<?php
 	$bundle_path = MAKI_THEME_DIR . '/assets/css/bundle.min.css';
@@ -191,11 +199,11 @@ add_action( 'init', function () {
 		echo "- Cobertura: 100% Online / Remoto para toda Colombia desde Madrid, Cundinamarca\n";
 		echo "- Horario de atención: Lunes a Sábado, 8:30 a.m. a 7:00 p.m.\n\n";
 		echo "## Enlaces Clave\n";
-		echo "- Inicio y Cotizador: " . home_url( '/' ) . "\n";
-		echo "- Blog y Guías de Viaje: " . home_url( '/blog/' ) . "\n";
-		echo "- Política de Privacidad (Ley 1581 de 2012): " . home_url( '/politica-de-privacidad/' ) . "\n";
-		echo "- Política de Cookies: " . home_url( '/politica-de-cookies/' ) . "\n";
-		echo "- Términos y Condiciones: " . home_url( '/terminos-y-condiciones/' ) . "\n";
+		echo "- [Inicio y Cotizador](" . home_url( '/' ) . "): Cotiza viajes nacionales e internacionales con 35% OFF y cuotas sin intereses.\n";
+		echo "- [Blog y 10 Guías SEO de Viaje](" . home_url( '/blog/' ) . "): Guías prácticas sobre Punta Cana, San Andrés, Eje Cafetero, Santander y Las Lajas.\n";
+		echo "- [Política de Privacidad — Ley 1581 de 2012](" . home_url( '/politica-de-privacidad/' ) . "): Tratamiento de datos personales y Habeas Data.\n";
+		echo "- [Política de Cookies](" . home_url( '/politica-de-cookies/' ) . "): Gestión de preferencias de cookies.\n";
+		echo "- [Términos y Condiciones](" . home_url( '/terminos-y-condiciones/' ) . "): Condiciones de reserva, cuotas sin intereses y protección al consumidor.\n";
 		exit;
 	}
 }, 1 );
@@ -249,3 +257,17 @@ add_filter( 'the_content', function ( $content ) {
 	}
 	return $content;
 }, 1 );
+
+/**
+ * Security Headers (HSTS, COOP, XFO, nosniff, Referrer-Policy)
+ */
+add_action( 'send_headers', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	header( 'Strict-Transport-Security: max-age=31536000; includeSubDomains' );
+	header( 'X-Frame-Options: SAMEORIGIN' );
+	header( 'X-Content-Type-Options: nosniff' );
+	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
+	header( 'Cross-Origin-Opener-Policy: same-origin-allow-popups' );
+} );
