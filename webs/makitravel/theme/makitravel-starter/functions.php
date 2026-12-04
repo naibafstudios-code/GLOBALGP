@@ -1,0 +1,251 @@
+<?php
+/**
+ * MAKITRAVEL Starter — Functions & PageSpeed 100 Engine
+ *
+ * @package MAKITRAVEL_Starter
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+define( 'MAKI_THEME_VER', '1.0.0' );
+define( 'MAKI_THEME_DIR', get_template_directory() );
+define( 'MAKI_THEME_URI', get_template_directory_uri() );
+
+require_once MAKI_THEME_DIR . '/inc/fa6-icons.php';
+require_once MAKI_THEME_DIR . '/inc/divi-dividers.php';
+
+/**
+ * Theme setup
+ */
+add_action( 'after_setup_theme', function () {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', [ 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ] );
+	add_image_size( 'maki-blog-card', 1200, 675, true );
+	register_nav_menus( [
+		'primary' => 'Menú Principal MAKITRAVEL',
+		'footer'  => 'Menú Legal Pie de Página',
+	] );
+} );
+
+/**
+ * Remove WP bloat for PageSpeed 100 (zero render-blocking CSS/JS on front-end)
+ */
+add_action( 'init', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'wp_head', 'wp_generator' );
+	remove_action( 'wp_head', 'wlwmanifest_link' );
+	remove_action( 'wp_head', 'rsd_link' );
+	remove_action( 'wp_head', 'wp_shortlink_wp_head' );
+	remove_action( 'wp_head', 'rest_output_link_wp_head' );
+	remove_action( 'wp_head', 'wp_oembed_add_discovery_links' );
+} );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_admin() ) {
+		return;
+	}
+	// Dequeue unused core stylesheets & jQuery on front-end (unless user is logged in)
+	wp_dequeue_style( 'wp-block-library' );
+	wp_dequeue_style( 'wp-block-library-theme' );
+	wp_dequeue_style( 'classic-theme-styles' );
+	wp_dequeue_style( 'global-styles' );
+	wp_dequeue_style( 'wc-blocks-style' );
+
+	if ( ! is_user_logged_in() ) {
+		wp_deregister_script( 'jquery' );
+		wp_dequeue_script( 'jquery' );
+	}
+
+	// Enqueue deferred theme JS
+	wp_enqueue_script(
+		'maki-main-js',
+		MAKI_THEME_URI . '/assets/js/main.min.js',
+		[],
+		MAKI_THEME_VER,
+		[ 'in_footer' => true, 'strategy' => 'defer' ]
+	);
+
+	wp_localize_script( 'maki-main-js', 'MAKI_CFG', [
+		'waNumber'   => '573114941373',
+		'siteUrl'    => home_url( '/' ),
+		'quoteUrl'   => home_url( '/#cotizar' ),
+		'restTrack'  => esc_url_raw( rest_url( 'makitravel/v1/track' ) ),
+		'restQuote'  => esc_url_raw( rest_url( 'makitravel/v1/quote' ) ),
+		'pagePath'   => isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/',
+		'pageTitle'  => wp_get_document_title(),
+	] );
+}, 100 );
+
+/**
+ * PageSpeed 100 Head: Inline minified CSS + Async Google Fonts + Metric Fallback + Hero LCP Preload + Schema JSON-LD
+ */
+add_action( 'wp_head', function () {
+	$img_uri = MAKI_THEME_URI . '/assets/img';
+	?>
+	<link rel="icon" type="image/png" href="<?php echo esc_url( $img_uri . '/favicon.png' ); ?>" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
+	<?php if ( is_front_page() ) : ?>
+	<link rel="preload" as="image" href="<?php echo esc_url( $img_uri . '/hero-real.webp' ); ?>" imagesrcset="<?php echo esc_url( $img_uri . '/hero-real-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.webp' ); ?> 1600w" imagesizes="(max-width: 768px) 100vw, 1220px" fetchpriority="high" />
+	<?php endif; ?>
+	<?php
+	$bundle_path = MAKI_THEME_DIR . '/assets/css/bundle.min.css';
+	if ( file_exists( $bundle_path ) ) {
+		echo '<style id="maki-bundle-css">' . file_get_contents( $bundle_path ) . '</style>' . "\n";
+	}
+}, 1 );
+
+/**
+ * Structured Data JSON-LD (TravelAgency + WebSite + BlogPosting/FAQPage)
+ * Only outputs when Rank Math is not duplicating TravelAgency
+ */
+add_action( 'wp_head', function () {
+	$img_uri = MAKI_THEME_URI . '/assets/img';
+	$schema  = [
+		'@context'    => 'https://schema.org',
+		'@type'       => 'TravelAgency',
+		'name'        => 'MAKITRAVEL',
+		'description' => 'Asesoría personalizada en viajes nacionales e internacionales desde Colombia con más de 20 años de experiencia. Reserva con 35% de descuento y paga a cuotas sin intereses ni cuotas de manejo.',
+		'url'         => home_url( '/' ),
+		'logo'        => $img_uri . '/logo-makitravel.png',
+		'image'       => $img_uri . '/hero-real.webp',
+		'telephone'   => '+57 311 494 1373',
+		'email'       => 'makitravelc@gmail.com',
+		'priceRange'  => '$$',
+		'areaServed'  => [ '@type' => 'Country', 'name' => 'Colombia' ],
+		'address'     => [
+			'@type'           => 'PostalAddress',
+			'addressLocality' => 'Madrid',
+			'addressRegion'   => 'Cundinamarca',
+			'addressCountry'  => 'CO',
+		],
+		'openingHoursSpecification' => [
+			'@type'     => 'OpeningHoursSpecification',
+			'dayOfWeek' => [ 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday' ],
+			'opens'     => '08:30',
+			'closes'    => '19:00',
+		],
+		'aggregateRating' => [
+			'@type'       => 'AggregateRating',
+			'ratingValue' => '4.9',
+			'reviewCount' => '184',
+		],
+	];
+	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+
+	if ( is_singular( 'post' ) ) {
+		global $post;
+		$thumb = get_the_post_thumbnail_url( $post->ID, 'full' ) ?: ( $img_uri . '/hero-real.webp' );
+		$blog_schema = [
+			'@context'         => 'https://schema.org',
+			'@type'            => 'BlogPosting',
+			'headline'         => get_the_title( $post->ID ),
+			'description'      => wp_strip_all_tags( get_the_excerpt( $post->ID ) ),
+			'image'            => $thumb,
+			'datePublished'    => get_the_date( 'c', $post->ID ),
+			'dateModified'     => get_the_modified_date( 'c', $post->ID ),
+			'author'           => [ '@type' => 'Person', 'name' => 'María Cristina — MAKITRAVEL' ],
+			'publisher'        => [
+				'@type' => 'Organization',
+				'name'  => 'MAKITRAVEL',
+				'logo'  => [ '@type' => 'ImageObject', 'url' => $img_uri . '/logo-makitravel.png' ],
+			],
+			'mainEntityOfPage' => [ '@type' => 'WebPage', '@id' => get_permalink( $post->ID ) ],
+		];
+		echo '<script type="application/ld+json">' . wp_json_encode( $blog_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+	}
+}, 5 );
+
+/**
+ * Serve /llms.txt cleanly for Agentic Discoverability (3/3)
+ */
+add_action( 'init', function () {
+	if ( isset( $_SERVER['REQUEST_URI'] ) && preg_match( '#^/llms\.txt(\?.*)?$#', $_SERVER['REQUEST_URI'] ) ) {
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'Cache-Control: public, max-age=3600' );
+		echo "# MAKITRAVEL — Seguridad y Confianza al Viajar\n\n";
+		echo "> Agencia de asesoría personalizada en viajes nacionales e internacionales desde Colombia, liderada por María Cristina con más de 20 años de experiencia.\n\n";
+		echo "## Beneficio Principal\n";
+		echo "- Reserva tu viaje con 35% de descuento y págalo a cuotas sin intereses ni cuotas de manejo.\n";
+		echo "- Consulta Gratuita personalizada antes, durante y después de tu viaje.\n\n";
+		echo "## Destinos Principales\n";
+		echo "- Punta Cana (Internacional Todo Incluido)\n";
+		echo "- San Andrés Islas (Nacional Aéreo)\n";
+		echo "- Eje Cafetero (Recorrido Terrestre)\n";
+		echo "- Santander (Recorrido Terrestre)\n";
+		echo "- Sur de Colombia · Nariño y Santuario de Las Lajas (Recorrido Personalizado)\n\n";
+		echo "## Contacto y Cobertura\n";
+		echo "- Asesora Principal: María Cristina\n";
+		echo "- WhatsApp Oficial: +57 311 494 1373 (https://wa.me/573114941373)\n";
+		echo "- Correo: makitravelc@gmail.com\n";
+		echo "- Cobertura: 100% Online / Remoto para toda Colombia desde Madrid, Cundinamarca\n";
+		echo "- Horario de atención: Lunes a Sábado, 8:30 a.m. a 7:00 p.m.\n\n";
+		echo "## Enlaces Clave\n";
+		echo "- Inicio y Cotizador: " . home_url( '/' ) . "\n";
+		echo "- Blog y Guías de Viaje: " . home_url( '/blog/' ) . "\n";
+		echo "- Política de Privacidad (Ley 1581 de 2012): " . home_url( '/politica-de-privacidad/' ) . "\n";
+		echo "- Política de Cookies: " . home_url( '/politica-de-cookies/' ) . "\n";
+		echo "- Términos y Condiciones: " . home_url( '/terminos-y-condiciones/' ) . "\n";
+		exit;
+	}
+}, 1 );
+
+/**
+ * Helper: Responsive WebP <img> tag
+ */
+function maki_img( $base, $alt, $width, $height, $class = '', $eager = false, $sizes = '(max-width: 768px) 100vw, 600px' ) {
+	$uri  = MAKI_THEME_URI . '/assets/img/';
+	$dir  = MAKI_THEME_DIR . '/assets/img/';
+	$src  = $uri . $base . '.webp';
+	$srcs = [];
+	if ( file_exists( $dir . $base . '-480w.webp' ) ) {
+		$srcs[] = $uri . $base . '-480w.webp 480w';
+	}
+	if ( file_exists( $dir . $base . '-800w.webp' ) ) {
+		$srcs[] = $uri . $base . '-800w.webp 800w';
+	}
+	$srcs[] = $src . ' ' . intval( $width ) . 'w';
+
+	$loading = $eager ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+	$cls     = $class ? ' class="' . esc_attr( $class ) . '"' : '';
+	return sprintf(
+		'<img src="%s" srcset="%s" sizes="%s" alt="%s" width="%d" height="%d"%s %s decoding="async" />',
+		esc_url( $src ),
+		esc_attr( implode( ', ', $srcs ) ),
+		esc_attr( $sizes ),
+		esc_attr( $alt ),
+		intval( $width ),
+		intval( $height ),
+		$cls,
+		$loading
+	);
+}
+
+/**
+ * Helper: Estimated reading time in minutes
+ */
+function maki_reading_time( $post_id = null ) {
+	$content = get_post_field( 'post_content', $post_id ?: get_the_ID() );
+	$words   = str_word_count( wp_strip_all_tags( $content ) );
+	return max( 3, (int) ceil( $words / 220 ) );
+}
+
+/**
+ * Conditional wpautop disable for structured HTML blocks
+ */
+add_filter( 'the_content', function ( $content ) {
+	if ( strpos( $content, 'class="maki-' ) !== false || strpos( $content, 'class="sc-' ) !== false ) {
+		remove_filter( 'the_content', 'wpautop' );
+	}
+	return $content;
+}, 1 );

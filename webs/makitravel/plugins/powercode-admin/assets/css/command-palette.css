@@ -1,0 +1,153 @@
+/**
+ * POWERCode Admin - Command Palette Stylesheet
+ *
+ * @package POWERCode_Admin
+ * @version 3.0.0
+ */
+
+#powercode-palette-modal {
+  position: fixed;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  width: 580px;
+  max-width: 92vw;
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border-default);
+  border-radius: var(--pc-radius-xl);
+  box-shadow: var(--pc-shadow-xl);
+  z-index: 999999;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+#powercode-palette-modal.active {
+  transform: translateX(-50%) scale(1);
+  opacity: 1;
+  pointer-events: all;
+}
+
+.powercode-palette-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--pc-border-default);
+}
+
+#powercode-palette-input {
+  flex: 1;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 15px !important;
+  color: var(--pc-text-heading) !important;
+  padding: 0 !important;
+  outline: none !important;
+}
+
+.powercode-palette-esc {
+  background: var(--pc-bg-hover);
+  border: 1px solid var(--pc-border-default);
+  color: var(--pc-text-muted);
+  font-size: 10px;
+  font-family: var(--pc-font-mono);
+  padding: 2px 6px;
+  border-radius: var(--pc-radius-xs);
+}
+
+.powercode-palette-results {
+  max-height: 380px;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.palette-empty-state,
+.palette-loading {
+  padding: 30px;
+  text-align: center;
+  color: var(--pc-text-muted);
+  font-size: 13.5px;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: var(--pc-radius-md);
+  cursor: pointer;
+  transition: var(--pc-transition-fast);
+}
+
+.palette-item:hover,
+.palette-item.selected {
+  background: var(--pc-bg-hover);
+}
+
+.palette-item.selected {
+  border-left: 3px solid var(--pc-color-primary);
+}
+
+.palette-item-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pc-radius-sm);
+  background: var(--pc-color-primary-subtle);
+  color: var(--pc-color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.palette-item-text {
+  flex: 1;
+  overflow: hidden;
+}
+
+.palette-item-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--pc-text-heading);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.palette-item-sub {
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.palette-item-cat {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--pc-text-muted);
+  background: var(--pc-bg-hover);
+  border: 1px solid var(--pc-border-default);
+  padding: 2px 8px;
+  border-radius: var(--pc-radius-full);
+  text-transform: uppercase;
+}
+
+.powercode-palette-footer {
+  padding: 8px 18px;
+  border-top: 1px solid var(--pc-border-default);
+  background: var(--pc-bg-hover);
+  display: flex;
+  gap: 16px;
+  font-size: 11.5px;
+  color: var(--pc-text-muted);
+}
+
+.powercode-palette-footer kbd {
+  background: var(--pc-bg-surface);
+  border: 1px solid var(--pc-border-default);
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 10px;
+}

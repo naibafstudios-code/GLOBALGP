@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 44" fill="none">
+  <rect width="36" height="36" y="4" rx="10" fill="#6366F1"/>
+  <path d="M12 28V16L24 28V16" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="46" y="28" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="20" font-weight="800" letter-spacing="-0.5">NAIBAF<tspan fill="#818CF8">.</tspan></text>
+</svg>

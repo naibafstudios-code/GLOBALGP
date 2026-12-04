@@ -6,3 +6,7 @@ node_modules/
 .DS_Store
 tmp/
 dist/
+CREDENCIALES.md
+**/CREDENCIALES.md
+webs/*/CREDENCIALES.md
+**/.wp-secrets.json
