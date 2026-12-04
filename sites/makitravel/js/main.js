@@ -22,10 +22,15 @@
     return `${d}/${m}/${y}`;
   }
 
-  // Set default min dates (today) on all date inputs
-  const todayIso = new Date().toISOString().split('T')[0];
+  // Set default min (today) and max (+2 years) on all date inputs
+  const now = new Date();
+  const todayIso = now.toISOString().split('T')[0];
+  const maxDate = new Date(now);
+  maxDate.setFullYear(now.getFullYear() + 2);
+  const maxIso = maxDate.toISOString().split('T')[0];
   document.querySelectorAll('input[type="date"]').forEach((inp) => {
     inp.min = todayIso;
+    inp.max = maxIso;
   });
 
   // Keep return date >= start date
