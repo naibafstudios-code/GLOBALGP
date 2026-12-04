@@ -189,7 +189,7 @@ function maki_get_section_flyers() {
 	] );
 	$out = [];
 	foreach ( $posts as $p ) {
-		$img = get_the_post_thumbnail_url( $p->ID, 'large' );
+		$img = get_the_post_thumbnail_url( $p->ID, 'medium_large' );
 		if ( ! $img ) {
 			continue;
 		}
@@ -218,7 +218,7 @@ function maki_get_active_popup_flyer() {
 		return null;
 	}
 	$p   = $posts[0];
-	$img = get_the_post_thumbnail_url( $p->ID, 'large' );
+	$img = get_the_post_thumbnail_url( $p->ID, 'medium_large' );
 	if ( ! $img ) {
 		return null;
 	}

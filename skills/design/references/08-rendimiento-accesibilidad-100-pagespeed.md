@@ -81,3 +81,7 @@ Cada error en esta lista penaliza simultáneamente **Accesibilidad** y **Navegac
    - Enviar encabezados de seguridad HTTP (`Strict-Transport-Security`, `X-Frame-Options: SAMEORIGIN`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Cross-Origin-Opener-Policy`).
 10. **Fidelidad 1:1 al migrar de Fase 1 (HTML) a Fase 2 (WordPress):**
     - Al pasar un prototipo aprobado de Fase 1 a WordPress, **PROHIBIDO** reescribir o simplificar el CSS/HTML aprobado. Se debe portar **1:1 verbatim** conservando paleta exacta, reseñas, historia y estructura, añadiendo encima solo los módulos dinámicos de WordPress.
+11. **WordPress 6.8+ Speculation Rules, Fuentes `display=optional` y Logotipo Vectorial SVG (Light/Dark):**
+    - Desactivar siempre Speculative Loading en `functions.php` (`add_filter('wp_speculation_rules_configuration', '__return_null', 9999);`) y desencolar scripts de terceros innecesarios (`hostinger-reach-embed`) para evitar falsos `NO_LCP` en Lighthouse 13+.
+    - Usar `&display=optional` en Google Fonts junto con `@font-face` fallback métrico para garantizar `CLS = 0.000` en móvil 4G lento (y `3/3` en Navegación con Agentes).
+    - **PROHIBIDO** usar `filter: brightness(0) invert(1)` sobre logotipos PNG/WebP en el footer oscuro (deforma el isotipo en una mancha blanca). Usar siempre un logotipo **SVG vectorial nativo** con variantes `light` y `dark` (0 KiB de descarga externa y nitidez perfecta).

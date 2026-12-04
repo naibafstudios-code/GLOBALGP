@@ -100,9 +100,9 @@ add_action( 'wp_head', function () {
 	<link rel="icon" type="image/png" href="<?php echo esc_url( $img_uri . '/favicon.png' ); ?>" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
-	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" /></noscript>
+	<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" /></noscript>
 	<?php if ( is_front_page() ) : ?>
 	<link rel="preload" as="image" href="<?php echo esc_url( $img_uri . '/hero-real.webp' ); ?>" imagesrcset="<?php echo esc_url( $img_uri . '/hero-real-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.webp' ); ?> 1200w" imagesizes="(max-width: 768px) 100vw, 1220px" fetchpriority="high" />
 	<?php endif; ?>
@@ -271,3 +271,42 @@ add_action( 'send_headers', function () {
 	header( 'Referrer-Policy: strict-origin-when-cross-origin' );
 	header( 'Cross-Origin-Opener-Policy: same-origin-allow-popups' );
 } );
+
+/**
+ * Disable WP Speculative Loading & 3rd-party Hostinger Reach embed on front-end for Lighthouse 100
+ */
+add_filter( 'wp_speculation_rules_configuration', '__return_null', 9999 );
+
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_admin() ) { return; }
+	wp_dequeue_script( 'hostinger-reach-embed' );
+	wp_deregister_script( 'hostinger-reach-embed' );
+}, 9999 );
+
+/**
+ * Vectorized MAKITRAVEL SVG Logo (Light & Dark variants — razor sharp, 0 KiB image request)
+ */
+function maki_logo_svg( $variant = 'light' ) {
+	$is_dark = ( 'dark' === $variant );
+	$main    = $is_dark ? '#FFFFFF' : '#041E30';
+	$accent  = $is_dark ? '#14EFFF' : '#007A8C';
+	$sub     = $is_dark ? '#B8EBF5' : '#007A8C';
+	$plane   = $is_dark ? '#14EFFF' : '#041E30';
+	$ring    = $is_dark ? '#14EFFF' : '#00A9BE';
+
+	return '<svg class="maki-logo-svg" width="228" height="44" viewBox="0 0 260 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MAKITRAVEL — Seguridad y confianza al viajar">'
+		. '<g transform="translate(2,2)">'
+		. '<circle cx="22" cy="23" r="16.5" stroke="' . $accent . '" stroke-width="2.2" fill="none"/>'
+		. '<ellipse cx="22" cy="23" rx="8.5" ry="16.5" stroke="' . $accent . '" stroke-width="1.5" fill="none" opacity="0.85"/>'
+		. '<path d="M6 23H38" stroke="' . $accent . '" stroke-width="1.5" opacity="0.85"/>'
+		. '<path d="M9.5 14.5C13.5 16.2 17.5 17 22 17C26.5 17 30.5 16.2 34.5 14.5" stroke="' . $accent . '" stroke-width="1.4" opacity="0.75"/>'
+		. '<path d="M9.5 31.5C13.5 29.8 17.5 29 22 29C26.5 29 30.5 29.8 34.5 31.5" stroke="' . $accent . '" stroke-width="1.4" opacity="0.75"/>'
+		. '<path d="M4 34C10 40 27 38 38 22" stroke="' . $ring . '" stroke-width="2.4" stroke-linecap="round"/>'
+		. '<path d="M35.5 15.2L44.8 9.2L40.4 18.8L38.3 16.4L34.4 19.6L35.4 16.1L32.4 14.5L35.5 15.2Z" fill="' . $plane . '"/>'
+		. '</g>'
+		. '<text x="54" y="29" fill="' . $main . '" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="24" font-weight="800" font-style="italic" letter-spacing="0.04em">MAKITRAVEL</text>'
+		. '<line x1="54" y1="38.5" x2="68" y2="38.5" stroke="' . $accent . '" stroke-width="1.5" stroke-linecap="round"/>'
+		. '<text x="72" y="42" fill="' . $sub . '" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.03em">Seguridad y confianza al viajar</text>'
+		. '<line x1="234" y1="38.5" x2="248" y2="38.5" stroke="' . $accent . '" stroke-width="1.5" stroke-linecap="round"/>'
+		. '</svg>';
+}

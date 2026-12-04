@@ -1411,7 +1411,7 @@ body.admin-bar .site-header { top: 32px; }
 .footer-cookie-btn:hover { background: var(--cyan); color: var(--navy-deep); }
 .footer-bottom-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 0.8rem; color: rgba(255,255,255,.68); }
 .naibaf-credit a { color: var(--cyan); font-weight: 700; }
-.footer-logo { height: 42px; width: auto; margin-bottom: 14px; filter: brightness(0) invert(1); }
+.footer-logo { height: 42px; width: auto; margin-bottom: 14px;  }
 .footer-title { font-size: 0.96rem; font-weight: 800; color: var(--cyan); margin-bottom: 14px; }
 
 /* Icon-Only Floating WhatsApp with Periodic Bounce + "Consulta gratuita" Bubble */
@@ -1547,4 +1547,10 @@ body.admin-bar .site-header { top: 32px; }
 @media (max-width: 768px) {
   .site-footer .footer-grid { grid-template-columns: 1fr; }
   .brand-logo { width: 188px; height: 34px; }
+}
+
+.maki-logo-svg { display: block; height: 42px; width: auto; max-width: 228px; }
+.site-footer .maki-logo-svg { height: 44px; margin-bottom: 14px; }
+@media (max-width: 768px) {
+  .maki-logo-svg { height: 34px; max-width: 185px; }
 }
