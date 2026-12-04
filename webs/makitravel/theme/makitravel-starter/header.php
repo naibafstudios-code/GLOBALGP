@@ -42,7 +42,7 @@ $p       = $is_home ? '' : $home;
 <header class="site-header" id="site-header">
 	<div class="container header-inner">
 		<a href="<?php echo esc_url( $home ); ?>" aria-label="MAKITRAVEL Inicio" class="brand-link">
-			<img src="<?php echo esc_url( $img_uri . '/logo-makitravel-light.webp' ); ?>" alt="MAKITRAVEL — Seguridad y Confianza al Viajar" class="brand-logo" width="232" height="42" decoding="async" />
+			<img src="<?php echo esc_url( $img_uri . '/logo-makitravel-light-1x.webp?v=hq2' ); ?>" srcset="<?php echo esc_url( $img_uri . '/logo-makitravel-light-1x.webp?v=hq2' ); ?> 1x, <?php echo esc_url( $img_uri . '/logo-makitravel-light.webp?v=hq2' ); ?> 2x" alt="MAKITRAVEL — Seguridad y Confianza al Viajar" class="brand-logo" width="213" height="48" decoding="async" />
 		</a>
 
 		<nav aria-label="Navegación principal" class="desktop-nav">
@@ -71,7 +71,7 @@ $p       = $is_home ? '' : $home;
 <!-- Accessible Mobile Drawer (inert when closed for Accessibility 100) -->
 <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert>
 	<div class="mobile-drawer-head">
-		<img src="<?php echo esc_url( $img_uri . '/logo-makitravel-light.webp' ); ?>" alt="MAKITRAVEL — Seguridad y Confianza al Viajar" class="brand-logo" width="232" height="42" decoding="async" />
+		<img src="<?php echo esc_url( $img_uri . '/logo-makitravel-light-1x.webp?v=hq2' ); ?>" srcset="<?php echo esc_url( $img_uri . '/logo-makitravel-light-1x.webp?v=hq2' ); ?> 1x, <?php echo esc_url( $img_uri . '/logo-makitravel-light.webp?v=hq2' ); ?> 2x" alt="MAKITRAVEL — Seguridad y Confianza al Viajar" class="brand-logo" width="213" height="48" decoding="async" />
 		<button type="button" class="mobile-close" id="mobile-close" aria-label="Cerrar menú">
 			<?php echo sc_fa_svg( 'fa-solid fa-xmark', 'width:22px;height:22px;' ); ?>
 		</button>
