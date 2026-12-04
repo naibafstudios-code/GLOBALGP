@@ -98,6 +98,25 @@
   }
   pairDates('qp-start', 'qp-end');
   pairDates('bf-start', 'bf-end');
+  function setupYearButtons(groupSelector, targetInputId) {
+    const btns = document.querySelectorAll(groupSelector);
+    const input = document.getElementById(targetInputId);
+    if (!btns.length || !input) return;
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const year = btn.dataset.year;
+        btns.forEach((b) => b.classList.toggle('active', b === btn));
+        const base = input.value ? input.value.slice(5) : todayIso.slice(5);
+        const candidate = `${year}-${base}`;
+        input.value = candidate < todayIso ? todayIso : (candidate > maxIso ? maxIso : candidate);
+        input.dispatchEvent(new Event('change'));
+        showToast(`Año seleccionado: ${year}`);
+      });
+    });
+  }
+  setupYearButtons('[data-qp-year]', 'qp-start');
+  setupYearButtons('[data-bf-year]', 'bf-start');
+
 
   // Practical Calendar Presets (1-click season/month auto-fill bounded to max 2 years)
   function computePresetRange(preset) {

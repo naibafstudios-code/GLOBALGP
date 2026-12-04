@@ -50,7 +50,7 @@ $p       = $is_home ? '' : $home;
 				<li><a href="<?php echo esc_url( $p . '#destinos' ); ?>">Destinos</a></li>
 				<li><a href="<?php echo esc_url( $p . '#ofertas' ); ?>">Ofertas</a></li>
 				<li><a href="<?php echo esc_url( $p . '#tips' ); ?>">Tips</a></li>
-				<li><a href="<?php echo esc_url( $p . '#nosotros' ); ?>">Nosotros</a></li>
+				<li><a href="<?php echo esc_url( $p . '#historia' ); ?>">Nosotros</a></li>
 				<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Blog</a></li>
 				<li><a href="<?php echo esc_url( $p . '#cotizar' ); ?>">Cotizar</a></li>
 			</ul>
@@ -81,7 +81,7 @@ $p       = $is_home ? '' : $home;
 			<li><a href="<?php echo esc_url( $p . '#destinos' ); ?>">Destinos</a></li>
 			<li><a href="<?php echo esc_url( $p . '#ofertas' ); ?>">Ofertas y Flyers</a></li>
 			<li><a href="<?php echo esc_url( $p . '#tips' ); ?>">Tips de Viaje</a></li>
-			<li><a href="<?php echo esc_url( $p . '#nosotros' ); ?>">Nuestra Historia</a></li>
+			<li><a href="<?php echo esc_url( $p . '#historia' ); ?>">Nuestra Historia</a></li>
 			<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>">Blog de Viajes</a></li>
 			<li><a href="<?php echo esc_url( $p . '#opiniones' ); ?>">Opiniones</a></li>
 			<li><a href="<?php echo esc_url( $p . '#cotizar' ); ?>">Cotizar Gratis</a></li>
