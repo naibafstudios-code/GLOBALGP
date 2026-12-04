@@ -294,7 +294,7 @@ function maki_logo_svg( $variant = 'light' ) {
 	$plane   = $is_dark ? '#14EFFF' : '#041E30';
 	$ring    = $is_dark ? '#14EFFF' : '#00A9BE';
 
-	return '<svg class="maki-logo-svg" width="228" height="44" viewBox="0 0 260 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MAKITRAVEL — Seguridad y confianza al viajar">'
+	return '<svg class="maki-logo-svg" width="228" height="44" viewBox="0 0 272 50" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MAKITRAVEL — Seguridad y confianza al viajar">'
 		. '<g transform="translate(2,2)">'
 		. '<circle cx="22" cy="23" r="16.5" stroke="' . $accent . '" stroke-width="2.2" fill="none"/>'
 		. '<ellipse cx="22" cy="23" rx="8.5" ry="16.5" stroke="' . $accent . '" stroke-width="1.5" fill="none" opacity="0.85"/>'
@@ -306,7 +306,7 @@ function maki_logo_svg( $variant = 'light' ) {
 		. '</g>'
 		. '<text x="54" y="29" fill="' . $main . '" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="24" font-weight="800" font-style="italic" letter-spacing="0.04em">MAKITRAVEL</text>'
 		. '<line x1="54" y1="38.5" x2="68" y2="38.5" stroke="' . $accent . '" stroke-width="1.5" stroke-linecap="round"/>'
-		. '<text x="72" y="42" fill="' . $sub . '" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.03em">Seguridad y confianza al viajar</text>'
-		. '<line x1="234" y1="38.5" x2="248" y2="38.5" stroke="' . $accent . '" stroke-width="1.5" stroke-linecap="round"/>'
+		. '<text x="72" y="42" fill="' . $sub . '" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="9" font-weight="700" letter-spacing="0.02em">Seguridad y confianza al viajar</text>'
+		. '<line x1="246" y1="38.5" x2="262" y2="38.5" stroke="' . $accent . '" stroke-width="1.5" stroke-linecap="round"/>'
 		. '</svg>';
 }
