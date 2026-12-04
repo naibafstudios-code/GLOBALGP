@@ -102,7 +102,7 @@ $popup_flyer = function_exists( 'maki_get_active_popup_flyer' ) ? maki_get_activ
 	<div class="maki-modal-backdrop" data-close-flyer></div>
 	<div class="maki-modal-box maki-flyer-modal-box">
 		<button type="button" class="maki-modal-close" data-close-flyer aria-label="Cerrar promoción">
-			<?php echo sc_fa_svg( 'fa-solid fa-xmark', 'width:20px;height:20px;' ); ?>
+			<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 		</button>
 		<div class="maki-flyer-modal-media">
 			<img src="<?php echo esc_url( $popup_flyer['image'] ); ?>" alt="<?php echo esc_attr( $popup_flyer['title'] ); ?>" width="800" height="600" loading="lazy" decoding="async" />
@@ -142,7 +142,7 @@ $popup_flyer = function_exists( 'maki_get_active_popup_flyer' ) ? maki_get_activ
 		<div class="maki-cookie-modal-head">
 			<h2 id="cookie-modal-title">Preferencias de Cookies</h2>
 			<button type="button" class="maki-modal-close-inline" data-close-cookie aria-label="Cerrar preferencias de cookies">
-				<?php echo sc_fa_svg( 'fa-solid fa-xmark', 'width:18px;height:18px;' ); ?>
+				<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 			</button>
 		</div>
 		<p class="maki-cookie-intro">Administra qué categorías de cookies autorizas en MAKITRAVEL. Puedes cambiar tu elección en cualquier momento desde el pie de página.</p>

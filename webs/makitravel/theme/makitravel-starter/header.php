@@ -21,7 +21,7 @@ $p       = $is_home ? '' : $home;
 <!-- Topbar -->
 <div class="topbar">
 	<div class="container topbar-inner">
-		<div class="topbar-group">
+		<div class="topbar-group topbar-desktop-only">
 			<span>Atención 100% Online · Madrid, Cundinamarca y toda Colombia</span>
 			<span class="topbar-sep" aria-hidden="true">|</span>
 			<span>Lun – Sáb: 8:30 a.m. – 7:00 p.m.</span>
@@ -32,8 +32,8 @@ $p       = $is_home ? '' : $home;
 				+57 311 494 1373
 			</a>
 			<button type="button" class="brand-copy-btn" data-copy="+57 311 494 1373" aria-label="Copiar teléfono de MAKITRAVEL">Copiar</button>
-			<span class="topbar-sep" aria-hidden="true">|</span>
-			<a class="topbar-link" href="mailto:makitravelc@gmail.com">makitravelc@gmail.com</a>
+			<span class="topbar-sep topbar-desktop-only" aria-hidden="true">|</span>
+			<a class="topbar-link topbar-desktop-only" href="mailto:makitravelc@gmail.com">makitravelc@gmail.com</a>
 		</div>
 	</div>
 </div>
@@ -62,7 +62,7 @@ $p       = $is_home ? '' : $home;
 				<?php echo sc_fa_svg( 'fa-solid fa-arrow-right', 'width:13px;height:13px;', 'btn-arrow' ); ?>
 			</a>
 			<button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-drawer">
-				<?php echo sc_fa_svg( 'fa-solid fa-bars', 'width:20px;height:20px;' ); ?>
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
 			</button>
 		</div>
 	</div>
@@ -73,7 +73,7 @@ $p       = $is_home ? '' : $home;
 	<div class="mobile-drawer-head">
 		<img src="<?php echo esc_url( $img_uri . '/logo-makitravel-light-1x.webp?v=hq2' ); ?>" srcset="<?php echo esc_url( $img_uri . '/logo-makitravel-light-1x.webp?v=hq2' ); ?> 1x, <?php echo esc_url( $img_uri . '/logo-makitravel-light.webp?v=hq2' ); ?> 2x" alt="MAKITRAVEL — Seguridad y Confianza al Viajar" class="brand-logo" width="213" height="48" decoding="async" />
 		<button type="button" class="mobile-close" id="mobile-close" aria-label="Cerrar menú">
-			<?php echo sc_fa_svg( 'fa-solid fa-xmark', 'width:22px;height:22px;' ); ?>
+			<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
 		</button>
 	</div>
 	<nav aria-label="Menú móvil">
