@@ -448,8 +448,8 @@
       waWrap.classList.add('is-calling');
       setTimeout(() => waWrap.classList.remove('is-calling'), 3600);
     };
-    setTimeout(triggerCallout, 3200);
-    setInterval(triggerCallout, 9500);
+    setTimeout(triggerCallout, 6000);
+    setInterval(triggerCallout, 14000);
   }
 
   // Promo Flyer Popup (opens once per session after 5s)

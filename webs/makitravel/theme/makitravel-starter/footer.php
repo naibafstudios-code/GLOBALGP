@@ -82,7 +82,7 @@ $popup_flyer = function_exists( 'maki_get_active_popup_flyer' ) ? maki_get_activ
 
 <!-- Floating WhatsApp: Icon-only + periodic attention bounce + "Consulta gratuita" bubble -->
 <div class="maki-wa-wrap" id="maki-wa-wrap">
-	<span class="maki-wa-bubble" id="maki-wa-bubble" role="status" aria-live="polite">Consulta gratuita</span>
+	<span class="maki-wa-bubble" id="maki-wa-bubble" role="status" aria-live="polite"><span class="maki-wa-dot" aria-hidden="true"></span>Consulta gratuita</span>
 	<a
 		class="maki-wa-btn"
 		id="maki-wa-btn"
