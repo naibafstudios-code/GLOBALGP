@@ -102,9 +102,46 @@ Solo después de verificar que el sitio responde HTTP 200:
 node scripts/neon.js done <UUID> https://<slug>.naibaf.fun
 ```
 
-### Paso 8: Reporte final
+### Paso 8: Reporte final (Fase 1)
 Entrega:
 - Empresa y UUID
 - URL final en vivo (`https://<slug>.naibaf.fun`)
 - Tipo de despliegue (`Static — HTML/CSS/JS`)
 - Confirmación de actualización en Neon (`Ya se hizo`) y confirmación de que ningún otro sitio de la cuenta fue afectado.
+
+---
+
+## Flujo Completo Paso a Paso (Fase 2 — Migración 1:1 a WordPress + POWERCode Admin + Optimización Superior)
+
+Solo ejecutar cuando el usuario apruebe el prototipo visual de Fase 1:
+
+### Paso 1: Aprovisionar WordPress limpio en Hostinger
+- Instalar WordPress en `<slug>.naibaf.fun` vía API Hostinger (`POST /api/hosting/v1/accounts/u281761064/wordpress/installations`, `language: es_CO`, `login: naibaf_superadmin`, `email: fabbiandev@gmail.com`).
+- Instalar y activar plugins base gratuitos de alto rendimiento: **`seo-by-rank-math`** (SEO + Sitemap) y **`ultimate-addons-for-gutenberg` (Spectra)** (maquetador visual gratuito y ultra-rápido para que el cliente edite páginas y suba artículos; desencolar sus assets en `is_front_page()` para mantener PageSpeed 100).
+
+### Paso 2: Portar 1:1 el Diseño Aprobado a Tema Propio (`<slug>-starter`)
+- **PROHIBIDO** reescribir o simplificar el CSS/HTML aprobado en Fase 1: portar **1:1 verbatim** conservando paleta exacta, reseñas, historia, separadores Divi Zero-Seam (`divi-dividers.php`) y sliders multi-foto WebP reales.
+- Aplicar el estándar **PageSpeed 100/100/100/100 + 3/3 Agentes**:
+  - `bundle.min.css` inline en `wp_head`, cero Font Awesome CDN (`fa6-icons.php`), Google Fonts asíncronas con `&display=optional` + `@font-face` fallback métrico (`CLS = 0.000`).
+  - Desactivar Speculative Loading (`wp_speculation_rules_configuration => __return_null`) y `hostinger-reach-embed` para evitar falsos `NO_LCP` en Lighthouse 13+.
+  - `<meta name="description">` explícito, headers de seguridad (`HSTS`, `XFO`, `nosniff`, `COOP`), `/llms.txt` con enlaces Markdown `[Título](URL)`, y popups/cookies disparados solo tras scroll/interacción.
+  - Recorte de alta precisión (alpha matting) del logotipo del cliente en versiones `@1x/@2x` para fondo claro y fondo oscuro (nunca `filter: brightness(0) invert(1)`).
+
+### Paso 3: Integrar POWERCode Admin (Panel SaaS Moderno) + Plugin del Cliente
+- Desplegar **`powercode-admin`** (de `skills/design/assets/plugins/powercode-admin`) con:
+  - **Tokens Semánticos Nativos** sincronizados en `powercode_settings` (`theme_mode: hybrid`, `sidebar_bg`, `topbar_bg`, `primary_color`, `accent_color`, `custom_logo_url`, `custom_logo_dark_url`, `favicon_url`, `white_label_enabled: 1`, `pc_admin_slug: pc-admin`) — **nunca** pisar POWERCode con CSS crudo `!important`.
+  - **Analítica desbloqueada para el rol `editor`** (`edit_pages` en `class-analytics-ui.php`) para que el cliente pueda ver sus métricas completas.
+  - Protección de WP Admin Bar (`body.admin-bar .site-header { top: 32px; }`, móvil `46px`, `z-index: 99999` vs `#wpadminbar` `9990`) y logout limpio hacia `/pc-admin/?loggedout=true`.
+- Desplegar **`naibaf-maintenance-mode`** (listo en WP-Admin, apagado en producción) y el plugin propio del cliente (`<slug>-studio`) con:
+  - Gestor fácil de **Flyers y Popups** (subir imagen + switches Sección/Popup).
+  - **Panel de Métricas y Cotizaciones** accesible para `editor` y `administrator`.
+  - **Bloques Rápidos del Editor** (`register_block_pattern`) con la identidad del cliente.
+  - **Blindaje Anti-"Hello World"** (`pre_option_show_on_front => 'page'`).
+
+### Paso 4: Blog SEO (10 Artículos Pilares), Legal Colombia y Credenciales
+- Publicar `/blog/` + **10 artículos pilares SEO** (+1,800–2,000 palabras, 2 tablas comparativas, casos reales, FAQs `<details>`, miniaturas WebP 16:9 1:1 y meta Rank Math).
+- Crear páginas legales Colombia (Ley 1581/2012, Ley 1480/2011 + `sic.gov.co`, Ley 2300/2023, normativa sectorial) + Banner y Modal granular de Cookies + casilla Habeas Data no premarcada.
+- Crear usuarios estándar NAIBAF (`naibaf_superadmin` + `<cliente>` con rol `editor`) y guardar `webs/<slug>/CREDENCIALES.md` **solo en local (gitignored)**.
+
+### Paso 5: QA Multiscreen + Entrega Final
+- Verificar con Playwright en Desktop (`1440×900`) y Móvil (`390×844`): HTTP 200 en portada, `/blog/`, 10 artículos, páginas legales y `/llms.txt`, `0px` overflow, `0` errores JS, login verificado de `naibaf_superadmin` y `<cliente>`, y confirmación de que ningún otro sitio de Hostinger fue tocado.

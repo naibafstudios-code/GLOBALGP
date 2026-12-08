@@ -671,50 +671,56 @@ function maki_studio_run_seeder( WP_REST_Request $req ) {
 
 
 /**
- * 6. MAKITRAVEL Upgraded Admin Panel Color Palette (Clean Navy #041E30 + Cyan #14EFFF + Teal #007A8C)
+ * 6. Native POWERCode Admin SaaS Design Tokens Sync (MAKITRAVEL Brand Identity)
+ *    Uses official PowerCode_Settings tokens without overriding POWERCode's native SaaS UI.
  */
-add_action( 'admin_head', function () {
-	?>
-	<style id="maki-admin-palette">
-		:root {
-			--pc-color-primary: #007A8C !important;
-			--pc-color-accent: #14EFFF !important;
-			--pc-sidebar-bg: #041E30 !important;
-			--pc-bg-body: #F4F9FB !important;
-		}
-		body.wp-admin { background: #F4F9FB !important; }
-		#adminmenuback, #adminmenuwrap, #adminmenu { background: #041E30 !important; }
-		#adminmenu a { color: rgba(255,255,255,0.88) !important; }
-		#adminmenu li.menu-top:hover > a,
-		#adminmenu li.opensub > a.menu-top { background: #083954 !important; color: #14EFFF !important; }
-		#adminmenu li.current a.menu-top,
-		#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu {
-			background: linear-gradient(90deg, #007A8C 0%, #083954 100%) !important;
-			color: #FFFFFF !important;
-			box-shadow: inset 4px 0 0 #14EFFF !important;
-			font-weight: 700 !important;
-		}
-		#adminmenu .wp-submenu { background: #021428 !important; }
-		#adminmenu .wp-submenu a:hover,
-		#adminmenu .wp-submenu li.current a { color: #14EFFF !important; font-weight: 700 !important; }
-		#wpadminbar { background: #021428 !important; }
-		#wpadminbar .ab-item, #wpadminbar a.ab-item { color: #E6FCFF !important; }
-		.wp-core-ui .button-primary {
-			background: linear-gradient(135deg, #007A8C, #041E30) !important;
-			border-color: #006B7B !important;
-			color: #FFFFFF !important;
-			border-radius: 999px !important;
-			padding: 2px 16px !important;
-			font-weight: 700 !important;
-			box-shadow: 0 4px 12px rgba(4, 30, 48, 0.18) !important;
-		}
-		.wp-core-ui .button-primary:hover {
-			background: linear-gradient(135deg, #0091A6, #083954) !important;
-		}
-		.postbox, .card { border-radius: 14px !important; border-color: #DCECEF !important; box-shadow: 0 4px 14px rgba(4,30,48,0.04) !important; }
-	</style>
-	<?php
-}, 99 );
+add_action( 'admin_init', function () {
+	if ( get_option( 'maki_pc_tokens_v2' ) === '1' ) {
+		return;
+	}
+	$img_uri = get_template_directory_uri() . '/assets/img';
+	$cur     = get_option( 'powercode_settings', [] );
+	if ( ! is_array( $cur ) ) {
+		$cur = [];
+	}
+	$tokens = [
+		'brand_name'              => 'MAKITRAVEL',
+		'custom_logo_url'         => $img_uri . '/logo-makitravel-light.webp?v=hq2',
+		'custom_logo_dark_url'    => $img_uri . '/logo-makitravel-dark.webp?v=hq2',
+		'favicon_url'             => $img_uri . '/favicon.png',
+		'auto_sync_website_brand' => 0,
+		'white_label_enabled'     => 1,
+		'footer_text'             => 'Panel Administrativo <strong>MAKITRAVEL</strong> · Desarrollado por <strong>NAIBAF STUDIOS</strong>',
+		'theme_mode'              => 'hybrid',
+		'primary_color'           => '#007A8C',
+		'secondary_color'         => '#041E30',
+		'accent_color'            => '#14EFFF',
+		'sidebar_bg'              => '#041E30',
+		'sidebar_text'            => '#B8D4E0',
+		'sidebar_active_bg'       => '#007A8C',
+		'sidebar_active_text'     => '#FFFFFF',
+		'sidebar_sub_bg'          => '#021428',
+		'topbar_bg'               => '#021428',
+		'topbar_text'             => '#F1F9FB',
+		'main_bg'                 => '#F6FAFB',
+		'card_bg'                 => '#FFFFFF',
+		'card_border'             => '#DCECEF',
+		'border_radius'           => 12,
+		'sidebar_density'         => 'normal',
+		'text_heading_color'      => '#041E30',
+		'text_body_color'         => '#334E5E',
+		'text_muted_color'        => '#627785',
+		'link_color'              => '#007A8C',
+		'input_bg'                => '#FFFFFF',
+		'input_text'              => '#041E30',
+		'input_border'            => '#C9E1E6',
+		'input_focus'             => '#007A8C',
+		'pc_admin_enabled'        => 1,
+		'pc_admin_slug'           => 'pc-admin',
+	];
+	update_option( 'powercode_settings', array_merge( $cur, $tokens ) );
+	update_option( 'maki_pc_tokens_v2', '1' );
+}, 20 );
 
 /**
  * 7. Custom MAKITRAVEL Visual Editor Block Patterns (1-click article building for María Cristina)
