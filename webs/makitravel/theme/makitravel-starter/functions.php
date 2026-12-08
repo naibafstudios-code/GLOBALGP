@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MAKI_THEME_VER', '1.1.0' );
+define( 'MAKI_THEME_VER', '1.2.0' );
 define( 'MAKI_THEME_DIR', get_template_directory() );
 define( 'MAKI_THEME_URI', get_template_directory_uri() );
 
@@ -66,7 +66,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	// Enqueue deferred theme JS
 	wp_enqueue_script(
 		'maki-main-js',
-		MAKI_THEME_URI . '/assets/js/main.min.js',
+		MAKI_THEME_URI . '/assets/js/main.v120.min.js',
 		[],
 		MAKI_THEME_VER,
 		[ 'in_footer' => true, 'strategy' => 'defer' ]

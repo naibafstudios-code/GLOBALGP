@@ -102,14 +102,39 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
                   </div>
                 </div>
 
-                <div class="field">
-                  <label for="qp-people">Viajeros</label>
-                  <select id="qp-people">
-                    <option value="1 persona">1 persona</option>
-                    <option value="2 personas (Pareja)" selected>2 personas (Pareja)</option>
-                    <option value="3 a 5 personas (Familia)">3 a 5 personas (Familia)</option>
-                    <option value="Grupo (6+ personas)">Grupo (6+ personas)</option>
-                  </select>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="qp-origin">¿En qué ciudad estás?</label>
+                    <select id="qp-origin" data-origin-sync>
+                      <option value="Bogotá D.C.">Bogotá D.C.</option>
+                      <option value="Madrid / Sabana de Occidente">Madrid / Sabana</option>
+                      <option value="Medellín">Medellín</option>
+                      <option value="Cali">Cali</option>
+                      <option value="Barranquilla">Barranquilla</option>
+                      <option value="Bucaramanga">Bucaramanga</option>
+                      <option value="Pereira / Eje Cafetero">Pereira / Eje Cafetero</option>
+                      <option value="Cartagena">Cartagena</option>
+                      <option value="Santa Marta">Santa Marta</option>
+                      <option value="Villavicencio">Villavicencio</option>
+                      <option value="Ibagué">Ibagué</option>
+                      <option value="Manizales">Manizales</option>
+                      <option value="Armenia">Armenia</option>
+                      <option value="Cúcuta">Cúcuta</option>
+                      <option value="Pasto">Pasto</option>
+                      <option value="Neiva">Neiva</option>
+                      <option value="Tunja">Tunja</option>
+                      <option value="Otra ciudad de Colombia">Otra ciudad de Colombia</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="qp-people">Viajeros</label>
+                    <select id="qp-people">
+                      <option value="1 persona">1 persona</option>
+                      <option value="2 personas (Pareja)" selected>2 personas (Pareja)</option>
+                      <option value="3 a 5 personas (Familia)">3 a 5 personas (Familia)</option>
+                      <option value="Grupo (6+ personas)">Grupo (6+ personas)</option>
+                    </select>
+                  </div>
                 </div>
 
                 <button type="submit" class="btn btn-dark btn-lg" style="width:100%;">
@@ -267,165 +292,311 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
 
         $dest_catalog = [
           [
-            'slug'   => 'puntacana',
-            'name'   => 'Punta Cana',
-            'region' => 'Internacional · Todo Incluido',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Resorts todo incluido frente al mar turquesa, tiquetes ida y vuelta, traslados, alimentación ilimitada y asesoría de migración.',
-            'meta'   => 'Reserva 35% OFF · Cuotas 0%',
-            'slides' => ['puntacana-1', 'puntacana-2', 'puntacana-3'],
+            'slug'       => 'puntacana',
+            'name'       => 'Punta Cana',
+            'region'     => 'Internacional · Todo Incluido',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Resorts todo incluido frente al mar turquesa, tiquetes ida y vuelta, traslados, alimentación ilimitada y asesoría de migración.',
+            'meta'       => 'Reserva 35% OFF · Cuotas 0%',
+            'slides'     => ['puntacana-1', 'puntacana-2', 'puntacana-3'],
+            'headline'   => 'Disfruta un viaje soñado a Punta Cana Todo Incluido',
+            'story'      => 'Despierta frente a las palmeras de Playa Bávaro con restaurantes ilimitados, piscinas frente al mar Caribe y cero preocupaciones. Nosotros coordinamos tus vuelos desde tu ciudad más cercana, traslados privados y asistencia migratoria completa.',
+            'scarcity'   => 'El 35% OFF por reserva anticipada se agota · Solo quedan 2 cupos preferenciales esta semana',
+            'spots'      => 2,
+            'best_for'   => 'Parejas, familias y escapadas Todo Incluido',
+            'highlights' => ['Playa Bávaro y aguas turquesa todo el año', 'Resorts 4★ y 5★ con alimentación y bebidas ilimitadas', 'Excursión opcional a Isla Saona en catamarán', 'Asesoría de E-Ticket migratorio paso a paso'],
+            'includes'   => ['Vuelos ida y vuelta desde tu aeropuerto más cercano', 'Alojamiento Todo Incluido + traslados aeropuerto-hotel', 'Equipaje incluido (10 kg) + asistencia médica internacional', 'Acompañamiento humano 24/7 de María Cristina'],
+            'bf_value'   => 'Punta Cana (Aéreo Todo Incluido)',
           ],
           [
-            'slug'   => 'sanandres',
-            'name'   => 'San Andrés Islas',
-            'region' => 'Nacional · Mar de los 7 Colores',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Vuelos confirmados, hoteles verificados cerca a la playa, guía de tarjeta de turismo y tours opcionales a Johnny Cay y Acuario.',
-            'meta'   => 'Asistencia médica incluida',
-            'slides' => ['sanandres-1', 'sanandres-2'],
+            'slug'       => 'sanandres',
+            'name'       => 'San Andrés Islas',
+            'region'     => 'Nacional · Mar de los 7 Colores',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Vuelos confirmados, hoteles verificados cerca a la playa, guía de tarjeta de turismo y tours opcionales a Johnny Cay y Acuario.',
+            'meta'       => 'Asistencia médica incluida',
+            'slides'     => ['sanandres-1', 'sanandres-2', 'sanandres-3'],
+            'headline'   => 'Disfruta la magia de San Andrés y el Mar de los 7 Colores',
+            'story'      => 'Sumérgete en aguas cristalinas, recorre Johnny Cay y El Acuario, y descansa en hoteles verificados a pasos de Spratt Bight. Salimos desde tu ciudad más cercana con todo listo para que solo disfrutes.',
+            'scarcity'   => 'Tarifa preferencial 35% OFF por agotarse · Quedan solo 2 cupos para salidas de temporada',
+            'spots'      => 2,
+            'best_for'   => 'Familias, parejas y grupos de amigos',
+            'highlights' => ['Vuelta a la isla, Hoyo Soplador y West View', 'Tour en lancha a Johnny Cay y El Acuario', 'Playas de arena blanca en Spratt Bight y Rocky Cay', 'Guía clara de tarjeta de turismo OCCRE sin sorpresas'],
+            'includes'   => ['Tiquetes aéreos ida y vuelta desde tu ciudad', 'Hotel verificado con desayunos o Todo Incluido', 'Maleta de 10 kg + asistencia médica de viaje', 'Soporte personalizado antes y durante todo el viaje'],
+            'bf_value'   => 'San Andrés Islas (Aéreo)',
           ],
           [
-            'slug'   => 'santamarta',
-            'name'   => 'Santa Marta',
-            'region' => 'Nacional · Caribe y Tayrona',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Parque Tayrona, Playa Cristal, Bahía Concha y Rodadero con vuelos, alojamiento verificado y traslados seguros.',
-            'meta'   => 'Ideal playa y naturaleza',
-            'slides' => ['santamarta-1', 'santamarta-2', 'santamarta-3'],
+            'slug'       => 'santamarta',
+            'name'       => 'Santa Marta',
+            'region'     => 'Nacional · Caribe y Tayrona',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Parque Tayrona, Playa Cristal, Bahía Concha y Rodadero con vuelos, alojamiento verificado y traslados seguros.',
+            'meta'       => 'Ideal playa y naturaleza',
+            'slides'     => ['santamarta-1', 'santamarta-2', 'santamarta-3'],
+            'headline'   => 'Disfruta Santa Marta: donde la Sierra Nevada abraza el Caribe',
+            'story'      => 'Vive atardeceres dorados en El Rodadero, camina hacia Cabo San Juan en el Parque Tayrona y navega hasta Playa Cristal. Armamos tu plan completo saliendo desde tu ciudad más cercana.',
+            'scarcity'   => 'Cupos con 35% OFF casi agotados · Solo quedan 3 cupos disponibles con tarifa congelada',
+            'spots'      => 3,
+            'best_for'   => 'Amantes de la naturaleza, familias y parejas',
+            'highlights' => ['Cabo San Juan y senderos del Parque Tayrona', 'Playa Cristal, Bahía Concha y Playa Blanca', 'Centro Histórico, Parque de los Novios y Minca', 'Atardeceres frente al mar en El Rodadero o Bello Horizonte'],
+            'includes'   => ['Vuelos confirmados ida y vuelta desde tu aeropuerto', 'Hotel verificado cerca a la playa + traslados', 'Equipaje incluido (10 kg) + asistencia médica', 'Atención directa y real de María Cristina por WhatsApp'],
+            'bf_value'   => 'Santa Marta (Aéreo)',
           ],
           [
-            'slug'   => 'cartagena',
-            'name'   => 'Cartagena de Indias',
-            'region' => 'Nacional · Historia y Caribe',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Ciudad Amurallada, Castillo San Felipe, Bocagrande e Islas del Rosario con hoteles seleccionados y respaldo humano 24/7.',
-            'meta'   => 'Escapada romántica o familiar',
-            'slides' => ['cartagena-1', 'cartagena-2', 'cartagena-3'],
+            'slug'       => 'cartagena',
+            'name'       => 'Cartagena de Indias',
+            'region'     => 'Nacional · Historia y Caribe',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Ciudad Amurallada, Castillo San Felipe, Bocagrande e Islas del Rosario con hoteles seleccionados y respaldo humano 24/7.',
+            'meta'       => 'Escapada romántica o familiar',
+            'slides'     => ['cartagena-1', 'cartagena-2', 'cartagena-3'],
+            'headline'   => 'Disfruta Cartagena de Indias entre murallas, historia e islas',
+            'story'      => 'Camina por calles coloniales iluminadas en Getsemaní, navega a las aguas turquesa de Islas del Rosario y relájate en Bocagrande. Todo coordinado desde tu ciudad más cercana con precios claros.',
+            'scarcity'   => 'El 35% de descuento se agota rápido · Quedan solo 2 cupos hoteleros con cuotas 0%',
+            'spots'      => 2,
+            'best_for'   => 'Escapadas románticas, familias y celebraciones',
+            'highlights' => ['Ciudad Amurallada, Torre del Reloj y Getsemaní', 'Pasadía en Islas del Rosario y Playa Blanca Barú', 'Castillo de San Felipe y mirador de La Popa', 'Gastronomía caribeña y atardeceres en las murallas'],
+            'includes'   => ['Tiquetes aéreos ida y vuelta desde tu ciudad', 'Alojamiento en zona segura (Bocagrande o Centro)', 'Equipaje de 10 kg + asistencia médica incluida', 'Acompañamiento 24/7 sin intermediarios ni bots'],
+            'bf_value'   => 'Cartagena de Indias (Aéreo)',
           ],
           [
-            'slug'   => 'tolu',
-            'name'   => 'Tolú y Coveñas',
-            'region' => 'Nacional · Playas Tranquilas',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Aguas mansas ideales para viajar con niños y adultos mayores, hoteles frente al mar y excursiones al Archipiélago de San Bernardo.',
-            'meta'   => 'Favorito para familias',
-            'slides' => ['tolu-1', 'tolu-2', 'tolu-3'],
+            'slug'       => 'tolu',
+            'name'       => 'Tolú y Coveñas',
+            'region'     => 'Nacional · Playas Tranquilas',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Aguas mansas ideales para viajar con niños y adultos mayores, hoteles frente al mar y excursiones al Archipiélago de San Bernardo.',
+            'meta'       => 'Favorito para familias',
+            'slides'     => ['tolu-1', 'tolu-2', 'tolu-3'],
+            'headline'   => 'Disfruta la calma absoluta de Tolú, Coveñas e Isla Múcura',
+            'story'      => 'Playas de oleaje suave, brisa cálida y hoteles frente al mar perfectos para descansar en familia sin multitudes. Incluye la opción de conocer las aguas cristalinas del Archipiélago de San Bernardo.',
+            'scarcity'   => 'Promoción familiar 35% OFF por cerrar · Solo quedan 3 cupos con alojamiento frente al mar',
+            'spots'      => 3,
+            'best_for'   => 'Familias con niños, adultos mayores y descanso total',
+            'highlights' => ['Playas tranquilas y seguras en Coveñas y Tolú', 'Tour en lancha a Isla Múcura, Tintipán e Islote', 'Ciénaga de la Caimanera y avistamiento natural', 'Gastronomía costeña auténtica frente al mar'],
+            'includes'   => ['Tiquetes aéreos + traslados terrestres coordinados', 'Hotel verificado frente a la playa con alimentación', 'Equipaje incluido + asistencia médica de viaje', 'Reserva flexible a cuotas sin intereses ni manejo'],
+            'bf_value'   => 'Tolú y Coveñas (Aéreo)',
           ],
           [
-            'slug'   => 'cancun',
-            'name'   => 'Cancún · Riviera Maya',
-            'region' => 'Internacional · México',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Playas de arena blanca, resorts todo incluido, cenotes, Chichén Itzá y parques Xcaret con asesoría completa de requisitos.',
-            'meta'   => 'Reserva 35% OFF · Cuotas 0%',
-            'slides' => ['cancun-1', 'cancun-2', 'cancun-3'],
+            'slug'       => 'cancun',
+            'name'       => 'Cancún · Riviera Maya',
+            'region'     => 'Internacional · México',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Playas de arena blanca, resorts todo incluido, cenotes, Chichén Itzá y parques Xcaret con asesoría completa de requisitos.',
+            'meta'       => 'Reserva 35% OFF · Cuotas 0%',
+            'slides'     => ['cancun-1', 'cancun-2', 'cancun-3'],
+            'headline'   => 'Disfruta Cancún y Riviera Maya con Todo Incluido',
+            'story'      => 'Arena blanca como talco, mar azul eléctrico, cenotes sagrados y resorts espectaculares en la Zona Hotelera. Te guiamos en cada requisito de viaje a México para que ingreses con total tranquilidad.',
+            'scarcity'   => 'El 35% OFF internacional se agota · Quedan solo 2 cupos con tarifa congelada esta semana',
+            'spots'      => 2,
+            'best_for'   => 'Parejas, familias y viajes de ensueño',
+            'highlights' => ['Playa Delfines, Zona Hotelera e Isla Mujeres', 'Excursión a Chichén Itzá y cenotes de agua cristalina', 'Parques temáticos Xcaret, Xel-Há o Xplor', 'Resorts Todo Incluido con gastronomía internacional'],
+            'includes'   => ['Vuelos ida y vuelta desde tu ciudad más cercana', 'Resort Todo Incluido + traslados aeropuerto-hotel', 'Asistencia médica internacional + asesoría migratoria', 'Pago en cuotas 0% interés sin tarjeta obligatoria'],
+            'bf_value'   => 'Cancún (Aéreo Internacional)',
           ],
           [
-            'slug'   => 'guajira',
-            'name'   => 'La Guajira',
-            'region' => 'Nacional · Desierto y Mar',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Cabo de la Vela, Dunas de Taroa, Punta Gallinas y cultura Wayúu en expedición organizada con guías locales verificados.',
-            'meta'   => 'Experiencia inolvidable',
-            'slides' => ['guajira-1', 'guajira-2', 'guajira-3'],
+            'slug'       => 'guajira',
+            'name'       => 'La Guajira',
+            'region'     => 'Nacional · Desierto y Mar',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Cabo de la Vela, Dunas de Taroa, Punta Gallinas y cultura Wayúu en expedición organizada con guías locales verificados.',
+            'meta'       => 'Experiencia inolvidable',
+            'slides'     => ['guajira-1', 'guajira-2', 'guajira-3'],
+            'headline'   => 'Disfruta La Guajira: el encuentro épico del desierto y el mar',
+            'story'      => 'Contempla atardeceres únicos en el Pilón de Azúcar, deslízate por las Dunas de Taroa hasta el Caribe y vive la hospitalidad Wayúu en expedición 4x4 segura y 100% organizada.',
+            'scarcity'   => 'Expedición con cupo limitado · Quedan solo 2 cupos en camioneta 4x4 con 35% OFF',
+            'spots'      => 2,
+            'best_for'   => 'Aventureros, parejas y amantes de paisajes únicos',
+            'highlights' => ['Dunas de Taroa y el punto más norte: Punta Gallinas', 'Cabo de la Vela, Pilón de Azúcar y Playa Ojo de Agua', 'Salinas de Manaure y artesanías Wayúu auténticas', 'Transporte 4x4 certificado con guías locales expertos'],
+            'includes'   => ['Vuelos a Riohacha desde tu ciudad más cercana', 'Recorrido 4x4 organizado + hospedaje típico verificado', 'Alimentación en ruta + asistencia médica incluida', 'Acompañamiento constante de María Cristina'],
+            'bf_value'   => 'La Guajira (Aéreo)',
           ],
           [
-            'slug'   => 'curazao',
-            'name'   => 'Curazao',
-            'region' => 'Internacional · Caribe Holandés',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Arquitectura colonial de Willemstad, playas cristalinas como Grote Knip y Kenepa, sin visa para colombianos.',
-            'meta'   => 'Sin visa para colombianos',
-            'slides' => ['curazao-1', 'curazao-2', 'curazao-3'],
+            'slug'       => 'curazao',
+            'name'       => 'Curazao',
+            'region'     => 'Internacional · Caribe Holandés',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Arquitectura colonial de Willemstad, playas cristalinas como Grote Knip y Kenepa, sin visa para colombianos.',
+            'meta'       => 'Sin visa para colombianos',
+            'slides'     => ['curazao-1', 'curazao-2', 'curazao-3'],
+            'headline'   => 'Disfruta Curazao: el Caribe europeo sin necesidad de visa',
+            'story'      => 'Enamórate de las casas coloridas de Willemstad, cruza el puente flotante Reina Emma y nada en calas de agua turquesa como Grote Knip y Playa Kenepa. ¡Solo necesitas tu pasaporte vigente!',
+            'scarcity'   => 'Solo quedan 2 cupos con 35% OFF · Vuelos directos a Curazao se llenan rápido',
+            'spots'      => 2,
+            'best_for'   => 'Parejas, viajes sin visa y amantes del snorkel',
+            'highlights' => ['Willemstad Patrimonio UNESCO y Puente Reina Emma', 'Playas cristalinas: Grote Knip, Cas Abao y Mambo Beach', 'Snorkel con tortugas marinas en Playa Piskado', 'Sin visa para colombianos · Solo pasaporte vigente'],
+            'includes'   => ['Tiquetes aéreos ida y vuelta desde tu ciudad', 'Hotel verificado o Resort Todo Incluido + traslados', 'Asistencia médica internacional + guía Digital Card', 'Cuotas sin intereses ni cuotas de manejo'],
+            'bf_value'   => 'Curazao (Aéreo Internacional)',
           ],
           [
-            'slug'   => 'panama',
-            'name'   => 'Panamá',
-            'region' => 'Internacional · Ciudad y Playa',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Canal de Panamá, Casco Antiguo, compras en Albrook y resorts de playa o San Blas en un paquete súper completo.',
-            'meta'   => 'Compras + Canal + Playa',
-            'slides' => ['panama-1', 'panama-2', 'panama-3'],
+            'slug'       => 'panama',
+            'name'       => 'Panamá',
+            'region'     => 'Internacional · Ciudad y Playa',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Canal de Panamá, Casco Antiguo, compras en Albrook y resorts de playa o San Blas en un paquete súper completo.',
+            'meta'       => 'Compras + Canal + Playa',
+            'slides'     => ['panama-1', 'panama-2', 'panama-3'],
+            'headline'   => 'Disfruta Panamá: Canal, Casco Antiguo, Compras y Playa',
+            'story'      => 'Combina la emoción del Canal de Panamá y las mejores tiendas en Albrook Mall con un resort frente al Pacífico o las islas paradisíacas de San Blas. Un viaje internacional súper completo y accesible.',
+            'scarcity'   => 'El 35% OFF en paquete Ciudad + Playa se agota · Quedan solo 3 cupos esta semana',
+            'spots'      => 3,
+            'best_for'   => 'Familias, compradores y parejas',
+            'highlights' => ['Esclusas de Miraflores en el Canal de Panamá', 'Casco Antiguo, Cinta Costera y Causeway de Amador', 'Tour de compras en Albrook Mall y Multiplaza', 'Opción de resort en Playa Blanca o pasadía a San Blas'],
+            'includes'   => ['Vuelos internacionales desde tu ciudad más cercana', 'Hotel en Ciudad de Panamá y/o Resort de Playa', 'Traslados aeropuerto-hotel + asistencia médica', 'Plan de cuotas 0% interés con asesoría personal'],
+            'bf_value'   => 'Panamá (Aéreo Internacional)',
           ],
           [
-            'slug'   => 'brasil',
-            'name'   => 'Brasil · Río de Janeiro',
-            'region' => 'Internacional · Sudamérica',
-            'mode'   => 'aereo',
-            'badge'  => 'Aéreo',
-            'desc'   => 'Cristo Redentor, Pan de Azúcar, Copacabana, Ipanema y escapada a Búzios con vuelos, hotel y asistencia médica internacional.',
-            'meta'   => 'Reserva 35% OFF · Cuotas 0%',
-            'slides' => ['brasil-1', 'brasil-2', 'brasil-3'],
+            'slug'       => 'brasil',
+            'name'       => 'Brasil · Río de Janeiro',
+            'region'     => 'Internacional · Sudamérica',
+            'mode'       => 'aereo',
+            'badge'      => 'Aéreo',
+            'desc'       => 'Cristo Redentor, Pan de Azúcar, Copacabana, Ipanema y escapada a Búzios con vuelos, hotel y asistencia médica internacional.',
+            'meta'       => 'Reserva 35% OFF · Cuotas 0%',
+            'slides'     => ['brasil-1', 'brasil-2', 'brasil-3'],
+            'headline'   => 'Disfruta Brasil: Río de Janeiro, Copacabana, Ipanema y Búzios',
+            'story'      => 'Sube al Cristo Redentor y al teleférico del Pan de Azúcar, vibra con la alegría de Copacabana e Ipanema y relájate en las playas cristalinas de Búzios. ¡Viaja solo con tu cédula o pasaporte!',
+            'scarcity'   => 'Tarifa internacional 35% OFF por agotarse · Solo quedan 2 cupos preferenciales',
+            'spots'      => 2,
+            'best_for'   => 'Parejas, grupos de amigos y viajeros culturales',
+            'highlights' => ['Cristo Redentor en el Corcovado y Pan de Azúcar', 'Playas icónicas de Copacabana e Ipanema', 'Escapada opcional a Búzios y Arraial do Cabo', 'Escaleras de Selarón, samba y gastronomía brasileña'],
+            'includes'   => ['Vuelos ida y vuelta desde tu aeropuerto más cercano', 'Hoteles seleccionados en Zona Sur (Copacabana/Ipanema)', 'Asistencia médica internacional + traslados', 'Separa tu cupo hoy a cuotas 0% sin tarjeta'],
+            'bf_value'   => 'Brasil · Río de Janeiro (Aéreo Internacional)',
           ],
           [
-            'slug'   => 'ejecafetero',
-            'name'   => 'Eje Cafetero',
-            'region' => 'Híbrido · Elige Avión o Carretera',
-            'mode'   => 'hibrido',
-            'badge'  => 'Aéreo o Terrestre',
-            'desc'   => 'Salento, Valle del Cocora, fincas cafeteras auténticas, termales y Parque del Café. Tú eliges si viajas en avión o transporte terrestre.',
-            'meta'   => 'Elige Aéreo o Terrestre',
-            'slides' => ['ejecafetero-1', 'ejecafetero-2', 'ejecafetero-3'],
+            'slug'       => 'ejecafetero',
+            'name'       => 'Eje Cafetero',
+            'region'     => 'Híbrido · Elige Avión o Carretera',
+            'mode'       => 'hibrido',
+            'badge'      => 'Aéreo o Terrestre',
+            'desc'       => 'Salento, Valle del Cocora, fincas cafeteras auténticas, termales y Parque del Café. Tú eliges si viajas en avión o transporte terrestre.',
+            'meta'       => 'Elige Aéreo o Terrestre',
+            'slides'     => ['ejecafetero-1', 'ejecafetero-2', 'ejecafetero-3'],
+            'headline'   => 'Disfruta el Eje Cafetero: Salento, Cocora y fincas mágicas',
+            'story'      => 'Respira aire puro entre las palmas de cera del Valle del Cocora, pasea por las calles coloridas de Salento, disfruta el Parque del Café y relájate en termales naturales. Tú decides si vas en avión o carretera.',
+            'scarcity'   => 'Fincas cafeteras con 35% OFF casi llenas · Solo quedan 3 cupos para este mes',
+            'spots'      => 3,
+            'best_for'   => 'Familias, parejas y escapadas de puente o vacaciones',
+            'highlights' => ['Valle del Cocora y Calle Real de Salento', 'Parque del Café y PANACA con entradas gestionadas', 'Termales de Santa Rosa de Cabal o San Vicente', 'Experiencia cafetera auténtica en finca tradicional'],
+            'includes'   => ['Opción Aérea o Terrestre saliendo desde tu ciudad', 'Alojamiento en finca hotel o hotel campestre verificado', 'Alimentación según plan + asistencia médica incluida', 'Cuotas sin intereses y acompañamiento de María Cristina'],
+            'bf_value'   => 'Eje Cafetero (Aéreo o Terrestre)',
           ],
           [
-            'slug'   => 'santander',
-            'name'   => 'Santander',
-            'region' => 'Híbrido · Elige Avión o Carretera',
-            'mode'   => 'hibrido',
-            'badge'  => 'Aéreo o Terrestre',
-            'desc'   => 'Cañón del Chicamocha, Barichara pueblo patrimonio y aventura en San Gil. Disponible con tiquetes aéreos o recorrido terrestre.',
-            'meta'   => 'Elige Aéreo o Terrestre',
-            'slides' => ['santander-1', 'santander-2', 'santander-3'],
+            'slug'       => 'santander',
+            'name'       => 'Santander',
+            'region'     => 'Híbrido · Elige Avión o Carretera',
+            'mode'       => 'hibrido',
+            'badge'      => 'Aéreo o Terrestre',
+            'desc'       => 'Cañón del Chicamocha, Barichara pueblo patrimonio y aventura en San Gil. Disponible con tiquetes aéreos o recorrido terrestre.',
+            'meta'       => 'Elige Aéreo o Terrestre',
+            'slides'     => ['santander-1', 'santander-2', 'santander-3'],
+            'headline'   => 'Disfruta Santander: Chicamocha, Barichara y aventura en San Gil',
+            'story'      => 'Sobrevuela el imponente Cañón del Chicamocha en teleférico, camina las calles empedradas de Barichara —el pueblo más lindo de Colombia— y vive la aventura de San Gil en avión o por carretera.',
+            'scarcity'   => 'El 35% OFF se cierra pronto · Quedan solo 2 cupos para salidas de temporada',
+            'spots'      => 2,
+            'best_for'   => 'Familias, parejas y amantes de pueblos patrimonio',
+            'highlights' => ['Parque Nacional del Chicamocha (PANACHI) y teleférico', 'Barichara y Guane: arquitectura colonial inolvidable', 'San Gil: rafting, parapente o Parque El Gallineral', 'Gastronomía santandereana y hoteles boutique'],
+            'includes'   => ['Transporte Aéreo o Terrestre desde tu ciudad más cercana', 'Hoteles seleccionados en San Gil, Barichara o Bucaramanga', 'Desayunos/cenas según plan + asistencia médica', 'Pago flexible en cuotas 0% sin tarjeta obligatoria'],
+            'bf_value'   => 'Santander (Aéreo o Terrestre)',
           ],
           [
-            'slug'   => 'doradal',
-            'name'   => 'Hacienda Nápoles · Doradal',
-            'region' => 'Híbrido · Antioquia y Río Claro',
-            'mode'   => 'hibrido',
-            'badge'  => 'Aéreo o Terrestre',
-            'desc'   => 'Parque Temático Hacienda Nápoles, La Aldea de Doradal ("Santorini Colombiano") y Reserva Río Claro, por aire o tierra.',
-            'meta'   => 'Ideal niños y familias',
-            'slides' => ['doradal-1', 'doradal-2', 'doradal-3'],
+            'slug'       => 'doradal',
+            'name'       => 'Hacienda Nápoles · Doradal',
+            'region'     => 'Híbrido · Antioquia y Río Claro',
+            'mode'       => 'hibrido',
+            'badge'      => 'Aéreo o Terrestre',
+            'desc'       => 'Parque Temático Hacienda Nápoles, La Aldea de Doradal ("Santorini Colombiano") y Reserva Río Claro, por aire o tierra.',
+            'meta'       => 'Ideal niños y familias',
+            'slides'     => ['doradal-1', 'doradal-2', 'doradal-3'],
+            'headline'   => 'Disfruta Hacienda Nápoles, Doradal y Reserva Río Claro',
+            'story'      => 'El plan favorito de los niños y familias: parques acuáticos y safari en Hacienda Nápoles, fotos espectaculares en La Aldea de Doradal ("Santorini Colombiano") y aguas cristalinas en Río Claro.',
+            'scarcity'   => 'Alta demanda familiar · Solo quedan 3 cupos con 35% OFF y pasaporte Safari',
+            'spots'      => 3,
+            'best_for'   => 'Familias con niños, colegios y grupos',
+            'highlights' => ['Parque Temático Hacienda Nápoles y parques acuáticos', 'La Aldea de Doradal ("Santorini Colombiano")', 'Reserva Natural Cañón de Río Claro', 'Clima cálido perfecto para piscina todo el año'],
+            'includes'   => ['Salida Aérea o Terrestre desde tu ciudad más cercana', 'Hotel con piscina en Doradal o zona Hacienda Nápoles', 'Pasaportes de ingreso + asistencia médica de viaje', 'Financiación directa a cuotas sin intereses'],
+            'bf_value'   => 'Hacienda Nápoles · Doradal (Aéreo o Terrestre)',
           ],
           [
-            'slug'   => 'quindiocali',
-            'name'   => 'Quindío y Cali',
-            'region' => 'Híbrido · Café y Capital de la Salsa',
-            'mode'   => 'hibrido',
-            'badge'  => 'Aéreo o Terrestre',
-            'desc'   => 'Combina la magia cafetera del Quindío con San Antonio, Cristo Rey, gastronomía y cultura caleña en vuelo o ruta terrestre.',
-            'meta'   => 'Elige Aéreo o Terrestre',
-            'slides' => ['quindiocali-1', 'quindiocali-2', 'quindiocali-3'],
+            'slug'       => 'quindiocali',
+            'name'       => 'Quindío y Cali',
+            'region'     => 'Híbrido · Café y Capital de la Salsa',
+            'mode'       => 'hibrido',
+            'badge'      => 'Aéreo o Terrestre',
+            'desc'       => 'Combina la magia cafetera del Quindío con San Antonio, Cristo Rey, gastronomía y cultura caleña en vuelo o ruta terrestre.',
+            'meta'       => 'Elige Aéreo o Terrestre',
+            'slides'     => ['quindiocali-1', 'quindiocali-2', 'quindiocali-3'],
+            'headline'   => 'Disfruta Quindío y Cali: paisajes cafeteros + sabor de la Salsa',
+            'story'      => 'Dos mundos increíbles en un solo viaje: la naturaleza verde del Quindío y el Parque del Café combinados con la alegría de Cali, el barrio San Antonio, Cristo Rey y su deliciosa gastronomía.',
+            'scarcity'   => 'Últimos 2 cupos con 35% OFF en ruta combinada Quindío + Cali',
+            'spots'      => 2,
+            'best_for'   => 'Familias, parejas y grupos culturales',
+            'highlights' => ['Parque del Café, Filandia y miradores del Quindío', 'Barrio San Antonio, Boulevard del Río y Cristo Rey en Cali', 'Show de salsa opcional y gastronomía vallecaucana', 'Ruta flexible en avión o transporte terrestre cómodo'],
+            'includes'   => ['Transporte Aéreo o Terrestre desde tu ciudad', 'Hoteles verificados en Quindío y Cali', 'Asistencia médica incluida + itinerario optimizado', 'Atención directa de María Cristina sin sobrecostos'],
+            'bf_value'   => 'Quindío y Cali (Aéreo o Terrestre)',
           ],
           [
-            'slug'   => 'laslajas',
-            'name'   => 'Sur de Colombia · Nariño y Las Lajas',
-            'region' => 'Recorrido Personalizado',
-            'mode'   => 'terrestre',
-            'badge'  => 'Terrestre / Personalizado',
-            'desc'   => 'Santuario de Las Lajas, Laguna de la Cocha y paisajes del sur colombiano con itinerario tranquilo adaptado a tu ritmo.',
-            'meta'   => '100% personalizado',
-            'slides' => ['laslajas-1', 'laslajas-2', 'laslajas-3'],
+            'slug'       => 'laslajas',
+            'name'       => 'Sur de Colombia · Nariño y Las Lajas',
+            'region'     => 'Recorrido Personalizado',
+            'mode'       => 'terrestre',
+            'badge'      => 'Terrestre / Personalizado',
+            'desc'       => 'Santuario de Las Lajas, Laguna de la Cocha y paisajes del sur colombiano con itinerario tranquilo adaptado a tu ritmo.',
+            'meta'       => '100% personalizado',
+            'slides'     => ['laslajas-1', 'laslajas-2', 'laslajas-3'],
+            'headline'   => 'Disfruta el Sur de Colombia: Santuario de Las Lajas y La Cocha',
+            'story'      => 'Maravíllate ante una de las iglesias más hermosas del mundo sobre el cañón del río Guáitara, navega la mística Laguna de la Cocha y disfruta un recorrido tranquilo diseñado totalmente a tu ritmo.',
+            'scarcity'   => 'Recorrido personalizado con 35% OFF · Solo quedan 2 cupos para la próxima salida',
+            'spots'      => 2,
+            'best_for'   => 'Familias, turismo espiritual, fotógrafos y adultos mayores',
+            'highlights' => ['Santuario de Nuestra Señora de Las Lajas e Ipiales', 'Laguna de la Cocha e Isla La Corota en lancha', 'Pasto, artesanías en barniz y miradores andinos', 'Opción de cruzar a Tulcán (Ecuador) en tu ruta'],
+            'includes'   => ['Ruta terrestre o combinación aérea a Pasto/Ipiales desde tu ciudad', 'Hoteles confortables + traslados privados seguros', 'Asistencia médica de viaje + itinerario sin afanes', 'Asesoría cercana y cuotas 0% sin tarjeta'],
+            'bf_value'   => 'Sur de Colombia · Nariño y Santuario de Las Lajas',
           ],
         ];
         ?>
 
         <div class="dest-header-row">
           <div>
-            <span class="brand-kicker brand-kicker--light">Catálogo Completo de Vacaciones</span>
+            <span class="brand-kicker brand-kicker--light">Catálogo Completo de Vacaciones · Fotos 100% Reales</span>
             <h2 class="section-title" style="color:#FFFFFF;">Elige tu Próximo Destino: Aéreo, Terrestre o Híbrido</h2>
-            <p class="section-desc" style="color:rgba(255,255,255,0.82);max-width:680px;">
-              Desliza las fotos reales de cada lugar, filtra por modalidad de viaje y cotiza con <strong>35% OFF y cuotas sin intereses ni cuotas de manejo</strong>.
+            <p class="section-desc" style="color:rgba(255,255,255,0.84);max-width:700px;">
+              <strong>Toca cualquier foto real</strong> para desplegar el plan detallado, los cupos disponibles con <strong>35% OFF</strong> y cotizar desde tu ciudad más cercana con cuotas sin intereses ni cuotas de manejo.
             </p>
+          </div>
+          <div class="dest-origin-bar">
+            <label for="dest-origin-select">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+              <span>¿En qué ciudad estás? (más cercana)</span>
+            </label>
+            <select id="dest-origin-select" data-origin-sync aria-label="Selecciona tu ciudad más cercana para cotizar">
+              <option value="Bogotá D.C.">Bogotá D.C.</option>
+              <option value="Madrid / Sabana de Occidente">Madrid / Sabana de Occidente</option>
+              <option value="Medellín">Medellín</option>
+              <option value="Cali">Cali</option>
+              <option value="Barranquilla">Barranquilla</option>
+              <option value="Bucaramanga">Bucaramanga</option>
+              <option value="Pereira / Eje Cafetero">Pereira / Eje Cafetero</option>
+              <option value="Cartagena">Cartagena</option>
+              <option value="Santa Marta">Santa Marta</option>
+              <option value="Villavicencio">Villavicencio</option>
+              <option value="Ibagué">Ibagué</option>
+              <option value="Manizales">Manizales</option>
+              <option value="Armenia">Armenia</option>
+              <option value="Cúcuta">Cúcuta</option>
+              <option value="Pasto">Pasto</option>
+              <option value="Neiva">Neiva</option>
+              <option value="Tunja">Tunja</option>
+              <option value="Otra ciudad de Colombia">Otra ciudad de Colombia</option>
+            </select>
           </div>
         </div>
 
@@ -456,14 +627,20 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
           ?>
             <article class="dest-slider-card" data-mode="<?php echo esc_attr( $d['mode'] ); ?>" data-reveal>
               <div class="dslider" data-dslider>
-                <div class="dslider-track">
+                <div
+                  class="dslider-track"
+                  data-open-dest="<?php echo esc_attr( $d['slug'] ); ?>"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Toca la foto de <?php echo esc_attr( $d['name'] ); ?> para ver el plan completo, cupos con 35% OFF y cotizar por WhatsApp"
+                >
                   <?php foreach ( $d['slides'] as $sidx => $sl ) : ?>
                     <div class="dslider-slide<?php echo 0 === $sidx ? ' is-active' : ''; ?>">
                       <img
-                        src="<?php echo esc_url( $img_uri . '/dest/' . $sl . '.webp' ); ?>"
-                        srcset="<?php echo esc_url( $img_uri . '/dest/' . $sl . '-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest/' . $sl . '.webp' ); ?> 960w"
+                        src="<?php echo esc_url( $img_uri . '/dest/' . $sl . '.webp?v=real2' ); ?>"
+                        srcset="<?php echo esc_url( $img_uri . '/dest/' . $sl . '-480w.webp?v=real2' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest/' . $sl . '.webp?v=real2' ); ?> 960w"
                         sizes="(max-width: 768px) 100vw, 400px"
-                        alt="<?php echo esc_attr( $d['name'] . ' — vista ' . ( $sidx + 1 ) . ' con MAKITRAVEL' ); ?>"
+                        alt="<?php echo esc_attr( $d['name'] . ' — fotografía real ' . ( $sidx + 1 ) . ' con MAKITRAVEL' ); ?>"
                         width="960"
                         height="540"
                         loading="lazy"
@@ -471,6 +648,10 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
                       />
                     </div>
                   <?php endforeach; ?>
+                  <span class="dslider-tap-hint" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+                    Ver plan y cupos
+                  </span>
                 </div>
 
                 <span class="dslider-mode-tag dslider-mode-tag--<?php echo esc_attr( $d['mode'] ); ?>">
@@ -493,6 +674,10 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
                 <span class="dslider-region"><?php echo esc_html( $d['region'] ); ?></span>
                 <h3><?php echo esc_html( $d['name'] ); ?></h3>
                 <p><?php echo esc_html( $d['desc'] ); ?></p>
+                <div class="dslider-scarcity">
+                  <span class="dslider-scarcity-dot" aria-hidden="true"></span>
+                  <span>Quedan solo <strong><?php echo intval( $d['spots'] ); ?> cupos</strong> con 35% OFF esta semana</span>
+                </div>
                 <div class="dslider-foot">
                   <span class="dslider-meta"><?php echo esc_html( $d['meta'] ); ?></span>
                   <button type="button" class="btn btn-cyan btn-sm" data-wa-dest="<?php echo esc_attr( $d['name'] . ' (' . $d['badge'] . ')' ); ?>">
@@ -896,6 +1081,30 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
                     </optgroup>
                   </select>
                 </div>
+              </div>
+
+              <div class="field">
+                <label for="bf-origin">¿En qué ciudad estás? (ciudad más cercana de salida)</label>
+                <select id="bf-origin" data-origin-sync>
+                  <option value="Bogotá D.C.">Bogotá D.C.</option>
+                  <option value="Madrid / Sabana de Occidente">Madrid / Sabana de Occidente</option>
+                  <option value="Medellín">Medellín</option>
+                  <option value="Cali">Cali</option>
+                  <option value="Barranquilla">Barranquilla</option>
+                  <option value="Bucaramanga">Bucaramanga</option>
+                  <option value="Pereira / Eje Cafetero">Pereira / Eje Cafetero</option>
+                  <option value="Cartagena">Cartagena</option>
+                  <option value="Santa Marta">Santa Marta</option>
+                  <option value="Villavicencio">Villavicencio</option>
+                  <option value="Ibagué">Ibagué</option>
+                  <option value="Manizales">Manizales</option>
+                  <option value="Armenia">Armenia</option>
+                  <option value="Cúcuta">Cúcuta</option>
+                  <option value="Pasto">Pasto</option>
+                  <option value="Neiva">Neiva</option>
+                  <option value="Tunja">Tunja</option>
+                  <option value="Otra ciudad de Colombia">Otra ciudad de Colombia</option>
+                </select>
               </div>
 
               <div class="year-row">
@@ -1313,6 +1522,128 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
       </div>
     </section>
 
-  
+    <!-- POPUP INTERACTIVO DE DESTINO (SE ABRE SOLO AL TOCAR UNA FOTO DEL CATÁLOGO) -->
+    <div id="maki-dest-modal" class="mdm-backdrop" role="dialog" aria-modal="true" aria-labelledby="mdm-title" hidden>
+      <div class="mdm-dialog" role="document">
+        <button type="button" class="mdm-close" id="mdm-close" aria-label="Cerrar ventana de destino">&times;</button>
+
+        <div class="mdm-layout">
+          <!-- Columna Visual: Fotografía Real HD + Miniaturas -->
+          <div class="mdm-media">
+            <div class="mdm-stage">
+              <img id="mdm-main-img" src="" alt="" width="960" height="540" decoding="async" />
+              <span class="mdm-badge" id="mdm-badge">Aéreo</span>
+            </div>
+            <div class="mdm-thumbs" id="mdm-thumbs" aria-label="Galería de fotos reales del destino"></div>
+            <div class="mdm-trust-strip">
+              <span>✓ 35% OFF Reserva Anticipada</span>
+              <span>✓ Cuotas 0% Interés ni Manejo</span>
+              <span>✓ Sin Tarjeta Obligatoria</span>
+              <span>✓ Asesoría Directa María Cristina</span>
+            </div>
+          </div>
+
+          <!-- Columna Conversión: Historia + Gatillos + Ciudad Más Cercana + CTA WhatsApp -->
+          <div class="mdm-content">
+            <div class="mdm-scarcity-bar" id="mdm-scarcity">
+              <span class="mdm-pulse" aria-hidden="true"></span>
+              <span id="mdm-scarcity-text">El 35% OFF por reserva anticipada se agota · Quedan solo 2 cupos esta semana</span>
+            </div>
+
+            <span class="mdm-region" id="mdm-region"></span>
+            <h3 class="mdm-title" id="mdm-title">Disfruta un viaje inolvidable</h3>
+            <p class="mdm-story" id="mdm-story"></p>
+
+            <div class="mdm-lists">
+              <div class="mdm-list-card">
+                <h4>Lo que vas a vivir</h4>
+                <ul id="mdm-highlights"></ul>
+              </div>
+              <div class="mdm-list-card">
+                <h4>Incluido en tu cotización</h4>
+                <ul id="mdm-includes"></ul>
+              </div>
+            </div>
+
+            <div class="mdm-quote-box">
+              <div class="mdm-quote-head">
+                <strong>Personaliza tu cotización ahora</strong>
+                <span>Te respondemos en minutos por WhatsApp</span>
+              </div>
+
+              <div class="mdm-form-grid">
+                <div class="mdm-field">
+                  <label for="mdm-origin">¿En qué ciudad estás? (más cercana)</label>
+                  <select id="mdm-origin" data-origin-sync>
+                    <option value="Bogotá D.C.">Bogotá D.C.</option>
+                    <option value="Madrid / Sabana de Occidente">Madrid / Sabana de Occidente</option>
+                    <option value="Medellín">Medellín</option>
+                    <option value="Cali">Cali</option>
+                    <option value="Barranquilla">Barranquilla</option>
+                    <option value="Bucaramanga">Bucaramanga</option>
+                    <option value="Pereira / Eje Cafetero">Pereira / Eje Cafetero</option>
+                    <option value="Cartagena">Cartagena</option>
+                    <option value="Santa Marta">Santa Marta</option>
+                    <option value="Villavicencio">Villavicencio</option>
+                    <option value="Ibagué">Ibagué</option>
+                    <option value="Manizales">Manizales</option>
+                    <option value="Armenia">Armenia</option>
+                    <option value="Cúcuta">Cúcuta</option>
+                    <option value="Pasto">Pasto</option>
+                    <option value="Neiva">Neiva</option>
+                    <option value="Tunja">Tunja</option>
+                    <option value="Otra ciudad de Colombia">Otra ciudad de Colombia</option>
+                  </select>
+                </div>
+
+                <div class="mdm-field">
+                  <label for="mdm-people">¿Cuántos viajan?</label>
+                  <select id="mdm-people">
+                    <option value="1 persona">1 persona</option>
+                    <option value="2 personas (Pareja)" selected>2 personas (Pareja)</option>
+                    <option value="3 a 5 personas (Familia)">3 a 5 personas (Familia)</option>
+                    <option value="Grupo (6+ personas)">Grupo (6+ personas)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mdm-field" id="mdm-origin-custom-wrap" hidden>
+                <label for="mdm-origin-custom">Escribe tu ciudad o municipio más cercano</label>
+                <input type="text" id="mdm-origin-custom" placeholder="Ej: Tunja, Facatativá, Sogamoso, Palmira..." />
+              </div>
+
+              <div class="mdm-field" id="mdm-mode-wrap" hidden>
+                <label for="mdm-mode-select">¿Cómo prefieres viajar? (Destino Híbrido)</label>
+                <select id="mdm-mode-select">
+                  <option value="Aéreo (Avión)">En Avión (Aéreo)</option>
+                  <option value="Terrestre (Carretera)">Por Carretera (Terrestre)</option>
+                  <option value="Aéreo o Terrestre (cotizar ambas opciones)">Cotizar ambas opciones (Aéreo y Terrestre)</option>
+                </select>
+              </div>
+
+              <p class="mdm-wa-preview" id="mdm-wa-preview"></p>
+
+              <div class="mdm-actions">
+                <a id="mdm-wa-cta" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-wa btn-lg mdm-wa-btn">
+                  Asegurar mi Cupo 35% OFF por WhatsApp
+                </a>
+                <button type="button" id="mdm-goto-form" class="btn btn-outline btn-sm mdm-sec-btn">
+                  Elegir fechas exactas en Agenda
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="application/json" id="maki-dest-data"><?php
+      echo wp_json_encode( [
+        'imgBase' => $img_uri . '/dest/',
+        'ver'     => 'real2',
+        'items'   => $dest_catalog,
+      ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+    ?></script>
+
 </main>
 <?php get_footer(); ?>

@@ -200,19 +200,42 @@
   if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
   if (drawer) drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 
+  // Sync Origin City across Hero, Catalog, Booking Form, and Destination Modal
+  const originSyncEls = document.querySelectorAll('[data-origin-sync]');
+  const getSelectedOrigin = () => {
+    const customInput = document.getElementById('mdm-origin-custom');
+    const primary = document.getElementById('dest-origin-select') || document.getElementById('qp-origin') || document.getElementById('bf-origin');
+    const val = primary ? primary.value : 'Bogotá D.C.';
+    if (val === 'Otra ciudad de Colombia' && customInput && customInput.value.trim()) {
+      return customInput.value.trim();
+    }
+    return val;
+  };
+  originSyncEls.forEach((sel) => {
+    sel.addEventListener('change', () => {
+      const v = sel.value;
+      originSyncEls.forEach((other) => {
+        if (other !== sel) other.value = v;
+      });
+    });
+  });
+
   // Hero Quick Planner Submit
   const quickForm = document.getElementById('quick-planner-form');
   if (quickForm) {
     quickForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      const origin = document.getElementById('qp-origin')?.value || getSelectedOrigin();
       const dest = document.getElementById('qp-dest').value;
       const start = formatDateES(document.getElementById('qp-start').value);
       const end = formatDateES(document.getElementById('qp-end').value);
       const people = document.getElementById('qp-people').value;
       trackEvent('whatsapp_click', 'hero-planner:' + dest);
       const msg = [
-        'Hola María Cristina (MAKITRAVEL), quiero mi *Consulta Gratuita* y conocer el beneficio del 35% OFF + cuotas sin intereses:',
+        `Hola María Cristina (MAKITRAVEL), estoy en *${origin}* y quiero viajar a *${dest}*.`,
+        'Me gustaría saber costos, fechas disponibles y presupuesto completo con el *35% OFF y cuotas sin intereses*:',
         '',
+        `- Ciudad más cercana: ${origin}`,
         `- Modalidad: ${heroMode}`,
         `- Destino: ${dest}`,
         `- Fecha de ida: ${start}`,
@@ -228,9 +251,12 @@
   document.querySelectorAll('[data-wa-dest]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const dest = btn.dataset.waDest;
+      const origin = getSelectedOrigin();
       trackEvent('whatsapp_click', 'dest:' + dest);
-      openWhatsApp(`Hola María Cristina (MAKITRAVEL), quiero mi *Consulta Gratuita* y cotización con 35% OFF y cuotas sin intereses para *${dest}*.`);
-      showToast(`Cotizando ${dest} en WhatsApp...`);
+      openWhatsApp(
+        `Hola María Cristina (MAKITRAVEL), estoy en *${origin}* y quiero viajar a *${dest}*. Me gustaría saber costos, disponibilidad de cupos con *35% OFF* y presupuesto en cuotas sin intereses.`
+      );
+      showToast(`Cotizando ${dest} desde ${origin}...`);
     });
   });
 
@@ -256,6 +282,7 @@
         return;
       }
       const name = document.getElementById('bf-name').value.trim() || 'Viajero';
+      const origin = document.getElementById('bf-origin')?.value || getSelectedOrigin();
       const phone = (document.getElementById('bf-phone')?.value || '').trim();
       const dest = document.getElementById('bf-dest').value;
       const people = document.getElementById('bf-people').value;
@@ -265,6 +292,7 @@
       const pay = document.getElementById('bf-pay').value;
       const notes = document.getElementById('bf-notes').value.trim();
       const incs = Array.from(document.querySelectorAll('[data-quote-inc]:checked')).map((el) => el.value);
+      const fullNotes = `Ciudad origen: ${origin}` + (notes ? ` | ${notes}` : '');
 
       let radicado = '';
       if (cfg.restQuote) {
@@ -272,7 +300,7 @@
           const res = await fetch(cfg.restQuote, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ name, phone, dest, people, start_date: startIso, end_date: endIso, slot, pay, inclusions: incs, notes })
+            body: JSON.stringify({ name, phone, dest, people, start_date: startIso, end_date: endIso, slot, pay, inclusions: incs, notes: fullNotes })
           });
           const data = await res.json();
           if (data && data.radicado) {
@@ -288,9 +316,9 @@
 
       trackEvent('whatsapp_click', 'full-quote:' + dest);
       const msg = [
-        'Hola María Cristina (MAKITRAVEL), quiero mi *Consulta Gratuita* y cotizar mi viaje:',
+        `Hola María Cristina (MAKITRAVEL), soy *${name}*, estoy en *${origin}* y quiero viajar a *${dest}*. Me gustaría saber costos y presupuesto completo con el 35% OFF:`,
         radicado ? `- Radicado: ${radicado}` : '',
-        `- Nombre: ${name}`,
+        `- Ciudad más cercana: ${origin}`,
         `- Destino: ${dest}`,
         `- Viajeros: ${people}`,
         `- Fecha de ida: ${formatDateES(startIso)}`,
@@ -575,12 +603,35 @@
     dots.forEach((d, i) => d.addEventListener('click', (e) => { e.stopPropagation(); stop(); go(i); start(); }));
 
     let touchX = 0;
-    slider.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; stop(); }, { passive: true });
+    let didSwipe = false;
+    slider.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; didSwipe = false; stop(); }, { passive: true });
     slider.addEventListener('touchend', (e) => {
       const dx = e.changedTouches[0].clientX - touchX;
-      if (Math.abs(dx) > 36) go(dx < 0 ? cur + 1 : cur - 1);
+      if (Math.abs(dx) > 28) {
+        didSwipe = true;
+        go(dx < 0 ? cur + 1 : cur - 1);
+        setTimeout(() => { didSwipe = false; }, 320);
+      }
       start();
     }, { passive: true });
+
+    const track = slider.querySelector('[data-open-dest]');
+    if (track) {
+      track.addEventListener('click', (e) => {
+        if (didSwipe) { e.preventDefault(); e.stopPropagation(); return; }
+        if (typeof window.__makiOpenDest === 'function') {
+          window.__makiOpenDest(track.dataset.openDest, cur);
+        }
+      });
+      track.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (typeof window.__makiOpenDest === 'function') {
+            window.__makiOpenDest(track.dataset.openDest, cur);
+          }
+        }
+      });
+    }
 
     let timer = null;
     const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
@@ -589,6 +640,162 @@
     slider.addEventListener('mouseleave', start);
     start();
   });
+
+  // Interactive Destination Detail Modal (Opens ONLY when tapping/clicking a destination photo)
+  const destModal = document.getElementById('maki-dest-modal');
+  const destDataTag = document.getElementById('maki-dest-data');
+  if (destModal && destDataTag) {
+    let destPayload = null;
+    try { destPayload = JSON.parse(destDataTag.textContent || '{}'); } catch {}
+    const destMap = new Map();
+    if (destPayload && Array.isArray(destPayload.items)) {
+      destPayload.items.forEach((item) => destMap.set(item.slug, item));
+    }
+
+    const elClose   = document.getElementById('mdm-close');
+    const elMainImg = document.getElementById('mdm-main-img');
+    const elBadge   = document.getElementById('mdm-badge');
+    const elThumbs  = document.getElementById('mdm-thumbs');
+    const elScarc   = document.getElementById('mdm-scarcity-text');
+    const elRegion  = document.getElementById('mdm-region');
+    const elTitle   = document.getElementById('mdm-title');
+    const elStory   = document.getElementById('mdm-story');
+    const elHigh    = document.getElementById('mdm-highlights');
+    const elInc     = document.getElementById('mdm-includes');
+    const elOrigin  = document.getElementById('mdm-origin');
+    const elCustomW = document.getElementById('mdm-origin-custom-wrap');
+    const elCustom  = document.getElementById('mdm-origin-custom');
+    const elPeople  = document.getElementById('mdm-people');
+    const elModeW   = document.getElementById('mdm-mode-wrap');
+    const elModeSel = document.getElementById('mdm-mode-select');
+    const elPreview = document.getElementById('mdm-wa-preview');
+    const elWaCta   = document.getElementById('mdm-wa-cta');
+    const elGoto    = document.getElementById('mdm-goto-form');
+
+    let activeItem = null;
+    let lastFocus = null;
+
+    const getModalOrigin = () => {
+      const val = elOrigin ? elOrigin.value : 'Bogotá D.C.';
+      if (val === 'Otra ciudad de Colombia' && elCustom && elCustom.value.trim()) {
+        return elCustom.value.trim();
+      }
+      return val;
+    };
+
+    const syncModalWhatsApp = () => {
+      if (!activeItem) return;
+      const isCustom = elOrigin && elOrigin.value === 'Otra ciudad de Colombia';
+      if (elCustomW) elCustomW.hidden = !isCustom;
+      const origin = getModalOrigin();
+      const people = elPeople ? elPeople.value : '2 personas (Pareja)';
+      const modeTxt = (activeItem.mode === 'hibrido' && elModeSel)
+        ? elModeSel.value
+        : activeItem.badge;
+
+      const msg = [
+        `Hola María Cristina (MAKITRAVEL), estoy en *${origin}* y quiero viajar a *${activeItem.name}* (${modeTxt}, ${people}).`,
+        `Vi que quedan solo *${activeItem.spots} cupos con 35% OFF* a cuotas sin intereses ni cuotas de manejo.`,
+        'Me gustaría saber costos, fechas disponibles y presupuesto completo para separar mi cupo.'
+      ].join(' ');
+
+      if (elPreview) {
+        elPreview.textContent = `“Estoy en ${origin} y quiero viajar a ${activeItem.name} (${people}) — quiero saber costos, cupos con 35% OFF y presupuesto.”`;
+      }
+      if (elWaCta) {
+        elWaCta.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+      }
+    };
+
+    const closeDestModal = () => {
+      destModal.classList.remove('is-open');
+      destModal.hidden = true;
+      document.body.classList.remove('mdm-lock');
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    };
+
+    window.__makiOpenDest = (slug, startSlideIdx = 0) => {
+      const item = destMap.get(slug);
+      if (!item || !destPayload) return;
+      activeItem = item;
+      lastFocus = document.activeElement;
+
+      const base = destPayload.imgBase || '';
+      const ver = destPayload.ver ? `?v=${destPayload.ver}` : '';
+      const slides = item.slides || [];
+      const activeIdx = Math.max(0, Math.min(startSlideIdx, slides.length - 1));
+
+      if (elMainImg && slides[activeIdx]) {
+        elMainImg.src = `${base}${slides[activeIdx]}.webp${ver}`;
+        elMainImg.alt = `${item.name} — fotografía real MAKITRAVEL`;
+      }
+      if (elBadge) elBadge.textContent = item.badge || 'Aéreo';
+      if (elScarc) elScarc.textContent = item.scarcity || `El 35% OFF se agota · Quedan solo ${item.spots || 2} cupos esta semana`;
+      if (elRegion) elRegion.textContent = `${item.region} · Ideal para: ${item.best_for || 'Familias y parejas'}`;
+      if (elTitle) elTitle.textContent = item.headline || `Disfruta un viaje a ${item.name}`;
+      if (elStory) elStory.textContent = item.story || item.desc || '';
+
+      if (elHigh) {
+        elHigh.innerHTML = (item.highlights || []).map((h) => `<li>${h}</li>`).join('');
+      }
+      if (elInc) {
+        elInc.innerHTML = (item.includes || []).map((h) => `<li>${h}</li>`).join('');
+      }
+      if (elThumbs) {
+        elThumbs.innerHTML = slides.map((sl, i) => (
+          `<button type="button" class="mdm-thumb${i === activeIdx ? ' is-active' : ''}" data-mdm-idx="${i}" aria-label="Ver foto ${i + 1} de ${item.name}">` +
+          `<img src="${base}${sl}-480w.webp${ver}" alt="${item.name} foto ${i + 1}" width="160" height="90" loading="lazy" />` +
+          `</button>`
+        )).join('');
+        elThumbs.querySelectorAll('.mdm-thumb').forEach((tb) => {
+          tb.addEventListener('click', () => {
+            const idx = parseInt(tb.dataset.mdmIdx || '0', 10);
+            if (elMainImg && slides[idx]) elMainImg.src = `${base}${slides[idx]}.webp${ver}`;
+            elThumbs.querySelectorAll('.mdm-thumb').forEach((x, xi) => x.classList.toggle('is-active', xi === idx));
+          });
+        });
+      }
+
+      if (elModeW) elModeW.hidden = item.mode !== 'hibrido';
+      if (elOrigin) {
+        const synced = document.getElementById('dest-origin-select')?.value;
+        if (synced) elOrigin.value = synced;
+      }
+
+      syncModalWhatsApp();
+      destModal.hidden = false;
+      requestAnimationFrame(() => destModal.classList.add('is-open'));
+      document.body.classList.add('mdm-lock');
+      if (elClose) elClose.focus();
+      trackEvent('dest_popup_open', slug);
+    };
+
+    [elOrigin, elPeople, elModeSel].forEach((el) => el && el.addEventListener('change', syncModalWhatsApp));
+    if (elCustom) elCustom.addEventListener('input', syncModalWhatsApp);
+    if (elWaCta) {
+      elWaCta.addEventListener('click', () => {
+        if (activeItem) trackEvent('whatsapp_click', 'dest-popup:' + activeItem.slug);
+      });
+    }
+    if (elGoto) {
+      elGoto.addEventListener('click', () => {
+        const bfDest = document.getElementById('bf-dest');
+        const bfOrigin = document.getElementById('bf-origin');
+        if (bfDest && activeItem && activeItem.bf_value) bfDest.value = activeItem.bf_value;
+        if (bfOrigin && elOrigin) bfOrigin.value = elOrigin.value;
+        closeDestModal();
+        const target = document.getElementById('cotizar');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+    if (elClose) elClose.addEventListener('click', closeDestModal);
+    destModal.addEventListener('click', (e) => {
+      if (e.target === destModal) closeDestModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !destModal.hidden) closeDestModal();
+    });
+  }
 
   // Smooth GPU Scroll Reveal for Destination Cards (below-the-fold only, zero CLS)
   if ('IntersectionObserver' in window && destCards.length) {
