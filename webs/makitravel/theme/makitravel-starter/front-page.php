@@ -16,7 +16,10 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
       <div class="container">
         <div class="hero-card">
           <div class="hero-bg">
-            <img src="<?php echo esc_url( $img_uri . '/hero-real.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/hero-real-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.webp' ); ?> 1200w" sizes="(max-width: 768px) 100vw, 1200px" alt="Destinos de viaje seguros con MAKITRAVEL" width="1200" height="669" fetchpriority="high" loading="eager" decoding="async" />
+            <picture>
+              <source type="image/avif" srcset="<?php echo esc_url( $img_uri . '/hero-real-480w.avif' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-640w.avif' ); ?> 640w, <?php echo esc_url( $img_uri . '/hero-real-800w.avif' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.avif' ); ?> 1200w" sizes="(max-width: 768px) 100vw, 1200px" />
+              <img src="<?php echo esc_url( $img_uri . '/hero-real.webp?v=opt2' ); ?>" srcset="<?php echo esc_url( $img_uri . '/hero-real-480w.webp?v=opt2' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-640w.webp?v=opt2' ); ?> 640w, <?php echo esc_url( $img_uri . '/hero-real-800w.webp?v=opt2' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.webp?v=opt2' ); ?> 1200w" sizes="(max-width: 768px) 100vw, 1200px" alt="Destinos de viaje seguros con MAKITRAVEL" width="1200" height="669" fetchpriority="high" loading="eager" decoding="async" />
+            </picture>
           </div>
 
           <div class="hero-grid">
@@ -125,9 +128,15 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
       <div class="container">
         <h2 class="statement-title">
           Da el paso y descubre
-          <img class="inline-thumb" src="<?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-sanandres-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-sanandres-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="San Andrés" width="78" height="40" loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="<?php echo esc_url( $img_uri . '/dest-sanandres-160w.avif' ); ?> 160w" sizes="(max-width: 768px) 56px, 78px" />
+            <img class="inline-thumb" src="<?php echo esc_url( $img_uri . '/dest-sanandres-160w.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-sanandres-160w.webp' ); ?> 160w" sizes="(max-width: 768px) 56px, 78px" alt="San Andrés" width="78" height="40" loading="lazy" decoding="async" />
+          </picture>
           los destinos
-          <img class="inline-thumb" src="<?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-las-lajas-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-las-lajas-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Santuario de Las Lajas" width="78" height="40" loading="lazy" />
+          <picture>
+            <source type="image/avif" srcset="<?php echo esc_url( $img_uri . '/dest-las-lajas-160w.avif' ); ?> 160w" sizes="(max-width: 768px) 56px, 78px" />
+            <img class="inline-thumb" src="<?php echo esc_url( $img_uri . '/dest-las-lajas-160w.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-las-lajas-160w.webp' ); ?> 160w" sizes="(max-width: 768px) 56px, 78px" alt="Santuario de Las Lajas" width="78" height="40" loading="lazy" decoding="async" />
+          </picture>
           que siempre soñaste.
         </h2>
         <p class="statement-sub">
@@ -190,7 +199,10 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
         <div class="trust-showcase">
           <div class="trust-photo-col">
             <div class="trust-photo">
-              <img src="<?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-puntacana-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-puntacana-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Resort frente al mar turquesa en Punta Cana" width="1000" height="747" loading="lazy" decoding="async" />
+              <picture>
+                <source type="image/avif" srcset="<?php echo esc_url( $img_uri . '/dest-puntacana-480w.avif' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-puntacana-600w.avif' ); ?> 600w, <?php echo esc_url( $img_uri . '/dest-puntacana-800w.avif' ); ?> 800w" sizes="(max-width: 768px) calc(100vw - 32px), 520px" />
+                <img src="<?php echo esc_url( $img_uri . '/dest-puntacana-800w.webp?v=opt2' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-puntacana-480w.webp?v=opt2' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-puntacana-600w.webp?v=opt2' ); ?> 600w, <?php echo esc_url( $img_uri . '/dest-puntacana-800w.webp?v=opt2' ); ?> 800w" sizes="(max-width: 768px) calc(100vw - 32px), 520px" alt="Resort frente al mar turquesa en Punta Cana" width="800" height="598" loading="lazy" decoding="async" />
+              </picture>
             </div>
             <div class="cyan-stats-bar" aria-label="Cifras de respaldo MAKITRAVEL">
               <div class="cyan-stat">

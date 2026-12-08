@@ -104,7 +104,7 @@ add_action( 'wp_head', function () {
 	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" media="print" onload="this.media='all'" />
 	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=optional" /></noscript>
 	<?php if ( is_front_page() ) : ?>
-	<link rel="preload" as="image" href="<?php echo esc_url( $img_uri . '/hero-real.webp' ); ?>" imagesrcset="<?php echo esc_url( $img_uri . '/hero-real-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.webp' ); ?> 1200w" imagesizes="(max-width: 768px) 100vw, 1220px" fetchpriority="high" />
+	<link rel="preload" as="image" type="image/avif" href="<?php echo esc_url( $img_uri . '/hero-real-800w.avif' ); ?>" imagesrcset="<?php echo esc_url( $img_uri . '/hero-real-480w.avif' ); ?> 480w, <?php echo esc_url( $img_uri . '/hero-real-640w.avif' ); ?> 640w, <?php echo esc_url( $img_uri . '/hero-real-800w.avif' ); ?> 800w, <?php echo esc_url( $img_uri . '/hero-real.avif' ); ?> 1200w" imagesizes="(max-width: 768px) 100vw, 1200px" fetchpriority="high" />
 	<?php endif; ?>
 	<?php
 	$bundle_path = MAKI_THEME_DIR . '/assets/css/bundle.min.css';

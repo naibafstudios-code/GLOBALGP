@@ -126,6 +126,7 @@ Solo ejecutar cuando el usuario apruebe el prototipo visual de Fase 1:
   - Desactivar Speculative Loading (`wp_speculation_rules_configuration => __return_null`) y `hostinger-reach-embed` para evitar falsos `NO_LCP` en Lighthouse 13+.
   - `<meta name="description">` explícito, headers de seguridad (`HSTS`, `XFO`, `nosniff`, `COOP`), `/llms.txt` con enlaces Markdown `[Título](URL)`, y popups/cookies disparados solo tras scroll/interacción.
   - Recorte de alta precisión (alpha matting) del logotipo del cliente en versiones `@1x/@2x` para fondo claro y fondo oscuro (nunca `filter: brightness(0) invert(1)`).
+  - **Entrega Óptima de Imágenes (`<picture>` AVIF + WebP):** Hero LCP (`480w/640w/800w/1200w` con `<link rel="preload" as="image" type="image/avif">`), fotos editoriales (`480w/600w/800w` con `sizes="(max-width: 768px) calc(100vw - 32px), 520px"`), y miniaturas inline (`<= 90px`) SIEMPRE con variante dedicada **`160w`** (`*-160w.avif`/`webp`, ~3 KiB) y `sizes="(max-width: 768px) 56px, 78px"` (jamás `800w` ni `100vw` en miniaturas).
 
 ### Paso 3: Integrar POWERCode Admin v4.1.2 (Panel Visual Inmersivo + PIFA + Admin Shell) + Plugin del Cliente
 - Desplegar **`powercode-admin` v4.1.2** (de `skills/design/assets/plugins/powercode-admin.zip`) y **`naibaf-maintenance-mode`** (inactivo en producción) como estándar obligatorio en todas las webs:
