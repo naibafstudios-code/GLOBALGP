@@ -49,12 +49,28 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
                 <div class="field">
                   <label for="qp-dest">Destino</label>
                   <select id="qp-dest">
-                    <option value="Punta Cana (Internacional Todo Incluido)">Punta Cana — Internacional Todo Incluido</option>
-                    <option value="San Andrés (Nacional Aéreo)">San Andrés — Mar de los 7 Colores</option>
-                    <option value="Eje Cafetero (Terrestre)">Eje Cafetero — Ruta Terrestre</option>
-                    <option value="Santander (Terrestre)">Santander — Chicamocha y Barichara</option>
-                    <option value="Sur de Colombia — Nariño y Santuario de Las Lajas">Sur de Colombia — Nariño y Las Lajas</option>
-                    <option value="Otro destino nacional o internacional">Otro destino a la medida</option>
+                    <optgroup label="Viajes Aéreos (Nacionales e Internacionales)">
+                      <option value="Punta Cana (Aéreo Todo Incluido)">Punta Cana — Internacional Todo Incluido</option>
+                      <option value="San Andrés Islas (Aéreo)">San Andrés Islas — Mar de los 7 Colores</option>
+                      <option value="Santa Marta (Aéreo)">Santa Marta — Tayrona y Caribe</option>
+                      <option value="Cartagena de Indias (Aéreo)">Cartagena de Indias — Ciudad Amurallada</option>
+                      <option value="Tolú y Coveñas (Aéreo)">Tolú y Coveñas — Playas Tranquilas</option>
+                      <option value="Cancún (Aéreo Internacional)">Cancún — Riviera Maya</option>
+                      <option value="La Guajira (Aéreo)">La Guajira — Cabo de la Vela y Dunas</option>
+                      <option value="Curazao (Aéreo Internacional)">Curazao — Caribe Holandés</option>
+                      <option value="Panamá (Aéreo Internacional)">Panamá — Canal, Ciudad y Playa</option>
+                      <option value="Brasil · Río de Janeiro (Aéreo Internacional)">Brasil — Río de Janeiro y Playas</option>
+                    </optgroup>
+                    <optgroup label="Híbridos (Elige Aéreo o Terrestre)">
+                      <option value="Eje Cafetero (Aéreo o Terrestre)">Eje Cafetero — Aéreo o Terrestre</option>
+                      <option value="Santander (Aéreo o Terrestre)">Santander — Chicamocha y Barichara (Aéreo o Terrestre)</option>
+                      <option value="Hacienda Nápoles · Doradal (Aéreo o Terrestre)">Hacienda Nápoles · Doradal (Aéreo o Terrestre)</option>
+                      <option value="Quindío y Cali (Aéreo o Terrestre)">Quindío y Cali (Aéreo o Terrestre)</option>
+                    </optgroup>
+                    <optgroup label="Recorrido Personalizado">
+                      <option value="Sur de Colombia · Nariño y Santuario de Las Lajas">Sur de Colombia — Nariño y Las Lajas</option>
+                      <option value="Otro destino nacional o internacional">Otro destino a la medida</option>
+                    </optgroup>
                   </select>
                 </div>
 
@@ -230,85 +246,250 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
     </section>
     <div class="divider-wrap-surface"><?php echo brand_render_divider( 'curved-layered', '#021428', 'bottom', '#14EFFF', 70 ); ?></div>
 
-    <!-- SHOWCASE VISIONARIO EN AZUL PROFUNDO CON FOTOS REALES DE DESTINOS (ESTILO EXPLORA) -->
+    <!-- SHOWCASE VISIONARIO EN AZUL PROFUNDO CON 15 DESTINOS, FILTROS AÉREO/HÍBRIDO/TERRESTRE Y SLIDERS REALES -->
     <section class="section section-navy" id="destinos">
       <div class="container">
-        <div class="vision-head">
-          <span class="brand-kicker brand-kicker--light">Destinos Reales • Nacionales e Internacionales</span>
-          <h2 class="section-title">De joyas de Colombia a destinos inolvidables del Caribe</h2>
-          <p class="section-desc">
-            Toca cualquier destino para recibir tu cotización clara y personalizada directamente en WhatsApp.
-          </p>
+        <?php
+        $ico_plane = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>';
+        $ico_car   = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-1h12v1a1 1 0 0 0 1 1h1a1 1 0 0 0 1-1v-8l-2.08-5.99zM6.5 16a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm11 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM5 11l1.5-4.5h11L19 11H5z"/></svg>';
+
+        $dest_catalog = [
+          [
+            'slug'   => 'puntacana',
+            'name'   => 'Punta Cana',
+            'region' => 'Internacional · Todo Incluido',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Resorts todo incluido frente al mar turquesa, tiquetes ida y vuelta, traslados, alimentación ilimitada y asesoría de migración.',
+            'meta'   => 'Reserva 35% OFF · Cuotas 0%',
+            'slides' => ['puntacana-1', 'puntacana-2', 'puntacana-3'],
+          ],
+          [
+            'slug'   => 'sanandres',
+            'name'   => 'San Andrés Islas',
+            'region' => 'Nacional · Mar de los 7 Colores',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Vuelos confirmados, hoteles verificados cerca a la playa, guía de tarjeta de turismo y tours opcionales a Johnny Cay y Acuario.',
+            'meta'   => 'Asistencia médica incluida',
+            'slides' => ['sanandres-1', 'sanandres-2'],
+          ],
+          [
+            'slug'   => 'santamarta',
+            'name'   => 'Santa Marta',
+            'region' => 'Nacional · Caribe y Tayrona',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Parque Tayrona, Playa Cristal, Bahía Concha y Rodadero con vuelos, alojamiento verificado y traslados seguros.',
+            'meta'   => 'Ideal playa y naturaleza',
+            'slides' => ['santamarta-1', 'santamarta-2', 'santamarta-3'],
+          ],
+          [
+            'slug'   => 'cartagena',
+            'name'   => 'Cartagena de Indias',
+            'region' => 'Nacional · Historia y Caribe',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Ciudad Amurallada, Castillo San Felipe, Bocagrande e Islas del Rosario con hoteles seleccionados y respaldo humano 24/7.',
+            'meta'   => 'Escapada romántica o familiar',
+            'slides' => ['cartagena-1', 'cartagena-2', 'cartagena-3'],
+          ],
+          [
+            'slug'   => 'tolu',
+            'name'   => 'Tolú y Coveñas',
+            'region' => 'Nacional · Playas Tranquilas',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Aguas mansas ideales para viajar con niños y adultos mayores, hoteles frente al mar y excursiones al Archipiélago de San Bernardo.',
+            'meta'   => 'Favorito para familias',
+            'slides' => ['tolu-1', 'tolu-2', 'tolu-3'],
+          ],
+          [
+            'slug'   => 'cancun',
+            'name'   => 'Cancún · Riviera Maya',
+            'region' => 'Internacional · México',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Playas de arena blanca, resorts todo incluido, cenotes, Chichén Itzá y parques Xcaret con asesoría completa de requisitos.',
+            'meta'   => 'Reserva 35% OFF · Cuotas 0%',
+            'slides' => ['cancun-1', 'cancun-2', 'cancun-3'],
+          ],
+          [
+            'slug'   => 'guajira',
+            'name'   => 'La Guajira',
+            'region' => 'Nacional · Desierto y Mar',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Cabo de la Vela, Dunas de Taroa, Punta Gallinas y cultura Wayúu en expedición organizada con guías locales verificados.',
+            'meta'   => 'Experiencia inolvidable',
+            'slides' => ['guajira-1', 'guajira-2', 'guajira-3'],
+          ],
+          [
+            'slug'   => 'curazao',
+            'name'   => 'Curazao',
+            'region' => 'Internacional · Caribe Holandés',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Arquitectura colonial de Willemstad, playas cristalinas como Grote Knip y Kenepa, sin visa para colombianos.',
+            'meta'   => 'Sin visa para colombianos',
+            'slides' => ['curazao-1', 'curazao-2', 'curazao-3'],
+          ],
+          [
+            'slug'   => 'panama',
+            'name'   => 'Panamá',
+            'region' => 'Internacional · Ciudad y Playa',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Canal de Panamá, Casco Antiguo, compras en Albrook y resorts de playa o San Blas en un paquete súper completo.',
+            'meta'   => 'Compras + Canal + Playa',
+            'slides' => ['panama-1', 'panama-2', 'panama-3'],
+          ],
+          [
+            'slug'   => 'brasil',
+            'name'   => 'Brasil · Río de Janeiro',
+            'region' => 'Internacional · Sudamérica',
+            'mode'   => 'aereo',
+            'badge'  => 'Aéreo',
+            'desc'   => 'Cristo Redentor, Pan de Azúcar, Copacabana, Ipanema y escapada a Búzios con vuelos, hotel y asistencia médica internacional.',
+            'meta'   => 'Reserva 35% OFF · Cuotas 0%',
+            'slides' => ['brasil-1', 'brasil-2', 'brasil-3'],
+          ],
+          [
+            'slug'   => 'ejecafetero',
+            'name'   => 'Eje Cafetero',
+            'region' => 'Híbrido · Elige Avión o Carretera',
+            'mode'   => 'hibrido',
+            'badge'  => 'Aéreo o Terrestre',
+            'desc'   => 'Salento, Valle del Cocora, fincas cafeteras auténticas, termales y Parque del Café. Tú eliges si viajas en avión o transporte terrestre.',
+            'meta'   => 'Elige Aéreo o Terrestre',
+            'slides' => ['ejecafetero-1', 'ejecafetero-2', 'ejecafetero-3'],
+          ],
+          [
+            'slug'   => 'santander',
+            'name'   => 'Santander',
+            'region' => 'Híbrido · Elige Avión o Carretera',
+            'mode'   => 'hibrido',
+            'badge'  => 'Aéreo o Terrestre',
+            'desc'   => 'Cañón del Chicamocha, Barichara pueblo patrimonio y aventura en San Gil. Disponible con tiquetes aéreos o recorrido terrestre.',
+            'meta'   => 'Elige Aéreo o Terrestre',
+            'slides' => ['santander-1', 'santander-2', 'santander-3'],
+          ],
+          [
+            'slug'   => 'doradal',
+            'name'   => 'Hacienda Nápoles · Doradal',
+            'region' => 'Híbrido · Antioquia y Río Claro',
+            'mode'   => 'hibrido',
+            'badge'  => 'Aéreo o Terrestre',
+            'desc'   => 'Parque Temático Hacienda Nápoles, La Aldea de Doradal ("Santorini Colombiano") y Reserva Río Claro, por aire o tierra.',
+            'meta'   => 'Ideal niños y familias',
+            'slides' => ['doradal-1', 'doradal-2', 'doradal-3'],
+          ],
+          [
+            'slug'   => 'quindiocali',
+            'name'   => 'Quindío y Cali',
+            'region' => 'Híbrido · Café y Capital de la Salsa',
+            'mode'   => 'hibrido',
+            'badge'  => 'Aéreo o Terrestre',
+            'desc'   => 'Combina la magia cafetera del Quindío con San Antonio, Cristo Rey, gastronomía y cultura caleña en vuelo o ruta terrestre.',
+            'meta'   => 'Elige Aéreo o Terrestre',
+            'slides' => ['quindiocali-1', 'quindiocali-2', 'quindiocali-3'],
+          ],
+          [
+            'slug'   => 'laslajas',
+            'name'   => 'Sur de Colombia · Nariño y Las Lajas',
+            'region' => 'Recorrido Personalizado',
+            'mode'   => 'terrestre',
+            'badge'  => 'Terrestre / Personalizado',
+            'desc'   => 'Santuario de Las Lajas, Laguna de la Cocha y paisajes del sur colombiano con itinerario tranquilo adaptado a tu ritmo.',
+            'meta'   => '100% personalizado',
+            'slides' => ['laslajas-1', 'laslajas-2', 'laslajas-3'],
+          ],
+        ];
+        ?>
+
+        <div class="dest-header-row">
+          <div>
+            <span class="brand-kicker brand-kicker--light">Catálogo Completo de Vacaciones</span>
+            <h2 class="section-title" style="color:#FFFFFF;">Elige tu Próximo Destino: Aéreo, Terrestre o Híbrido</h2>
+            <p class="section-desc" style="color:rgba(255,255,255,0.82);max-width:680px;">
+              Desliza las fotos reales de cada lugar, filtra por modalidad de viaje y cotiza con <strong>35% OFF y cuotas sin intereses ni cuotas de manejo</strong>.
+            </p>
+          </div>
         </div>
 
-        <!-- 3 Rutas Terrestres y Personalizadas en Colombia -->
-        <div class="vision-trio">
-          <article class="vision-card">
-            <img src="<?php echo esc_url( $img_uri . '/dest-eje-cafetero.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-eje-cafetero-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-eje-cafetero-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-eje-cafetero.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Eje Cafetero, Colombia" width="1000" height="747" loading="lazy" decoding="async" />
-            <div class="vision-overlay">
-              <span class="vision-loc">Ruta Terrestre · Colombia</span>
-              <h3>Eje Cafetero</h3>
-              <p>Paisaje cafetero, termales, fincas tradicionales y hoteles con encanto.</p>
-              <div>
-                <button type="button" class="btn btn-cyan btn-sm" data-wa-dest="Eje Cafetero (Terrestre)">Cotizar ruta</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="vision-card">
-            <img src="<?php echo esc_url( $img_uri . '/dest-santander.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-santander-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-santander-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-santander.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Cañón del Chicamocha y Barichara en Santander" width="1000" height="747" loading="lazy" decoding="async" />
-            <div class="vision-overlay">
-              <span class="vision-loc">Ruta Terrestre · Colombia</span>
-              <h3>Santander</h3>
-              <p>Cañón del Chicamocha, arquitectura en piedra de Barichara y San Gil.</p>
-              <div>
-                <button type="button" class="btn btn-cyan btn-sm" data-wa-dest="Santander (Terrestre)">Cotizar ruta</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="vision-card">
-            <img src="<?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-las-lajas-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-las-lajas-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-las-lajas.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Santuario de Las Lajas en Nariño, Sur de Colombia" width="1000" height="747" loading="lazy" decoding="async" />
-            <div class="vision-overlay">
-              <span class="vision-loc">Recorrido Personalizado · Nariño</span>
-              <h3>Sur de Colombia &amp; Las Lajas</h3>
-              <p>Santuario de Las Lajas, Laguna de la Cocha y Pasto al ritmo de tu familia.</p>
-              <div>
-                <button type="button" class="btn btn-cyan btn-sm" data-wa-dest="Sur de Colombia — Nariño y Santuario de Las Lajas">Cotizar ruta</button>
-              </div>
-            </div>
-          </article>
+        <!-- Interactive Modality Filter Tabs (Accessible role="tablist") -->
+        <div class="dest-filter-bar" role="tablist" aria-label="Filtrar destinos por modalidad de viaje">
+          <button type="button" class="dest-filter-btn active" role="tab" aria-selected="true" data-dest-filter="all">
+            Todos los destinos (15)
+          </button>
+          <button type="button" class="dest-filter-btn" role="tab" aria-selected="false" data-dest-filter="aereo">
+            <?php echo $ico_plane; ?>
+            <span>Viajes Aéreos (10)</span>
+          </button>
+          <button type="button" class="dest-filter-btn" role="tab" aria-selected="false" data-dest-filter="hibrido">
+            <?php echo $ico_plane; ?><?php echo $ico_car; ?>
+            <span>Híbridos · Aéreo o Terrestre (4)</span>
+          </button>
+          <button type="button" class="dest-filter-btn" role="tab" aria-selected="false" data-dest-filter="terrestre">
+            <?php echo $ico_car; ?>
+            <span>Recorrido Personalizado (1)</span>
+          </button>
         </div>
 
-        <!-- 2 Servicios Estrella: Punta Cana & San Andrés -->
-        <div class="dest-duo">
-          <article class="dest-wide-card">
-            <div class="dest-wide-media">
-              <img src="<?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-puntacana-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-puntacana-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-puntacana.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="Punta Cana Todo Incluido" width="1000" height="747" loading="lazy" decoding="async" />
-            </div>
-            <div class="dest-wide-body">
-              <span class="vision-loc">Estrella Internacional</span>
-              <h3>Punta Cana Todo Incluido</h3>
-              <p>Vuelos, resort frente al mar, traslados aeropuerto-hotel y asistencia médica coordinados de principio a fin.</p>
-              <div>
-                <button type="button" class="btn btn-wa btn-sm" data-wa-dest="Punta Cana (Internacional Todo Incluido)">Cotizar Punta Cana</button>
-              </div>
-            </div>
-          </article>
+        <div class="dest-catalog-grid" id="dest-catalog-grid">
+          <?php foreach ( $dest_catalog as $d ) :
+            $mode_icons = ( 'aereo' === $d['mode'] )
+              ? $ico_plane
+              : ( ( 'hibrido' === $d['mode'] ) ? ( $ico_plane . '<span class="mode-plus">+</span>' . $ico_car ) : $ico_car );
+          ?>
+            <article class="dest-slider-card" data-mode="<?php echo esc_attr( $d['mode'] ); ?>" data-reveal>
+              <div class="dslider" data-dslider>
+                <div class="dslider-track">
+                  <?php foreach ( $d['slides'] as $sidx => $sl ) : ?>
+                    <div class="dslider-slide<?php echo 0 === $sidx ? ' is-active' : ''; ?>">
+                      <img
+                        src="<?php echo esc_url( $img_uri . '/dest/' . $sl . '.webp' ); ?>"
+                        srcset="<?php echo esc_url( $img_uri . '/dest/' . $sl . '-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest/' . $sl . '.webp' ); ?> 960w"
+                        sizes="(max-width: 768px) 100vw, 400px"
+                        alt="<?php echo esc_attr( $d['name'] . ' — vista ' . ( $sidx + 1 ) . ' con MAKITRAVEL' ); ?>"
+                        width="960"
+                        height="540"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  <?php endforeach; ?>
+                </div>
 
-          <article class="dest-wide-card">
-            <div class="dest-wide-media">
-              <img src="<?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?>" srcset="<?php echo esc_url( $img_uri . '/dest-sanandres-480w.webp' ); ?> 480w, <?php echo esc_url( $img_uri . '/dest-sanandres-800w.webp' ); ?> 800w, <?php echo esc_url( $img_uri . '/dest-sanandres.webp' ); ?> 960w" sizes="(max-width: 768px) 100vw, 520px" alt="San Andrés Islas, Mar de los Siete Colores" width="1000" height="747" loading="lazy" decoding="async" />
-            </div>
-            <div class="dest-wide-body">
-              <span class="vision-loc">Estrella Nacional</span>
-              <h3>San Andrés · 7 Colores</h3>
-              <p>Tiquetes aéreos, alojamiento verificado, tours al Acuario y Johnny Cay con acompañamiento total por WhatsApp.</p>
-              <div>
-                <button type="button" class="btn btn-wa btn-sm" data-wa-dest="San Andrés (Nacional Aéreo)">Cotizar San Andrés</button>
+                <span class="dslider-mode-tag dslider-mode-tag--<?php echo esc_attr( $d['mode'] ); ?>">
+                  <?php echo $mode_icons; ?>
+                  <span><?php echo esc_html( $d['badge'] ); ?></span>
+                </span>
+
+                <?php if ( count( $d['slides'] ) > 1 ) : ?>
+                  <button type="button" class="dslider-arrow dslider-prev" data-ds-prev aria-label="Foto anterior de <?php echo esc_attr( $d['name'] ); ?>">&lsaquo;</button>
+                  <button type="button" class="dslider-arrow dslider-next" data-ds-next aria-label="Siguiente foto de <?php echo esc_attr( $d['name'] ); ?>">&rsaquo;</button>
+                  <div class="dslider-dots" aria-hidden="true">
+                    <?php foreach ( $d['slides'] as $sidx => $sl ) : ?>
+                      <button type="button" class="dslider-dot<?php echo 0 === $sidx ? ' is-active' : ''; ?>" data-ds-dot="<?php echo intval( $sidx ); ?>" tabindex="-1"></button>
+                    <?php endforeach; ?>
+                  </div>
+                <?php endif; ?>
               </div>
-            </div>
-          </article>
+
+              <div class="dslider-body">
+                <span class="dslider-region"><?php echo esc_html( $d['region'] ); ?></span>
+                <h3><?php echo esc_html( $d['name'] ); ?></h3>
+                <p><?php echo esc_html( $d['desc'] ); ?></p>
+                <div class="dslider-foot">
+                  <span class="dslider-meta"><?php echo esc_html( $d['meta'] ); ?></span>
+                  <button type="button" class="btn btn-cyan btn-sm" data-wa-dest="<?php echo esc_attr( $d['name'] . ' (' . $d['badge'] . ')' ); ?>">
+                    Cotizar
+                  </button>
+                </div>
+              </div>
+            </article>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>
@@ -679,12 +860,28 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
                 <div class="field">
                   <label for="bf-dest">Destino</label>
                   <select id="bf-dest">
-                    <option value="Punta Cana (Internacional Todo Incluido)">Punta Cana (Internacional)</option>
-                    <option value="San Andrés (Nacional Aéreo)">San Andrés (Nacional)</option>
-                    <option value="Eje Cafetero (Terrestre)">Eje Cafetero (Terrestre)</option>
-                    <option value="Santander (Terrestre)">Santander (Terrestre)</option>
-                    <option value="Sur de Colombia — Nariño y Las Lajas">Sur de Colombia — Las Lajas</option>
-                    <option value="Otro destino personalizado">Otro destino personalizado</option>
+                    <optgroup label="Viajes Aéreos (Nacionales e Internacionales)">
+                      <option value="Punta Cana (Aéreo Todo Incluido)">Punta Cana — Internacional Todo Incluido</option>
+                      <option value="San Andrés Islas (Aéreo)">San Andrés Islas — Mar de los 7 Colores</option>
+                      <option value="Santa Marta (Aéreo)">Santa Marta — Tayrona y Caribe</option>
+                      <option value="Cartagena de Indias (Aéreo)">Cartagena de Indias — Ciudad Amurallada</option>
+                      <option value="Tolú y Coveñas (Aéreo)">Tolú y Coveñas — Playas Tranquilas</option>
+                      <option value="Cancún (Aéreo Internacional)">Cancún — Riviera Maya</option>
+                      <option value="La Guajira (Aéreo)">La Guajira — Cabo de la Vela y Dunas</option>
+                      <option value="Curazao (Aéreo Internacional)">Curazao — Caribe Holandés</option>
+                      <option value="Panamá (Aéreo Internacional)">Panamá — Canal, Ciudad y Playa</option>
+                      <option value="Brasil · Río de Janeiro (Aéreo Internacional)">Brasil — Río de Janeiro y Playas</option>
+                    </optgroup>
+                    <optgroup label="Híbridos (Elige Aéreo o Terrestre)">
+                      <option value="Eje Cafetero (Aéreo o Terrestre)">Eje Cafetero — Aéreo o Terrestre</option>
+                      <option value="Santander (Aéreo o Terrestre)">Santander — Chicamocha y Barichara (Aéreo o Terrestre)</option>
+                      <option value="Hacienda Nápoles · Doradal (Aéreo o Terrestre)">Hacienda Nápoles · Doradal (Aéreo o Terrestre)</option>
+                      <option value="Quindío y Cali (Aéreo o Terrestre)">Quindío y Cali (Aéreo o Terrestre)</option>
+                    </optgroup>
+                    <optgroup label="Recorrido Personalizado">
+                      <option value="Sur de Colombia · Nariño y Santuario de Las Lajas">Sur de Colombia — Nariño y Las Lajas</option>
+                      <option value="Otro destino nacional o internacional">Otro destino a la medida</option>
+                    </optgroup>
                   </select>
                 </div>
               </div>

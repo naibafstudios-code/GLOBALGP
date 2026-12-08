@@ -668,3 +668,94 @@ function maki_studio_run_seeder( WP_REST_Request $req ) {
 		'editor_user'   => $editor_user,
 	], 200 );
 }
+
+
+/**
+ * 6. MAKITRAVEL Upgraded Admin Panel Color Palette (Clean Navy #041E30 + Cyan #14EFFF + Teal #007A8C)
+ */
+add_action( 'admin_head', function () {
+	?>
+	<style id="maki-admin-palette">
+		:root {
+			--pc-color-primary: #007A8C !important;
+			--pc-color-accent: #14EFFF !important;
+			--pc-sidebar-bg: #041E30 !important;
+			--pc-bg-body: #F4F9FB !important;
+		}
+		body.wp-admin { background: #F4F9FB !important; }
+		#adminmenuback, #adminmenuwrap, #adminmenu { background: #041E30 !important; }
+		#adminmenu a { color: rgba(255,255,255,0.88) !important; }
+		#adminmenu li.menu-top:hover > a,
+		#adminmenu li.opensub > a.menu-top { background: #083954 !important; color: #14EFFF !important; }
+		#adminmenu li.current a.menu-top,
+		#adminmenu li.wp-has-current-submenu a.wp-has-current-submenu {
+			background: linear-gradient(90deg, #007A8C 0%, #083954 100%) !important;
+			color: #FFFFFF !important;
+			box-shadow: inset 4px 0 0 #14EFFF !important;
+			font-weight: 700 !important;
+		}
+		#adminmenu .wp-submenu { background: #021428 !important; }
+		#adminmenu .wp-submenu a:hover,
+		#adminmenu .wp-submenu li.current a { color: #14EFFF !important; font-weight: 700 !important; }
+		#wpadminbar { background: #021428 !important; }
+		#wpadminbar .ab-item, #wpadminbar a.ab-item { color: #E6FCFF !important; }
+		.wp-core-ui .button-primary {
+			background: linear-gradient(135deg, #007A8C, #041E30) !important;
+			border-color: #006B7B !important;
+			color: #FFFFFF !important;
+			border-radius: 999px !important;
+			padding: 2px 16px !important;
+			font-weight: 700 !important;
+			box-shadow: 0 4px 12px rgba(4, 30, 48, 0.18) !important;
+		}
+		.wp-core-ui .button-primary:hover {
+			background: linear-gradient(135deg, #0091A6, #083954) !important;
+		}
+		.postbox, .card { border-radius: 14px !important; border-color: #DCECEF !important; box-shadow: 0 4px 14px rgba(4,30,48,0.04) !important; }
+	</style>
+	<?php
+}, 99 );
+
+/**
+ * 7. Custom MAKITRAVEL Visual Editor Block Patterns (1-click article building for María Cristina)
+ */
+add_action( 'init', function () {
+	if ( ! function_exists( 'register_block_pattern_category' ) || ! function_exists( 'register_block_pattern' ) ) {
+		return;
+	}
+	register_block_pattern_category( 'makitravel-patterns', [
+		'label' => 'MAKITRAVEL · Bloques Rápidos de Artículo',
+	] );
+
+	register_block_pattern( 'makitravel/tip-callout', [
+		'title'       => 'Caja de Tip del Experto MAKITRAVEL',
+		'categories'  => [ 'makitravel-patterns' ],
+		'description' => 'Bloque destacado con borde turquesa ideal para consejos y resúmenes rápidos.',
+		'content'     => '<!-- wp:html --><div class="maki-callout-box"><strong>Tip de María Cristina (MAKITRAVEL):</strong> Escribe aquí tu recomendación clave sobre vuelos, hoteles, equipaje o mejor temporada para este destino.</div><!-- /wp:html -->',
+	] );
+
+	register_block_pattern( 'makitravel/cta-whatsapp', [
+		'title'       => 'Caja Promocional 35% OFF + Botón WhatsApp',
+		'categories'  => [ 'makitravel-patterns' ],
+		'description' => 'Llamado a la acción de alta conversión para insertar dentro o al final de cualquier artículo.',
+		'content'     => '<!-- wp:html --><div class="maki-article-cta"><h2>¿Te gustaría cotizar este destino con 35% OFF y cuotas sin intereses?</h2><p>Escríbenos por WhatsApp para recibir tu Consulta Gratuita personalizada con vuelos, hotel, equipaje y asistencia médica incluidos.</p><p><a class="btn btn-wa" href="https://wa.me/573114941373?text=Hola%20Mar%C3%ADa%20Cristina%20(MAKITRAVEL)%2C%20quiero%20cotizar%20este%20destino" target="_blank" rel="noopener noreferrer">Solicitar Consulta Gratuita por WhatsApp</a></p></div><!-- /wp:html -->',
+	] );
+
+	register_block_pattern( 'makitravel/faq-item', [
+		'title'       => 'Pregunta Frecuente Desplegable (FAQ)',
+		'categories'  => [ 'makitravel-patterns' ],
+		'description' => 'Acordeón limpio optimizado para SEO en artículos del blog.',
+		'content'     => '<!-- wp:html --><details><summary>¿Escribe aquí la pregunta frecuente del viajero?</summary><p>Escribe aquí la respuesta clara y amigable que transmite seguridad al cliente.</p></details><!-- /wp:html -->',
+	] );
+} );
+
+/**
+ * Keep Front Page 100% PageSpeed by loading Spectra assets only on inner posts/pages
+ */
+add_action( 'wp_enqueue_scripts', function () {
+	if ( is_front_page() ) {
+		wp_dequeue_style( 'uagb-block-css' );
+		wp_dequeue_style( 'uagb-style' );
+		wp_dequeue_script( 'uagb-script' );
+	}
+}, 999 );
