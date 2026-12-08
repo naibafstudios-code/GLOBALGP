@@ -90,7 +90,12 @@ class PowerCode_Admin {
         // 10. Encolado Inteligente de Assets
         PowerCode_Assets::init();
 
-        // 11. Analítica de Tráfico & Visitantes Verídicos
+        // 11. Panel Premium, PIFA, Rachas y Shell unificado del admin
+        PowerCode_Admin_Shell::init();
+        PowerCode_Experience::init();
+        PowerCode_Activity::init();
+
+        // 12. Analítica de Tráfico & Visitantes Verídicos
         PowerCode_Analytics_DB::init();
         PowerCode_Analytics_Tracker::init();
         PowerCode_Analytics_UI::init();

@@ -127,10 +127,13 @@ Solo ejecutar cuando el usuario apruebe el prototipo visual de Fase 1:
   - `<meta name="description">` explícito, headers de seguridad (`HSTS`, `XFO`, `nosniff`, `COOP`), `/llms.txt` con enlaces Markdown `[Título](URL)`, y popups/cookies disparados solo tras scroll/interacción.
   - Recorte de alta precisión (alpha matting) del logotipo del cliente en versiones `@1x/@2x` para fondo claro y fondo oscuro (nunca `filter: brightness(0) invert(1)`).
 
-### Paso 3: Integrar POWERCode Admin (Panel SaaS Moderno) + Plugin del Cliente
-- Desplegar **`powercode-admin`** (de `skills/design/assets/plugins/powercode-admin`) con:
-  - **Tokens Semánticos Nativos** sincronizados en `powercode_settings` (`theme_mode: hybrid`, `sidebar_bg`, `topbar_bg`, `primary_color`, `accent_color`, `custom_logo_url`, `custom_logo_dark_url`, `favicon_url`, `white_label_enabled: 1`, `pc_admin_slug: pc-admin`) — **nunca** pisar POWERCode con CSS crudo `!important`.
-  - **Analítica desbloqueada para el rol `editor`** (`edit_pages` en `class-analytics-ui.php`) para que el cliente pueda ver sus métricas completas.
+### Paso 3: Integrar POWERCode Admin v4.1.2 (Panel Visual Inmersivo + PIFA + Admin Shell) + Plugin del Cliente
+- Desplegar **`powercode-admin` v4.1.2** (de `skills/design/assets/plugins/powercode-admin.zip`) y **`naibaf-maintenance-mode`** (inactivo en producción) como estándar obligatorio en todas las webs:
+  - **Experiencia Inmersiva & Mascota PIFA (`PowerCode_Experience` + `PowerCode_Admin_Shell`):** el panel sustituye el menú crudo de WordPress por una barra lateral unificada a la medida de la marca, con buscador de menús, drawer móvil, rachas de actividad, métricas en vivo y la mascota guía **PIFA** (12 emociones en `assets/img/pifa/`).
+  - **Tokens Semánticos Nativos** sincronizados en `powercode_settings` (`theme_mode: hybrid`, `sidebar_bg`, `topbar_bg`, `primary_color`, `accent_color`, `custom_logo_url` para fondo claro en `.pcx-as-brandmark`, `custom_logo_dark_url` y `login_logo_url` para fondo oscuro en `/pc-admin/`, `login_bg_color`, `login_card_bg`, `favicon_url`, `white_label_enabled: 1`, `pc_admin_slug: pc-admin`) — **nunca** pisar POWERCode con CSS crudo `!important`.
+  - **Modelo de Permisos SuperAdmin vs Editor Empoderado:**
+    - **SuperAdmin (`administrator`):** acceso 100% total sin restricciones (POWERCode Settings, Roles & Permisos, Plugins, Temas, Usuarios, Herramientas, Ajustes, Analítica, Panel PIFA).
+    - **Editor / Cliente (`editor`):** aterriza automáticamente en su **Panel Visual con PIFA (`admin.php?page=pc-panel`)** con `powercode_access_panel` y `powercode_view_analytics`, acceso a Analítica & Tráfico, Entradas/Blog, Páginas (sin borrar), Medios y módulos propios del cliente (Flyers/Métricas) — siente control total de su negocio — mientras `PowerCode_Permission_Guard` bloquea server-side (HTTP 403) `plugins`, `appearance`, `users`, `tools`, `settings`, `powercode_settings` y `comments` (si están cerrados).
   - Protección de WP Admin Bar (`body.admin-bar .site-header { top: 32px; }`, móvil `46px`, `z-index: 99999` vs `#wpadminbar` `9990`) y logout limpio hacia `/pc-admin/?loggedout=true`.
 - Desplegar **`naibaf-maintenance-mode`** (listo en WP-Admin, apagado en producción) y el plugin propio del cliente (`<slug>-studio`) con:
   - Gestor fácil de **Flyers y Popups** (subir imagen + switches Sección/Popup).

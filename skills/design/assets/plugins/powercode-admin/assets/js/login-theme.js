@@ -9,7 +9,8 @@ document.addEventListener('DOMContentLoaded', function() {
   'use strict';
 
   var pwdInput = document.getElementById('user_pass');
-  if (pwdInput) {
+  // WordPress ya dibuja su propio botón de mostrar/ocultar: no duplicar controles.
+  if (pwdInput && !document.querySelector('.wp-hide-pw')) {
     var wrap = pwdInput.parentNode;
     if (wrap) {
       wrap.style.position = 'relative';

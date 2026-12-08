@@ -675,7 +675,7 @@ function maki_studio_run_seeder( WP_REST_Request $req ) {
  *    Uses official PowerCode_Settings tokens without overriding POWERCode's native SaaS UI.
  */
 add_action( 'admin_init', function () {
-	if ( get_option( 'maki_pc_tokens_v2' ) === '1' ) {
+	if ( get_option( 'maki_pc_tokens_v4' ) === '1' ) {
 		return;
 	}
 	$img_uri = get_template_directory_uri() . '/assets/img';
@@ -717,10 +717,47 @@ add_action( 'admin_init', function () {
 		'input_focus'             => '#007A8C',
 		'pc_admin_enabled'        => 1,
 		'pc_admin_slug'           => 'pc-admin',
+		'login_welcome_msg'       => 'Panel de Control · MAKITRAVEL',
+		'login_logo_url'          => $img_uri . '/logo-makitravel-light.webp?v=hq2',
+		'login_bg_color'          => '#041E30',
+		'login_card_bg'           => '#072B42',
+		'roles_matrix'            => [
+			'editor' => [
+				'dashboard'          => [ 'view' => 1 ],
+				'posts'              => [ 'view' => 1, 'create' => 1, 'edit' => 1, 'delete' => 1 ],
+				'pages'              => [ 'view' => 1, 'create' => 1, 'edit' => 1, 'delete' => 0 ],
+				'media'              => [ 'view' => 1, 'create' => 1, 'delete' => 1 ],
+				'comments'           => [ 'view' => 0, 'edit' => 0, 'delete' => 0 ],
+				'appearance'         => [ 'view' => 0, 'manage' => 0 ],
+				'plugins'            => [ 'view' => 0, 'manage' => 0 ],
+				'users'              => [ 'view' => 0, 'create' => 0, 'edit' => 0, 'delete' => 0 ],
+				'tools'              => [ 'view' => 0, 'manage' => 0 ],
+				'settings'           => [ 'view' => 0, 'manage' => 0 ],
+				'powercode_settings' => [ 'view' => 0, 'manage' => 0 ],
+			],
+		],
 	];
 	update_option( 'powercode_settings', array_merge( $cur, $tokens ) );
-	update_option( 'maki_pc_tokens_v2', '1' );
+	foreach ( [ 'administrator', 'editor' ] as $rname ) {
+		$r = get_role( $rname );
+		if ( $r ) {
+			$r->add_cap( 'powercode_access_panel' );
+			$r->add_cap( 'powercode_view_analytics' );
+		}
+	}
+	update_option( 'maki_pc_tokens_v4', '1' );
 }, 20 );
+
+/**
+ * Keep Editor sidebar 100% white-label (hide Hostinger hosting menu from non-admins)
+ */
+add_action( 'admin_menu', function () {
+	if ( current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	remove_menu_page( 'hostinger' );
+	remove_menu_page( 'hostinger-get-onboarding' );
+}, 99999 );
 
 /**
  * 7. Custom MAKITRAVEL Visual Editor Block Patterns (1-click article building for María Cristina)

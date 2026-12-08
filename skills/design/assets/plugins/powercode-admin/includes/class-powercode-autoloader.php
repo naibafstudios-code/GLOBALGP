@@ -56,6 +56,11 @@ class PowerCode_Autoloader {
         'PowerCode_Optimizer'        => 'performance/class-optimizer.php',
         'PowerCode_Metrics'          => 'performance/class-metrics.php',
 
+        // Premium Panel Experience
+        'PowerCode_Admin_Shell'       => 'admin-shell/class-admin-shell.php',
+        'PowerCode_Experience'        => 'experience/class-experience.php',
+        'PowerCode_Activity'          => 'experience/class-activity.php',
+
         // Analytics & Tracking
         'PowerCode_Analytics_DB'      => 'analytics/class-analytics-db.php',
         'PowerCode_Analytics_Tracker' => 'analytics/class-analytics-tracker.php',

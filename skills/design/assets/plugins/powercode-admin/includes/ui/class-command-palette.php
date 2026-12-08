@@ -49,7 +49,82 @@ class PowerCode_Command_Palette {
             }
         }
 
-        // 2. Búsqueda de Posts y Páginas
+        // 2. Pantallas del propio administrador (el menú visible del usuario).
+        $seen = [];
+        global $menu, $submenu;
+        $screens = [];
+        if (is_array($menu)) {
+            foreach ($menu as $item) {
+                if (!is_array($item) || empty($item[0]) || empty($item[2]) || empty($item[1]) || !current_user_can($item[1])) {
+                    continue;
+                }
+                if (!empty($item[4]) && strpos($item[4], 'wp-menu-separator') !== false) {
+                    continue;
+                }
+                $title = trim(wp_strip_all_tags(preg_replace('/<span.*$/s', '', $item[0])));
+                if ($title !== '') {
+                    $screens[] = ['title' => $title, 'slug' => $item[2], 'sub' => 'Pantalla del panel'];
+                }
+                if (!empty($submenu[$item[2]]) && is_array($submenu[$item[2]])) {
+                    foreach ($submenu[$item[2]] as $sub) {
+                        if (!is_array($sub) || empty($sub[0]) || empty($sub[2]) || (isset($sub[1]) && !current_user_can($sub[1]))) {
+                            continue;
+                        }
+                        $sub_title = trim(wp_strip_all_tags(preg_replace('/<span.*$/s', '', $sub[0])));
+                        if ($sub_title !== '' && $sub_title !== $title) {
+                            $screens[] = ['title' => $sub_title, 'slug' => $sub[2], 'sub' => $title];
+                        }
+                    }
+                }
+            }
+        }
+        // En admin-ajax el menú global no siempre está construido: catálogo base.
+        if (empty($screens)) {
+            $base = [
+                ['Entradas', 'edit.php', 'Contenido'],
+                ['Añadir entrada', 'post-new.php', 'Contenido'],
+                ['Categorías', 'edit-tags.php?taxonomy=category', 'Contenido'],
+                ['Etiquetas', 'edit-tags.php?taxonomy=post_tag', 'Contenido'],
+                ['Páginas', 'edit.php?post_type=page', 'Contenido'],
+                ['Añadir página', 'post-new.php?post_type=page', 'Contenido'],
+                ['Medios', 'upload.php', 'Contenido'],
+                ['Comentarios', 'edit-comments.php', 'Contenido'],
+                ['Perfil', 'profile.php', 'Cuenta'],
+                ['Panel de control', 'pc-panel', 'COSEGI'],
+                ['Métricas', 'powercode-analytics', 'COSEGI'],
+                ['Ver mi web', home_url('/'), 'Navegación'],
+            ];
+            foreach ($base as $row) {
+                $screens[] = ['title' => $row[0], 'slug' => $row[1], 'sub' => $row[2]];
+            }
+        }
+
+        foreach ($screens as $screen) {
+            if (stripos($screen['title'], $query) === false) {
+                continue;
+            }
+            if (isset($seen[$screen['slug']])) {
+                continue;
+            }
+            $seen[$screen['slug']] = true;
+            $slug = $screen['slug'];
+            if (strpos($slug, 'http') === 0) {
+                $url = $slug;
+            } elseif (strpos($slug, '.php') !== false) {
+                $url = admin_url($slug);
+            } else {
+                $url = admin_url('admin.php?page=' . $slug);
+            }
+            $results[] = [
+                'title'    => $screen['title'],
+                'subtitle' => $screen['sub'],
+                'icon'     => 'fa-solid fa-table-columns',
+                'cat'      => 'Pantalla',
+                'url'      => $url,
+            ];
+        }
+
+        // 3. Búsqueda de Posts y Páginas
         $posts = get_posts([
             's'              => $query,
             'post_type'      => ['post', 'page'],

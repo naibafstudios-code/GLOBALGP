@@ -9,6 +9,33 @@
 (function() {
   'use strict';
 
+  /** Aviso flotante reutilizable. Antes se llamaba sin estar definido y
+   *  rompía el conmutador de tema con "PowerCodeToast is not a function". */
+  window.PowerCodeToast = window.PowerCodeToast || function(message, type) {
+    var host = document.getElementById('powercode-toast-host');
+    if (!host) {
+      host = document.createElement('div');
+      host.id = 'powercode-toast-host';
+      host.style.cssText = 'position:fixed;right:20px;bottom:20px;z-index:1000010;display:flex;flex-direction:column;gap:8px;pointer-events:none;';
+      document.body.appendChild(host);
+    }
+    var accent = type === 'danger' ? '#dc2626' : (type === 'success' ? '#4e9f2e' : '#f2b705');
+    var toast = document.createElement('div');
+    toast.setAttribute('role', 'status');
+    toast.style.cssText = 'pointer-events:auto;background:#08123f;color:#fff;padding:12px 16px;border-radius:12px;border-left:4px solid ' + accent + ';font:600 13px/1.45 Manrope,Segoe UI,sans-serif;box-shadow:0 18px 40px -20px rgba(0,0,0,.65);max-width:320px;opacity:0;transform:translateY(8px);transition:opacity .22s ease,transform .22s ease;';
+    toast.textContent = message;
+    host.appendChild(toast);
+    window.requestAnimationFrame(function() {
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateY(0)';
+    });
+    window.setTimeout(function() {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateY(8px)';
+      window.setTimeout(function() { toast.remove(); }, 260);
+    }, 3600);
+  };
+
   document.addEventListener('DOMContentLoaded', function() {
     initThemeSwitcher();
     initNoticeDrawer();
@@ -61,7 +88,9 @@
         });
       }
 
-      window.PowerCodeToast('Modo de tema cambiado a: ' + next.toUpperCase(), 'info');
+      if (typeof window.PowerCodeToast === 'function') {
+        window.PowerCodeToast('Modo de tema cambiado a: ' + next.toUpperCase(), 'info');
+      }
     });
   }
 

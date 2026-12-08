@@ -1,0 +1,739 @@
+/**
+ * POWERCode Admin - Unified Premium Admin Shell
+ *
+ * Menú lateral propio en todas las pantallas del admin (mismo lenguaje
+ * visual que el Panel Premium) + drawer móvil real con overlay.
+ *
+ * @package POWERCode_Admin
+ * @version 4.0.0
+ */
+
+/* Una sola navegación: el shell reemplaza por completo a la barra de WordPress
+   (menú, +Nuevo, búsqueda y usuario ya viven en la barra lateral). Sin barra
+   tampoco hay hueco de 42 px ni dos hamburguesas en móvil. */
+html.wp-toolbar {
+  padding-top: 0 !important;
+}
+
+/* `powercode-admin.css` también fuerza 42 px con !important; con :has ganamos
+   especificidad y desaparece la franja vacía superior. */
+html.wp-toolbar:has(body.pcx-has-shell) {
+  padding-top: 0 !important;
+}
+
+html body.pcx-has-shell #wpadminbar {
+  display: none !important;
+}
+
+html body.pcx-has-shell #adminmenumain,
+html body.pcx-has-shell #adminmenuback,
+html body.pcx-has-shell #adminmenuwrap,
+html body.pcx-has-shell #collapse-menu,
+html body.pcx-has-shell #wp-admin-bar-menu-toggle {
+  display: none !important;
+}
+
+html body.pcx-has-shell #wpwrap #wpcontent,
+html body.pcx-has-shell #wpwrap #wpfooter {
+  margin-left: 258px !important;
+  padding-left: 24px;
+  padding-right: 24px;
+  box-sizing: border-box;
+}
+
+html body.pcx-has-shell #wpcontent {
+  padding-top: 18px !important;
+  background: var(--pc-bg-canvas, #f5f3ee) !important;
+}
+
+html body.pcx-has-shell #wpbody-content {
+  padding-bottom: 40px;
+}
+
+/* ==========================================================================
+   1. BARRA LATERAL
+   ========================================================================== */
+.pcx-as {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 99990;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 258px;
+  padding: 18px 14px 12px;
+  background:
+    radial-gradient(110% 55% at 0% 0%, rgba(255, 255, 255, 0.08), transparent 62%),
+    radial-gradient(90% 45% at 100% 100%, rgba(242, 183, 5, 0.14), transparent 66%),
+    var(--pc-sidebar-bg, #08123f);
+  color: #fff;
+  box-sizing: border-box;
+  font-family: "Manrope", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow: hidden;
+}
+
+.pcx-as *,
+.pcx-as *::before,
+.pcx-as *::after {
+  box-sizing: border-box;
+}
+
+.pcx-as a {
+  text-decoration: none !important;
+  -webkit-text-fill-color: currentColor;
+}
+
+.pcx-as-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 6px 12px;
+  color: #fff !important;
+  flex: 0 0 auto;
+}
+
+.pcx-as-brandmark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border-radius: 12px;
+  background: #fff;
+  padding: 5px;
+  box-shadow: 0 8px 18px -12px rgba(0, 0, 0, 0.7);
+}
+
+.pcx-as-brandmark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.pcx-as-brandmark span {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--pc-sidebar-bg, #08123f);
+}
+
+.pcx-as-brandcopy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.pcx-as-brandcopy strong {
+  font-size: 14.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcx-as-brandcopy small {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--pc-color-accent, #f2b705);
+  margin-top: 3px;
+}
+
+.pcx-as-close {
+  display: none;
+  margin-left: auto;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.pcx-as-panelcta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: 11px;
+  background: var(--pc-color-accent, #f2b705);
+  color: var(--pc-sidebar-bg, #08123f) !important;
+  font-size: 12px;
+  font-weight: 800;
+  flex: 0 0 auto;
+  box-shadow: 0 10px 22px -14px rgba(242, 183, 5, 0.9);
+  transition: filter 0.16s ease;
+}
+
+.pcx-as-panelcta:hover {
+  filter: brightness(1.06);
+  color: var(--pc-sidebar-bg, #08123f) !important;
+}
+
+.pcx-as-search {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 4px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.7);
+  flex: 0 0 auto;
+}
+
+html body .pcx-as .pcx-as-search input,
+html body .pcx-as .pcx-as-search input[type="search"] {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 20px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  font-family: inherit !important;
+  font-size: 11.5px !important;
+  line-height: 20px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  outline: none !important;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.pcx-as-search input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.pcx-as-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 2px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.pcx-as-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pcx-as-item {
+  margin-bottom: 1px;
+}
+
+.pcx-as-row {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pcx-as-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  padding: 9px 10px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.pcx-as-link:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff !important;
+}
+
+.pcx-as-item.is-current > .pcx-as-row > .pcx-as-link {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.pcx-as-item.is-current > .pcx-as-row > .pcx-as-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--pc-color-accent, #f2b705);
+}
+
+.pcx-as-ico {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+  color: currentColor;
+  opacity: 0.85;
+}
+
+.pcx-as-item.is-current .pcx-as-ico {
+  color: var(--pc-color-accent, #f2b705);
+  opacity: 1;
+}
+
+.pcx-as-dash {
+  width: 19px;
+  height: 19px;
+  font-size: 18px;
+  line-height: 19px;
+  flex: 0 0 19px;
+  color: currentColor;
+}
+
+.pcx-as-text {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcx-as-badge {
+  min-width: 18px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--pc-color-accent, #f2b705);
+  color: #08123f;
+  font-size: 9.5px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.pcx-as-expand {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: transform 0.18s ease, background 0.16s ease;
+}
+
+.pcx-as-expand:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.pcx-as-expand[aria-expanded="true"] {
+  transform: rotate(90deg);
+}
+
+.pcx-as-sub {
+  display: none;
+  margin: 2px 0 6px 28px !important;
+  padding-left: 8px !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.pcx-as-sub.is-open {
+  display: block;
+}
+
+.pcx-as-sub li a {
+  display: block;
+  padding: 7px 9px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* El navegador pinta los enlaces visitados con su azul por defecto y sobre el
+   navy se volvían ilegibles: cada estado declara su color. */
+.pcx-as-sub li a:link,
+.pcx-as-sub li a:visited {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.pcx-as-sub li.is-current a:link,
+.pcx-as-sub li.is-current a:visited {
+  color: var(--pc-color-accent, #f2b705) !important;
+}
+
+.pcx-as a:visited {
+  -webkit-text-fill-color: currentColor;
+}
+
+.pcx-as-sub li a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff !important;
+}
+
+.pcx-as-sub li.is-current a {
+  color: var(--pc-color-accent, #f2b705) !important;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.pcx-as-empty {
+  padding: 12px 10px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.pcx-as-foot {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.pcx-as-quiet,
+.pcx-as-logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.68) !important;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.pcx-as-quiet:hover,
+.pcx-as-logout:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff !important;
+}
+
+.pcx-as-user {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 4px;
+  padding: 8px;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff !important;
+}
+
+.pcx-as-user img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  flex: 0 0 30px;
+  border: 2px solid rgba(255, 255, 255, 0.16);
+}
+
+.pcx-as-user span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.pcx-as-user strong {
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pcx-as-user small {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   2. BARRA MÓVIL Y DRAWER
+   ========================================================================== */
+.pcx-as-mobilebar,
+.pcx-as-overlay {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  html body.pcx-has-shell #wpwrap #wpcontent,
+  html body.pcx-has-shell #wpwrap #wpfooter {
+    margin-left: 0 !important;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  html body.pcx-has-shell #wpcontent {
+    padding-top: 64px !important;
+  }
+
+  .pcx-as-mobilebar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    z-index: 99997;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 54px;
+    padding: 0 12px;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--pc-border-default, #e6e2d8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-sizing: border-box;
+    font-family: "Manrope", "Segoe UI", -apple-system, sans-serif;
+  }
+
+  .pcx-as-burger {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 38px;
+    height: 38px;
+    padding: 0 9px;
+    border: 1px solid var(--pc-border-default, #e6e2d8);
+    border-radius: 10px;
+    background: #fff;
+    cursor: pointer;
+    flex: 0 0 38px;
+  }
+
+  .pcx-as-burger span {
+    display: block;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--pc-sidebar-bg, #08123f);
+  }
+
+  .pcx-as-mobilebrand {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    color: var(--pc-sidebar-bg, #08123f) !important;
+  }
+
+  .pcx-as-mobilebrand img {
+    width: 26px;
+    height: 26px;
+    object-fit: contain;
+    flex: 0 0 26px;
+  }
+
+  .pcx-as-mobilebrand strong {
+    font-size: 13px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pcx-as-mobilepanel {
+    margin-left: auto;
+    padding: 8px 12px;
+    border-radius: 9px;
+    background: var(--pc-sidebar-bg, #08123f);
+    color: #fff !important;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .pcx-as {
+    top: 0;
+    width: min(300px, 86vw);
+    padding-top: 14px;
+    transform: translateX(-104%);
+    transition: transform 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000002;
+    box-shadow: 30px 0 60px -30px rgba(0, 0, 0, 0.6);
+  }
+
+  body.pcx-shell-open {
+    overflow: hidden;
+  }
+
+  body.pcx-shell-open .pcx-as {
+    transform: translateX(0);
+  }
+
+  body.pcx-shell-open .pcx-as-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1000001;
+    background: rgba(8, 18, 63, 0.52);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+  }
+
+  .pcx-as-close {
+    display: block;
+  }
+
+  .pcx-as-brand {
+    padding-bottom: 10px;
+  }
+}
+
+@media (max-width: 782px) {
+  .pcx-as-mobilebar {
+    top: 0;
+  }
+}
+
+@media (max-width: 420px) {
+  .pcx-as-mobilebar {
+    gap: 8px;
+    padding: 0 10px;
+  }
+}
+
+/* ==========================================================================
+   3. PIEL GLOBAL DEL ADMIN (coherencia con el panel)
+   ========================================================================== */
+html body.pcx-has-shell .wrap > h1,
+html body.pcx-has-shell .wrap .wp-heading-inline,
+html body.pcx-has-shell h1.wp-heading-inline {
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--pc-text-heading, #0b1a5e);
+}
+
+html body.pcx-has-shell .postbox,
+html body.pcx-has-shell .card,
+html body.pcx-has-shell #dashboard-widgets .postbox,
+html body.pcx-has-shell .welcome-panel {
+  border: 1px solid var(--pc-border-default, #e6e2d8) !important;
+  border-radius: 16px !important;
+  background: var(--pc-bg-card, #fff) !important;
+  box-shadow: 0 1px 2px rgba(11, 26, 94, 0.04), 0 14px 34px -28px rgba(11, 26, 94, 0.4) !important;
+  overflow: hidden;
+}
+
+html body.pcx-has-shell .postbox-header,
+html body.pcx-has-shell #dashboard-widgets .postbox .hndle {
+  border-bottom: 1px solid rgba(11, 26, 94, 0.07) !important;
+  background: transparent !important;
+  font-weight: 700;
+}
+
+html body.pcx-has-shell .wp-core-ui .button,
+html body.pcx-has-shell .wp-core-ui .button-secondary {
+  border-radius: 9px !important;
+  border-color: var(--pc-border-input, #cbd5e1) !important;
+  font-weight: 600;
+  box-shadow: none !important;
+}
+
+html body.pcx-has-shell .wp-core-ui .button-primary {
+  border-radius: 9px !important;
+  background: var(--pc-color-primary, #0b1a5e) !important;
+  border-color: var(--pc-color-primary, #0b1a5e) !important;
+  color: #fff !important;
+  text-shadow: none !important;
+  box-shadow: 0 10px 22px -16px rgba(11, 26, 94, 0.9) !important;
+}
+
+html body.pcx-has-shell .notice {
+  border-radius: 12px !important;
+  border-left-width: 3px !important;
+  box-shadow: none !important;
+}
+
+html body.pcx-has-shell #screen-meta-links .show-settings {
+  border-radius: 9px !important;
+}
+
+html body.pcx-has-shell .wp-list-table {
+  border-radius: 12px;
+  overflow: hidden;
+  border-color: var(--pc-border-default, #e6e2d8);
+}
+
+html body.pcx-has-shell .wp-list-table thead th,
+html body.pcx-has-shell .wp-list-table tfoot th,
+html body.pcx-has-shell .wp-list-table thead td {
+  background: #fbfaf6 !important;
+  color: var(--pc-text-heading, #0b1a5e) !important;
+  border-bottom: 1px solid var(--pc-border-default, #e6e2d8);
+}
+
+html body.pcx-has-shell .wp-list-table tfoot th a {
+  color: var(--pc-text-heading, #0b1a5e) !important;
+}
+
+html body.pcx-has-shell .widefat td,
+html body.pcx-has-shell .widefat th {
+  border-color: rgba(11, 26, 94, 0.07);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcx-as {
+    transition: none !important;
+  }
+}
+
+/* Scroll fino y discreto en el menú cuando hay más pantallas de las que caben. */
+.pcx-as-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.pcx-as-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pcx-as-nav::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 99px;
+}
+
+/* En móvil, la barra de filtros de las listas desborda 9 px: se deja envolver. */
+@media (max-width: 782px) {
+  html body.pcx-has-shell #wpbody-content .tablenav .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-width: 100%;
+    float: none;
+  }
+
+  html body.pcx-has-shell #wpbody-content .tablenav .actions select,
+  html body.pcx-has-shell #wpbody-content .tablenav .actions input {
+    max-width: 100%;
+  }
+}
+
+/* Foco de teclado con el oro de la marca, no el azul del navegador. */
+.pcx-as a:focus-visible,
+.pcx-as button:focus-visible,
+.pcx-as-mobilebar a:focus-visible,
+.pcx-as-mobilebar button:focus-visible {
+  outline: 2px solid var(--pc-color-accent, #f2b705);
+  outline-offset: 2px;
+}

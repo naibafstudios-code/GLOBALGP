@@ -24,26 +24,14 @@ class PowerCode_Analytics_UI {
     }
 
     public function register_menu_page() {
-        if (current_user_can('manage_options')) {
-            add_submenu_page(
-                'powercode-settings',
-                'Analítica & Tráfico',
-                'Analítica & Tráfico',
-                'manage_options',
-                'powercode-analytics',
-                [$this, 'render_analytics_page']
-            );
-        } elseif (current_user_can('edit_pages')) {
-            add_menu_page(
-                'Analítica & Tráfico',
-                'Analítica Web',
-                'edit_pages',
-                'powercode-analytics',
-                [$this, 'render_analytics_page'],
-                'dashicons-chart-area',
-                4
-            );
-        }
+        add_submenu_page(
+            'pc-panel',
+            'Analítica & Tráfico',
+            'Analítica & Tráfico',
+            'powercode_view_analytics',
+            'powercode-analytics',
+            [$this, 'render_analytics_page']
+        );
     }
 
     public function register_dashboard_widget() {
@@ -56,7 +44,7 @@ class PowerCode_Analytics_UI {
 
     public function enqueue_assets($hook) {
         $screen = function_exists('get_current_screen') ? get_current_screen() : null;
-        $is_analytics = ($hook === 'powercode_page_powercode-analytics' || $hook === 'toplevel_page_powercode-analytics') || (isset($_GET['page']) && $_GET['page'] === 'powercode-analytics');
+        $is_analytics = ($hook === 'powercode_page_powercode-analytics') || (isset($_GET['page']) && $_GET['page'] === 'powercode-analytics');
         $is_dash      = ($hook === 'index.php');
 
         if ($is_analytics || $is_dash) {
@@ -89,7 +77,7 @@ class PowerCode_Analytics_UI {
      */
     public function ajax_get_analytics_data() {
         check_ajax_referer('powercode_analytics_ui_nonce', 'nonce');
-        if (!current_user_can('edit_pages')) {
+        if (!current_user_can('powercode_view_analytics') && !current_user_can('manage_options')) {
             wp_send_json_error(['message' => 'No autorizado']);
         }
 
@@ -143,8 +131,11 @@ class PowerCode_Analytics_UI {
      * Renderiza la página completa de Analítica & Tráfico
      */
     public function render_analytics_page() {
-        if (!current_user_can('manage_options')) return;
+        if (!current_user_can('powercode_view_analytics') && !current_user_can('manage_options')) return;
 
+        $settings  = PowerCode_Settings::get_settings();
+        $brand     = !empty($settings['brand_name']) ? $settings['brand_name'] : get_bloginfo('name');
+        $logo      = !empty($settings['custom_logo_url']) ? $settings['custom_logo_url'] : '';
         $summary   = PowerCode_Analytics_DB::get_summary(7);
         $timeline  = PowerCode_Analytics_DB::get_timeline(7);
         $top_pages = PowerCode_Analytics_DB::get_top_pages(7, 10);
@@ -155,9 +146,15 @@ class PowerCode_Analytics_UI {
             <!-- Header -->
             <div class="powercode-analytics-header">
                 <div class="analytics-header-left">
-                    <div class="analytics-logo-badge"><i class="fa-solid fa-chart-line"></i></div>
+                    <div class="analytics-logo-badge">
+                        <?php if ($logo) : ?>
+                            <img src="<?php echo esc_url($logo); ?>" alt="<?php echo esc_attr($brand); ?>" />
+                        <?php else : ?>
+                            <i class="fa-solid fa-chart-line"></i>
+                        <?php endif; ?>
+                    </div>
                     <div>
-                        <h1>POWERCode <span>Analítica</span></h1>
+                        <h1><?php echo esc_html($brand); ?> <span>Analítica</span></h1>
                         <p>Métricas de tráfico 100% verídicas &middot; Filtro anti-bots activo &middot; Respeto a la privacidad</p>
                     </div>
                 </div>

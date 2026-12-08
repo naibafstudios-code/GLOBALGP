@@ -3,7 +3,7 @@
  * Plugin Name: POWERCode Admin
  * Plugin URI: https://powercode.dev
  * Description: Plataforma de administración empresarial de siguiente generación para WordPress. Incluye interfaz moderna SaaS, sistema de Design Tokens, gestor avanzado de Roles y Permisos server-side, acceso seguro mediante /pc-admin, Marca Blanca completa, Paleta de Comandos (Ctrl+K) y Optimizador de Rendimiento nativo.
- * Version: 3.2.0
+ * Version: 4.1.2
  * Author: POWERCode Technologies
  * Author URI: https://powercode.dev
  * Text Domain: powercode-admin
@@ -16,7 +16,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-if (!defined('POWERCODE_VERSION'))  define('POWERCODE_VERSION',  '3.2.0');
+if (!defined('POWERCODE_VERSION'))  define('POWERCODE_VERSION',  '4.1.2');
 if (!defined('POWERCODE_FILE'))     define('POWERCODE_FILE',     __FILE__);
 if (!defined('POWERCODE_PATH'))     define('POWERCODE_PATH',     plugin_dir_path(__FILE__));
 if (!defined('POWERCODE_URL'))      define('POWERCODE_URL',      plugin_dir_url(__FILE__));

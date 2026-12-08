@@ -93,11 +93,20 @@ class PowerCode_Login_Engine {
                 background-size: contain !important;
                 background-position: center center !important;
                 background-repeat: no-repeat !important;
-                width: 220px !important;
-                height: 68px !important;
+                background-color: #fff !important;
+                border-radius: 16px !important;
+                width: 240px !important;
+                height: 84px !important;
+                padding: 10px 16px !important;
                 text-indent: -9999px !important;
                 overflow: hidden !important;
                 display: block !important;
+                box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.8) !important;
+            }
+
+            /* El selector de idioma de WordPress no aporta nada al cliente. */
+            .login .language-switcher {
+                display: none !important;
             }
             <?php else: ?>
             #login h1 a,

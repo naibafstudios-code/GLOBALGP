@@ -441,3 +441,13 @@
   font-weight: 700;
   color: var(--pc-text-muted);
 }
+
+/* Logotipo real del cliente en la cabecera de analítica. */
+.analytics-logo-badge img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 7px;
+  background: #fff;
+  border-radius: inherit;
+}
