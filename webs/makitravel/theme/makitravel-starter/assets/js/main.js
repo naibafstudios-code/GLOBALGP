@@ -604,4 +604,75 @@
     destCards.forEach((c) => io.observe(c));
   }
 
+  // CRO Vacation Calculator (35% OFF + Cuotas Sin Intereses) for Pillar Articles
+  document.querySelectorAll('[data-maki-calc]').forEach((calc) => {
+    const destName = calc.dataset.dest || 'tu destino';
+    const baseAir  = parseInt(calc.dataset.air || '2490000', 10);
+    const baseLand = parseInt(calc.dataset.land || String(baseAir), 10);
+    const sMode = calc.querySelector('[data-c-mode]');
+    const sPax  = calc.querySelector('[data-c-pax]');
+    const sCat  = calc.querySelector('[data-c-cat]');
+    const sCuo  = calc.querySelector('[data-c-cuotas]');
+    const outSave  = calc.querySelector('[data-o-save]');
+    const outTotal = calc.querySelector('[data-o-total]');
+    const outCuota = calc.querySelector('[data-o-cuota]');
+    const btnWa    = calc.querySelector('[data-o-wa]');
+    const fmtCOP   = (n) => '$' + Math.round(n).toLocaleString('es-CO') + ' COP';
+
+    const recalc = () => {
+      const base = (sMode?.value === 'terrestre') ? baseLand : baseAir;
+      const pax  = Math.max(1, parseInt(sPax?.value || '2', 10));
+      const mult = parseFloat(sCat?.value || '1');
+      const mths = Math.max(1, parseInt(sCuo?.value || '6', 10));
+      const full = base * pax * mult;
+      const net  = full * 0.65; // 35% OFF real
+      const save = full - net;
+      const cuota = net / mths;
+      if (outSave)  outSave.textContent  = fmtCOP(save);
+      if (outTotal) outTotal.textContent = fmtCOP(net);
+      if (outCuota) outCuota.textContent = fmtCOP(cuota) + '/mes (0% interés)';
+      if (btnWa) {
+        const msg = `Hola María Cristina (MAKITRAVEL), calculé mi viaje a ${destName} (${sMode?.options[sMode.selectedIndex]?.text || ''}, ${pax} personas, ${mths} cuotas sin intereses) por ${fmtCOP(net)} con 35% OFF. Quiero mi Consulta Gratuita.`;
+        btnWa.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+      }
+    };
+    [sMode, sPax, sCat, sCuo].forEach((el) => el && el.addEventListener('change', recalc));
+    recalc();
+  });
+
+  // Interactive Star Rating Widget on Pillar Articles
+  document.querySelectorAll('[data-maki-rate]').forEach((box) => {
+    const msg = box.querySelector('[data-rate-msg]');
+    box.querySelectorAll('.maki-star-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        const v = parseInt(b.dataset.star || '5', 10);
+        box.querySelectorAll('.maki-star-btn').forEach((x) => x.classList.toggle('is-on', parseInt(x.dataset.star, 10) <= v));
+        if (msg) msg.textContent = `¡Gracias! Calificaste esta guía con ${v}/5 ★.`;
+      });
+    });
+  });
+
+  // Lightweight Native <dialog> Lightbox for Clickable Proof Photos
+  const zooms = document.querySelectorAll('[data-maki-zoom]');
+  if (zooms.length && 'HTMLDialogElement' in window) {
+    const dlg = document.createElement('dialog');
+    dlg.className = 'maki-lightbox-dlg';
+    dlg.innerHTML = '<button type="button" class="maki-lightbox-close" aria-label="Cerrar imagen">Cerrar ✕</button><img alt="" /><p class="maki-cta-sub" style="color:#B8F4FA;text-align:center;"></p>';
+    document.body.appendChild(dlg);
+    const dImg = dlg.querySelector('img');
+    const dCap = dlg.querySelector('p');
+    dlg.querySelector('button').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    zooms.forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        const innerImg = a.querySelector('img');
+        dImg.src = a.getAttribute('href') || (innerImg ? innerImg.src : '');
+        dImg.alt = innerImg ? innerImg.alt : '';
+        dCap.textContent = a.dataset.makiZoom || dImg.alt;
+        dlg.showModal();
+      });
+    });
+  }
+
 })();

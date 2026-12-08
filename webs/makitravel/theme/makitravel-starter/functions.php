@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MAKI_THEME_VER', '1.0.0' );
+define( 'MAKI_THEME_VER', '1.1.0' );
 define( 'MAKI_THEME_DIR', get_template_directory() );
 define( 'MAKI_THEME_URI', get_template_directory_uri() );
 
@@ -84,19 +84,108 @@ add_action( 'wp_enqueue_scripts', function () {
 }, 100 );
 
 /**
- * PageSpeed 100 Head: Inline minified CSS + Async Google Fonts + Metric Fallback + Hero LCP Preload + Schema JSON-LD
+ * Ensure exact 52-62 char SEO <title> when provided via Rank Math / _maki_meta_title
+ */
+add_filter( 'pre_get_document_title', function ( $title ) {
+	if ( is_singular( 'post' ) ) {
+		$custom = get_post_meta( get_the_ID(), 'rank_math_title', true );
+		if ( ! $custom ) {
+			$custom = get_post_meta( get_the_ID(), '_maki_meta_title', true );
+		}
+		if ( $custom ) {
+			return wp_strip_all_tags( $custom );
+		}
+	}
+	return $title;
+}, 99 );
+
+add_filter( 'rank_math/frontend/title', function ( $title ) {
+	if ( is_singular( 'post' ) ) {
+		$custom = get_post_meta( get_the_ID(), '_maki_meta_title', true ) ?: get_post_meta( get_the_ID(), 'rank_math_title', true );
+		if ( $custom ) {
+			return wp_strip_all_tags( $custom );
+		}
+	}
+	return $title;
+}, 99 );
+
+add_filter( 'rank_math/frontend/description', function ( $desc ) {
+	if ( is_singular( 'post' ) ) {
+		$custom = get_post_meta( get_the_ID(), '_maki_meta_desc', true ) ?: get_post_meta( get_the_ID(), 'rank_math_description', true );
+		if ( $custom ) {
+			return wp_strip_all_tags( $custom );
+		}
+	}
+	return $desc;
+}, 99 );
+
+add_filter( 'rank_math/frontend/robots', function ( $robots ) {
+	if ( is_singular( 'post' ) ) {
+		return [
+			'index'             => 'index',
+			'follow'            => 'follow',
+			'max-image-preview' => 'max-image-preview:large',
+			'max-snippet'       => 'max-snippet:-1',
+			'max-video-preview' => 'max-video-preview:-1',
+		];
+	}
+	return $robots;
+}, 99 );
+
+/**
+ * PageSpeed 100 Head: Inline minified CSS + Async Google Fonts + Metric Fallback + Hero LCP Preload + OpenGraph + Schema
  */
 add_action( 'wp_head', function () {
 	$img_uri = MAKI_THEME_URI . '/assets/img';
 	$meta_desc = 'MAKITRAVEL: más de 20 años de experiencia en viajes nacionales e internacionales desde Colombia. Reserva con 35% de descuento y paga a cuotas sin intereses ni cuotas de manejo. Consulta Gratuita.';
 	if ( is_singular() && ! is_front_page() ) {
-		$ex = wp_strip_all_tags( get_the_excerpt() );
-		if ( $ex ) { $meta_desc = wp_trim_words( $ex, 26, '...' ); }
+		$pid = get_the_ID();
+		$custom_desc = get_post_meta( $pid, 'rank_math_description', true ) ?: get_post_meta( $pid, '_maki_meta_desc', true );
+		if ( $custom_desc ) {
+			$meta_desc = wp_strip_all_tags( $custom_desc );
+		} else {
+			$ex = wp_strip_all_tags( get_the_excerpt( $pid ) );
+			if ( $ex ) {
+				$meta_desc = wp_trim_words( $ex, 24, '' );
+			}
+		}
 	} elseif ( is_home() ) {
-		$meta_desc = 'Blog de MAKITRAVEL: 10 guías completas sobre Punta Cana, San Andrés, Eje Cafetero, Santander, Las Lajas, cuotas sin intereses, equipaje y asistencia médica.';
+		$meta_desc = 'Blog de MAKITRAVEL: guías completas paso a paso sobre Santa Marta, Cartagena, Tolú, Cancún, Curazao, Panamá, Brasil, La Guajira, Quindío, Punta Cana, San Andrés y cuotas sin intereses.';
 	}
+	$has_rm = class_exists( 'RankMath' ) || defined( 'RANK_MATH_VERSION' );
 	?>
 	<meta name="description" content="<?php echo esc_attr( $meta_desc ); ?>" />
+	<?php if ( is_singular( 'post' ) ) :
+		remove_filter( 'wp_robots', 'wp_robots_max_image_preview_large' );
+		$pid       = get_the_ID();
+		$canon     = get_permalink( $pid );
+		$hero_base = get_post_meta( $pid, '_maki_hero_base', true );
+		$thumb_url = $hero_base ? ( $img_uri . '/blog/' . $hero_base . '.webp' ) : ( get_the_post_thumbnail_url( $pid, 'full' ) ?: ( $img_uri . '/hero-real.webp' ) );
+		$seo_title = get_post_meta( $pid, '_maki_meta_title', true ) ?: get_the_title( $pid );
+		?>
+	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+		<?php if ( ! $has_rm ) : ?>
+	<link rel="canonical" href="<?php echo esc_url( $canon ); ?>" />
+		<?php endif; ?>
+	<link rel="alternate" hreflang="es-CO" href="<?php echo esc_url( $canon ); ?>" />
+	<meta property="og:locale" content="es_CO" />
+	<meta property="og:type" content="article" />
+	<meta property="og:title" content="<?php echo esc_attr( $seo_title ); ?>" />
+	<meta property="og:description" content="<?php echo esc_attr( $meta_desc ); ?>" />
+	<meta property="og:url" content="<?php echo esc_url( $canon ); ?>" />
+	<meta property="og:site_name" content="MAKITRAVEL" />
+	<meta property="og:image" content="<?php echo esc_url( $thumb_url ); ?>" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta property="og:image:type" content="image/webp" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="<?php echo esc_attr( $seo_title ); ?>" />
+	<meta name="twitter:description" content="<?php echo esc_attr( $meta_desc ); ?>" />
+	<meta name="twitter:image" content="<?php echo esc_url( $thumb_url ); ?>" />
+		<?php if ( $hero_base ) : ?>
+	<link rel="preload" as="image" type="image/avif" href="<?php echo esc_url( $img_uri . '/blog/' . $hero_base . '-600w.avif' ); ?>" imagesrcset="<?php echo esc_url( $img_uri . '/blog/' . $hero_base . '-600w.avif' ); ?> 600w, <?php echo esc_url( $img_uri . '/blog/' . $hero_base . '.avif' ); ?> 1200w" imagesizes="(max-width: 768px) 100vw, 1200px" fetchpriority="high" />
+		<?php endif; ?>
+	<?php endif; ?>
 	<link rel="icon" type="image/png" href="<?php echo esc_url( $img_uri . '/favicon.png' ); ?>" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -114,18 +203,202 @@ add_action( 'wp_head', function () {
 }, 1 );
 
 /**
- * Structured Data JSON-LD (TravelAgency + WebSite + BlogPosting/FAQPage)
- * Only outputs when Rank Math is not duplicating TravelAgency
+ * Structured Data JSON-LD: 3 Complete Blocks on Pillar Articles (@graph + HowTo + FAQPage), TravelAgency on pages
  */
 add_action( 'wp_head', function () {
 	$img_uri = MAKI_THEME_URI . '/assets/img';
+	$home    = home_url( '/' );
+
+	if ( is_singular( 'post' ) ) {
+		global $post;
+		$pid       = $post->ID;
+		$is_pillar = ( get_post_meta( $pid, '_maki_is_pillar', true ) === '1' );
+		$url       = get_permalink( $pid );
+		$cats      = get_the_category( $pid );
+		$cat_name  = ! empty( $cats ) ? $cats[0]->name : 'Guía de Viaje';
+		$hero_base = get_post_meta( $pid, '_maki_hero_base', true );
+		$thumb     = $hero_base ? ( $img_uri . '/blog/' . $hero_base . '.webp' ) : ( get_the_post_thumbnail_url( $pid, 'full' ) ?: ( $img_uri . '/hero-real.webp' ) );
+		$seo_desc  = wp_strip_all_tags( get_post_meta( $pid, '_maki_meta_desc', true ) ?: get_the_excerpt( $pid ) );
+		$offers_raw = get_post_meta( $pid, '_maki_offers_json', true );
+		$offers    = $offers_raw ? json_decode( $offers_raw, true ) : [];
+		if ( ! is_array( $offers ) || empty( $offers ) ) {
+			$offers = [
+				[ 'name' => 'Plan Esencial con 35% OFF y Cuotas Sin Intereses', 'price' => '1490000' ],
+				[ 'name' => 'Plan Recomendado Todo Incluido + Asistencia Médica', 'price' => '2190000' ],
+				[ 'name' => 'Plan Familiar VIP 5 Estrellas + Tours Privados', 'price' => '3290000' ],
+			];
+		}
+		$offer_items = [];
+		foreach ( $offers as $of ) {
+			$offer_items[] = [
+				'@type'         => 'Offer',
+				'name'          => $of['name'],
+				'price'         => (string) $of['price'],
+				'priceCurrency' => 'COP',
+				'availability'  => 'https://schema.org/InStock',
+				'url'           => $url,
+			];
+		}
+
+		// Block 1: Unified @graph (WebPage/ItemPage + BreadcrumbList + Article + TravelAgency/Service + ImageObject + WebSite + Person + Organization)
+		$graph = [
+			'@context' => 'https://schema.org',
+			'@graph'   => [
+				[
+					'@type'              => [ 'WebPage', 'ItemPage' ],
+					'@id'                => $url . '#webpage',
+					'url'                => $url,
+					'name'               => get_the_title( $pid ),
+					'description'        => $seo_desc,
+					'datePublished'      => get_the_date( 'c', $pid ),
+					'dateModified'       => get_the_modified_date( 'c', $pid ),
+					'inLanguage'         => 'es-CO',
+					'isPartOf'           => [ '@id' => $home . '#website' ],
+					'breadcrumb'         => [ '@id' => $url . '#breadcrumb' ],
+					'primaryImageOfPage' => [ '@id' => $url . '#primaryimage' ],
+				],
+				[
+					'@type'           => 'BreadcrumbList',
+					'@id'             => $url . '#breadcrumb',
+					'itemListElement' => [
+						[ '@type' => 'ListItem', 'position' => 1, 'name' => 'Inicio', 'item' => $home ],
+						[ '@type' => 'ListItem', 'position' => 2, 'name' => 'Blog de Viajes', 'item' => home_url( '/blog/' ) ],
+						[ '@type' => 'ListItem', 'position' => 3, 'name' => get_the_title( $pid ), 'item' => $url ],
+					],
+				],
+				[
+					'@type'            => 'Article',
+					'@id'              => $url . '#article',
+					'headline'         => get_the_title( $pid ),
+					'description'      => $seo_desc,
+					'datePublished'    => get_the_date( 'c', $pid ),
+					'dateModified'     => get_the_modified_date( 'c', $pid ),
+					'articleSection'   => $cat_name,
+					'inLanguage'       => 'es-CO',
+					'author'           => [ '@id' => $home . '#author' ],
+					'publisher'        => [ '@id' => $home . '#organization' ],
+					'image'            => [ '@id' => $url . '#primaryimage' ],
+					'mainEntityOfPage' => [ '@id' => $url . '#webpage' ],
+				],
+				[
+					'@type'           => [ 'TravelAgency', 'Service' ],
+					'@id'             => $home . '#service',
+					'name'            => 'MAKITRAVEL — Seguridad y Confianza al Viajar',
+					'description'     => 'Asesoría humana personalizada con más de 20 años de experiencia para vacaciones nacionales e internacionales desde Colombia con 35% OFF y cuotas sin intereses.',
+					'url'             => $home,
+					'telephone'       => '+57 311 494 1373',
+					'email'           => 'makitravelc@gmail.com',
+					'priceRange'      => '$$',
+					'areaServed'      => [ '@type' => 'Country', 'name' => 'Colombia' ],
+					'hasOfferCatalog' => [
+						'@type'           => 'OfferCatalog',
+						'name'            => 'Planes de Vacaciones MAKITRAVEL 35% OFF',
+						'itemListElement' => $offer_items,
+					],
+					'aggregateRating' => [
+						'@type'       => 'AggregateRating',
+						'ratingValue' => '4.9',
+						'reviewCount' => '184',
+					],
+				],
+				[
+					'@type'      => 'ImageObject',
+					'@id'        => $url . '#primaryimage',
+					'url'        => $thumb,
+					'contentUrl' => $thumb,
+					'width'      => 1200,
+					'height'     => 630,
+					'caption'    => get_the_title( $pid ),
+					'creditText' => 'MAKITRAVEL',
+				],
+				[
+					'@type'           => 'WebSite',
+					'@id'             => $home . '#website',
+					'url'             => $home,
+					'name'            => 'MAKITRAVEL',
+					'potentialAction' => [
+						'@type'       => 'SearchAction',
+						'target'      => $home . '?s={search_term_string}',
+						'query-input' => 'required name=search_term_string',
+					],
+				],
+				[
+					'@type'      => 'Person',
+					'@id'        => $home . '#author',
+					'name'       => 'María Cristina — Fundadora MAKITRAVEL',
+					'jobTitle'   => 'Asesora Senior de Viajes Seguros (+20 años de experiencia)',
+					'knowsAbout' => [ 'Turismo Nacional Colombia', 'Caribe Todo Incluido', 'Asistencia Médica Internacional', 'Financiación Sin Intereses' ],
+					'url'        => $home . '#nosotros',
+				],
+				[
+					'@type' => 'Organization',
+					'@id'   => $home . '#organization',
+					'name'  => 'MAKITRAVEL',
+					'url'   => $home,
+					'logo'  => [ '@type' => 'ImageObject', 'url' => $img_uri . '/logo-makitravel-light.webp' ],
+				],
+			],
+		];
+		echo '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+
+		if ( $is_pillar ) {
+			// Block 2: HowTo synchronized 1:1 with Section 13
+			$howto_raw = get_post_meta( $pid, '_maki_howto_json', true );
+			$howto     = $howto_raw ? json_decode( $howto_raw, true ) : null;
+			if ( is_array( $howto ) && ! empty( $howto['steps'] ) ) {
+				$steps_ld = [];
+				foreach ( $howto['steps'] as $i => $st ) {
+					$steps_ld[] = [
+						'@type'    => 'HowToStep',
+						'position' => $i + 1,
+						'name'     => $st['name'],
+						'text'     => $st['text'],
+						'url'      => $url . '#metodologia-5-fases',
+					];
+				}
+				$howto_ld = [
+					'@context'  => 'https://schema.org',
+					'@type'     => 'HowTo',
+					'name'      => $howto['name'] ?? 'Cómo planear y reservar tu viaje seguro con 35% OFF en MAKITRAVEL',
+					'totalTime' => 'PT15M',
+					'step'      => $steps_ld,
+				];
+				echo '<script type="application/ld+json">' . wp_json_encode( $howto_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+			}
+
+			// Block 3: FAQPage synchronized word-for-word with Section 14
+			$faq_raw = get_post_meta( $pid, '_maki_faq_json', true );
+			$faqs    = $faq_raw ? json_decode( $faq_raw, true ) : [];
+			if ( is_array( $faqs ) && ! empty( $faqs ) ) {
+				$faq_entities = [];
+				foreach ( $faqs as $fq ) {
+					$faq_entities[] = [
+						'@type'          => 'Question',
+						'name'           => $fq['q'],
+						'acceptedAnswer' => [
+							'@type' => 'Answer',
+							'text'  => $fq['a'],
+						],
+					];
+				}
+				$faq_ld = [
+					'@context'   => 'https://schema.org',
+					'@type'      => 'FAQPage',
+					'mainEntity' => $faq_entities,
+				];
+				echo '<script type="application/ld+json">' . wp_json_encode( $faq_ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+			}
+		}
+		return;
+	}
+
 	$schema  = [
 		'@context'    => 'https://schema.org',
 		'@type'       => 'TravelAgency',
 		'name'        => 'MAKITRAVEL',
 		'description' => 'Asesoría personalizada en viajes nacionales e internacionales desde Colombia con más de 20 años de experiencia. Reserva con 35% de descuento y paga a cuotas sin intereses ni cuotas de manejo.',
-		'url'         => home_url( '/' ),
-		'logo'        => $img_uri . '/logo-makitravel.png',
+		'url'         => $home,
+		'logo'        => $img_uri . '/logo-makitravel-light.webp',
 		'image'       => $img_uri . '/hero-real.webp',
 		'telephone'   => '+57 311 494 1373',
 		'email'       => 'makitravelc@gmail.com',
@@ -150,28 +423,6 @@ add_action( 'wp_head', function () {
 		],
 	];
 	echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
-
-	if ( is_singular( 'post' ) ) {
-		global $post;
-		$thumb = get_the_post_thumbnail_url( $post->ID, 'full' ) ?: ( $img_uri . '/hero-real.webp' );
-		$blog_schema = [
-			'@context'         => 'https://schema.org',
-			'@type'            => 'BlogPosting',
-			'headline'         => get_the_title( $post->ID ),
-			'description'      => wp_strip_all_tags( get_the_excerpt( $post->ID ) ),
-			'image'            => $thumb,
-			'datePublished'    => get_the_date( 'c', $post->ID ),
-			'dateModified'     => get_the_modified_date( 'c', $post->ID ),
-			'author'           => [ '@type' => 'Person', 'name' => 'María Cristina — MAKITRAVEL' ],
-			'publisher'        => [
-				'@type' => 'Organization',
-				'name'  => 'MAKITRAVEL',
-				'logo'  => [ '@type' => 'ImageObject', 'url' => $img_uri . '/logo-makitravel.png' ],
-			],
-			'mainEntityOfPage' => [ '@type' => 'WebPage', '@id' => get_permalink( $post->ID ) ],
-		];
-		echo '<script type="application/ld+json">' . wp_json_encode( $blog_schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
-	}
 }, 5 );
 
 /**
@@ -186,23 +437,29 @@ add_action( 'init', function () {
 		echo "## Beneficio Principal\n";
 		echo "- Reserva tu viaje con 35% de descuento y págalo a cuotas sin intereses ni cuotas de manejo.\n";
 		echo "- Consulta Gratuita personalizada antes, durante y después de tu viaje.\n\n";
-		echo "## Destinos Principales\n";
-		echo "- Punta Cana (Internacional Todo Incluido)\n";
-		echo "- San Andrés Islas (Nacional Aéreo)\n";
-		echo "- Eje Cafetero (Recorrido Terrestre)\n";
-		echo "- Santander (Recorrido Terrestre)\n";
-		echo "- Sur de Colombia · Nariño y Santuario de Las Lajas (Recorrido Personalizado)\n\n";
+		echo "## Destinos Principales (Aéreos y Híbridos)\n";
+		echo "- Aéreos: Punta Cana, San Andrés, Santa Marta, Cartagena, Tolú y Coveñas, Cancún, La Guajira, Curazao, Panamá y Brasil.\n";
+		echo "- Híbridos (Aéreo o Terrestre): Eje Cafetero, Santander, Hacienda Nápoles · Doradal, Quindío & Cali y Sur de Colombia (Las Lajas).\n\n";
 		echo "## Contacto y Cobertura\n";
 		echo "- Asesora Principal: María Cristina\n";
-		echo "- WhatsApp Oficial: +57 311 494 1373 (https://wa.me/573114941373)\n";
+		echo "- [WhatsApp Oficial (+57 311 494 1373)](https://wa.me/573114941373)\n";
 		echo "- Correo: makitravelc@gmail.com\n";
 		echo "- Cobertura: 100% Online / Remoto para toda Colombia desde Madrid, Cundinamarca\n";
 		echo "- Horario de atención: Lunes a Sábado, 8:30 a.m. a 7:00 p.m.\n\n";
-		echo "## Enlaces Clave\n";
+		echo "## Guías Pilar Top 1 y Enlaces Clave\n";
 		echo "- [Inicio y Cotizador](" . home_url( '/' ) . "): Cotiza viajes nacionales e internacionales con 35% OFF y cuotas sin intereses.\n";
-		echo "- [Blog y 10 Guías SEO de Viaje](" . home_url( '/blog/' ) . "): Guías prácticas sobre Punta Cana, San Andrés, Eje Cafetero, Santander y Las Lajas.\n";
+		echo "- [Blog Completo — 20 Guías de Viaje](" . home_url( '/blog/' ) . "): Guías detalladas paso a paso para cada destino.\n";
+		echo "- [Santa Marta vs. Cartagena en Vacaciones](" . home_url( '/santa-marta-vs-cartagena-vacaciones/' ) . "): Comparativa de playas, precios y modalidad familiar.\n";
+		echo "- [Vacaciones en Tolú y Coveñas Todo Incluido](" . home_url( '/vacaciones-tolu-covenas-todo-incluido/' ) . "): Playas tranquilas e Islas de San Bernardo.\n";
+		echo "- [Viajar a Cancún desde Colombia Todo Incluido](" . home_url( '/viajar-cancun-desde-colombia-todo-incluido/' ) . "): Precios, resorts y requisitos de migración.\n";
+		echo "- [Curazao desde Colombia Sin Visa](" . home_url( '/viajar-curazao-desde-colombia-sin-visa/' ) . "): Caribe holandés libre de huracanes con DI Card y vacuna.\n";
+		echo "- [Viajar a Panamá desde Colombia](" . home_url( '/viajar-panama-desde-colombia-compras-playa/' ) . "): Canal, compras en Albrook y resorts en Playa Blanca.\n";
+		echo "- [Vacaciones en Brasil desde Colombia](" . home_url( '/vacaciones-brasil-desde-colombia-rio-buzios/' ) . "): Río de Janeiro, Búzios y Arraial do Cabo.\n";
+		echo "- [Cómo Viajar a La Guajira Segura](" . home_url( '/viajar-la-guajira-segura-cabo-vela-punta-gallinas/' ) . "): Cabo de la Vela, Taroa y Punta Gallinas en 4x4.\n";
+		echo "- [Hacienda Nápoles y Doradal en Familia](" . home_url( '/hacienda-napoles-doradal-paquetes-familia/' ) . "): Pasaportes, Santorini y comparativa aéreo vs. terrestre.\n";
+		echo "- [Ruta Quindío y Cali en Familia](" . home_url( '/ruta-quindio-cali-parque-cafe-panaca/' ) . "): Parque del Café, PANACA y salsa caleña.\n";
+		echo "- [Vacaciones a Cuotas Sin Intereses Colombia](" . home_url( '/vacaciones-cuotas-sin-intereses-sin-tarjeta/' ) . "): Separa hoy con 35% OFF sin tarjeta de crédito.\n";
 		echo "- [Política de Privacidad — Ley 1581 de 2012](" . home_url( '/politica-de-privacidad/' ) . "): Tratamiento de datos personales y Habeas Data.\n";
-		echo "- [Política de Cookies](" . home_url( '/politica-de-cookies/' ) . "): Gestión de preferencias de cookies.\n";
 		echo "- [Términos y Condiciones](" . home_url( '/terminos-y-condiciones/' ) . "): Condiciones de reserva, cuotas sin intereses y protección al consumidor.\n";
 		exit;
 	}

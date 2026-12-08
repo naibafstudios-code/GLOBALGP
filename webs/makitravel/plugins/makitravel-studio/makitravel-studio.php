@@ -447,7 +447,101 @@ add_action( 'rest_api_init', function () {
 		'permission_callback' => '__return_true',
 		'callback'            => 'maki_studio_run_seeder',
 	] );
+
+	register_rest_route( 'makitravel/v1', '/upsert-pillar', [
+		'methods'             => 'POST',
+		'permission_callback' => function () {
+			return current_user_can( 'manage_options' );
+		},
+		'callback'            => 'maki_studio_upsert_pillar',
+	] );
 } );
+
+function maki_studio_upsert_pillar( WP_REST_Request $req ) {
+	$d = $req->get_json_params() ?: [];
+	$slug = sanitize_title( $d['slug'] ?? '' );
+	$title = sanitize_text_field( $d['title'] ?? '' );
+	$content = (string) ( $d['content'] ?? '' );
+	if ( ! $slug || ! $title || ! $content ) {
+		return new WP_REST_Response( [ 'ok' => false, 'error' => 'Missing slug/title/content' ], 400 );
+	}
+	$cat_name = sanitize_text_field( $d['category'] ?? 'Destinos y Vacaciones' );
+	$cat_term = term_exists( $cat_name, 'category' );
+	if ( ! $cat_term ) {
+		$cat_term = wp_insert_term( $cat_name, 'category' );
+	}
+	$cat_id = is_array( $cat_term ) ? (int) $cat_term['term_id'] : (int) $cat_term;
+
+	// Disable KSES briefly for authenticated SuperAdmin pillar HTML (tables, SVG charts, CRO calc, details)
+	kses_remove_filters();
+	$existing_posts = get_posts( [
+		'name'           => $slug,
+		'post_type'      => 'post',
+		'post_status'    => 'any',
+		'posts_per_page' => 1,
+	] );
+	$existing = ! empty( $existing_posts ) ? $existing_posts[0] : null;
+	$now_local = current_time( 'mysql' );
+	$now_gmt   = current_time( 'mysql', true );
+	$post_args = [
+		'post_type'     => 'post',
+		'post_name'     => $slug,
+		'post_title'    => $title,
+		'post_excerpt'  => sanitize_text_field( $d['excerpt'] ?? $d['meta_desc'] ?? '' ),
+		'post_content'  => $content,
+		'post_status'   => 'publish',
+		'post_category' => [ $cat_id ],
+		'post_date'     => $now_local,
+		'post_date_gmt' => $now_gmt,
+		'edit_date'     => true,
+	];
+	if ( $existing ) {
+		$post_args['ID'] = $existing->ID;
+		$pid = wp_update_post( $post_args );
+	} else {
+		$pid = wp_insert_post( $post_args );
+	}
+	kses_init_filters();
+
+	if ( ! $pid || is_wp_error( $pid ) ) {
+		return new WP_REST_Response( [ 'ok' => false, 'error' => 'Post save failed' ], 500 );
+	}
+
+	$hero_base = sanitize_text_field( $d['hero_base'] ?? '' );
+	if ( $hero_base ) {
+		$img_path = get_template_directory() . '/assets/img/blog/' . $hero_base . '.webp';
+		$att_id   = maki_studio_import_local_image( $img_path, $title, sanitize_text_field( $d['hero_alt'] ?? $title ) );
+		if ( $att_id ) {
+			set_post_thumbnail( $pid, $att_id );
+		}
+		update_post_meta( $pid, '_maki_hero_base', $hero_base );
+	}
+
+	update_post_meta( $pid, '_maki_is_pillar', '1' );
+	update_post_meta( $pid, '_maki_eyebrow', sanitize_text_field( $d['eyebrow'] ?? '' ) );
+	update_post_meta( $pid, '_maki_meta_title', sanitize_text_field( $d['meta_title'] ?? '' ) );
+	update_post_meta( $pid, '_maki_meta_desc', sanitize_text_field( $d['meta_desc'] ?? '' ) );
+	update_post_meta( $pid, '_maki_focus_kw', sanitize_text_field( $d['keyword'] ?? '' ) );
+	update_post_meta( $pid, 'rank_math_title', sanitize_text_field( $d['meta_title'] ?? '' ) );
+	update_post_meta( $pid, 'rank_math_description', sanitize_text_field( $d['meta_desc'] ?? '' ) );
+	update_post_meta( $pid, 'rank_math_focus_keyword', sanitize_text_field( $d['keyword'] ?? '' ) );
+
+	if ( ! empty( $d['offers'] ) ) {
+		update_post_meta( $pid, '_maki_offers_json', wp_json_encode( $d['offers'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+	}
+	if ( ! empty( $d['howto'] ) ) {
+		update_post_meta( $pid, '_maki_howto_json', wp_json_encode( $d['howto'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+	}
+	if ( ! empty( $d['faqs'] ) ) {
+		update_post_meta( $pid, '_maki_faq_json', wp_json_encode( $d['faqs'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) );
+	}
+
+	return new WP_REST_Response( [
+		'ok'  => true,
+		'id'  => (int) $pid,
+		'url' => get_permalink( $pid ),
+	], 200 );
+}
 
 function maki_studio_import_local_image( $file_path, $title, $alt = '' ) {
 	if ( ! file_exists( $file_path ) ) {
