@@ -9,12 +9,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MAKI_THEME_VER', '1.2.0' );
+define( 'MAKI_THEME_VER', '1.3.0' );
 define( 'MAKI_THEME_DIR', get_template_directory() );
 define( 'MAKI_THEME_URI', get_template_directory_uri() );
 
 require_once MAKI_THEME_DIR . '/inc/fa6-icons.php';
 require_once MAKI_THEME_DIR . '/inc/divi-dividers.php';
+require_once MAKI_THEME_DIR . '/inc/destinations-catalog.php';
 
 /**
  * Theme setup
@@ -66,7 +67,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	// Enqueue deferred theme JS
 	wp_enqueue_script(
 		'maki-main-js',
-		MAKI_THEME_URI . '/assets/js/main.v120.min.js',
+		MAKI_THEME_URI . '/assets/js/main.v130.min.js',
 		[],
 		MAKI_THEME_VER,
 		[ 'in_footer' => true, 'strategy' => 'defer' ]
@@ -567,3 +568,69 @@ function maki_logo_svg( $variant = 'light' ) {
 		. '<line x1="246" y1="38.5" x2="262" y2="38.5" stroke="' . $accent . '" stroke-width="1.5" stroke-linecap="round"/>'
 		. '</svg>';
 }
+
+/**
+ * Routing & SEO for Individual Destination Pages: /destino/<slug>/
+ */
+add_action( 'init', function () {
+	add_rewrite_rule( '^destino/([a-z0-9-]+)/?$', 'index.php?maki_destino=$matches[1]', 'top' );
+	if ( get_option( 'maki_dest_rewrite_ver' ) !== '1.3.0' ) {
+		flush_rewrite_rules( false );
+		update_option( 'maki_dest_rewrite_ver', '1.3.0', true );
+	}
+}, 20 );
+
+add_filter( 'query_vars', function ( $vars ) {
+	$vars[] = 'maki_destino';
+	return $vars;
+} );
+
+add_filter( 'pre_get_document_title', function ( $title ) {
+	$slug = get_query_var( 'maki_destino' );
+	if ( $slug && function_exists( 'maki_get_destination_by_slug' ) ) {
+		$d = maki_get_destination_by_slug( $slug );
+		if ( $d ) {
+			return $d['name'] . ' · 35% OFF y Cuotas 0% | MAKITRAVEL';
+		}
+	}
+	return $title;
+}, 30 );
+
+add_action( 'wp_head', function () {
+	$slug = get_query_var( 'maki_destino' );
+	if ( ! $slug || ! function_exists( 'maki_get_destination_by_slug' ) ) {
+		return;
+	}
+	$d = maki_get_destination_by_slug( $slug );
+	if ( ! $d ) {
+		return;
+	}
+	$url = home_url( '/destino/' . $d['slug'] . '/' );
+	$img = MAKI_THEME_URI . '/assets/img/dest/' . $d['slides'][0] . '.webp';
+	echo '<meta name="description" content="' . esc_attr( $d['story'] ) . '">' . "\n";
+	echo '<link rel="canonical" href="' . esc_url( $url ) . '">' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $d['headline'] . ' | MAKITRAVEL' ) . '">' . "\n";
+	echo '<meta property="og:description" content="' . esc_attr( $d['story'] ) . '">' . "\n";
+	echo '<meta property="og:image" content="' . esc_url( $img ) . '">' . "\n";
+	echo '<meta property="og:url" content="' . esc_url( $url ) . '">' . "\n";
+}, 5 );
+
+add_filter( 'template_include', function ( $template ) {
+	$slug = get_query_var( 'maki_destino' );
+	if ( ! $slug || ! function_exists( 'maki_get_destination_by_slug' ) ) {
+		return $template;
+	}
+	$d = maki_get_destination_by_slug( $slug );
+	if ( $d ) {
+		status_header( 200 );
+		global $wp_query;
+		$wp_query->is_404 = false;
+		set_query_var( 'maki_destino_obj', $d );
+		$custom = MAKI_THEME_DIR . '/template-destino.php';
+		if ( file_exists( $custom ) ) {
+			return $custom;
+		}
+	}
+	return $template;
+}, 99 );
+

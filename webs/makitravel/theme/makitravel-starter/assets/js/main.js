@@ -200,11 +200,17 @@
   if (backdrop) backdrop.addEventListener('click', () => setDrawer(false));
   if (drawer) drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 
-  // Sync Origin City across Hero, Catalog, Booking Form, and Destination Modal
+  // Sync Origin City across Hero, Catalog, Booking Form, and Individual Destination Pages
   const originSyncEls = document.querySelectorAll('[data-origin-sync]');
+  const savedOrigin = (() => { try { return sessionStorage.getItem('maki_origin_city') || ''; } catch { return ''; } })();
+  if (savedOrigin) {
+    originSyncEls.forEach((sel) => {
+      if (Array.from(sel.options).some((o) => o.value === savedOrigin)) sel.value = savedOrigin;
+    });
+  }
   const getSelectedOrigin = () => {
-    const customInput = document.getElementById('mdm-origin-custom');
-    const primary = document.getElementById('dest-origin-select') || document.getElementById('qp-origin') || document.getElementById('bf-origin');
+    const customInput = document.getElementById('dp-origin-custom');
+    const primary = document.getElementById('dp-origin') || document.getElementById('dest-origin-select') || document.getElementById('qp-origin') || document.getElementById('bf-origin');
     const val = primary ? primary.value : 'Bogotá D.C.';
     if (val === 'Otra ciudad de Colombia' && customInput && customInput.value.trim()) {
       return customInput.value.trim();
@@ -214,6 +220,7 @@
   originSyncEls.forEach((sel) => {
     sel.addEventListener('change', () => {
       const v = sel.value;
+      try { sessionStorage.setItem('maki_origin_city', v); } catch {}
       originSyncEls.forEach((other) => {
         if (other !== sel) other.value = v;
       });
@@ -615,20 +622,18 @@
       start();
     }, { passive: true });
 
-    const track = slider.querySelector('[data-open-dest]');
+    const track = slider.querySelector('[data-dest-url]');
     if (track) {
       track.addEventListener('click', (e) => {
         if (didSwipe) { e.preventDefault(); e.stopPropagation(); return; }
-        if (typeof window.__makiOpenDest === 'function') {
-          window.__makiOpenDest(track.dataset.openDest, cur);
-        }
+        const url = track.dataset.destUrl;
+        if (url) window.location.href = url;
       });
       track.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          if (typeof window.__makiOpenDest === 'function') {
-            window.__makiOpenDest(track.dataset.openDest, cur);
-          }
+          const url = track.dataset.destUrl;
+          if (url) window.location.href = url;
         }
       });
     }
@@ -641,160 +646,91 @@
     start();
   });
 
-  // Interactive Destination Detail Modal (Opens ONLY when tapping/clicking a destination photo)
-  const destModal = document.getElementById('maki-dest-modal');
-  const destDataTag = document.getElementById('maki-dest-data');
-  if (destModal && destDataTag) {
-    let destPayload = null;
-    try { destPayload = JSON.parse(destDataTag.textContent || '{}'); } catch {}
-    const destMap = new Map();
-    if (destPayload && Array.isArray(destPayload.items)) {
-      destPayload.items.forEach((item) => destMap.set(item.slug, item));
-    }
-
-    const elClose   = document.getElementById('mdm-close');
-    const elMainImg = document.getElementById('mdm-main-img');
-    const elBadge   = document.getElementById('mdm-badge');
-    const elThumbs  = document.getElementById('mdm-thumbs');
-    const elScarc   = document.getElementById('mdm-scarcity-text');
-    const elRegion  = document.getElementById('mdm-region');
-    const elTitle   = document.getElementById('mdm-title');
-    const elStory   = document.getElementById('mdm-story');
-    const elHigh    = document.getElementById('mdm-highlights');
-    const elInc     = document.getElementById('mdm-includes');
-    const elOrigin  = document.getElementById('mdm-origin');
-    const elCustomW = document.getElementById('mdm-origin-custom-wrap');
-    const elCustom  = document.getElementById('mdm-origin-custom');
-    const elPeople  = document.getElementById('mdm-people');
-    const elModeW   = document.getElementById('mdm-mode-wrap');
-    const elModeSel = document.getElementById('mdm-mode-select');
-    const elPreview = document.getElementById('mdm-wa-preview');
-    const elWaCta   = document.getElementById('mdm-wa-cta');
-    const elGoto    = document.getElementById('mdm-goto-form');
-
-    let activeItem = null;
-    let lastFocus = null;
-
-    const getModalOrigin = () => {
-      const val = elOrigin ? elOrigin.value : 'Bogotá D.C.';
-      if (val === 'Otra ciudad de Colombia' && elCustom && elCustom.value.trim()) {
-        return elCustom.value.trim();
-      }
-      return val;
+  // Individual Destination Page: Full-Width Real-Photo Slider
+  document.querySelectorAll('[data-destp-slider]').forEach((box) => {
+    const slides = box.querySelectorAll('.destp-slide');
+    const thumbs = box.querySelectorAll('[data-dp-thumb]');
+    if (slides.length < 2) return;
+    let cur = 0;
+    const go = (n) => {
+      cur = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === cur));
+      thumbs.forEach((t, i) => t.classList.toggle('is-active', i === cur));
     };
+    const prev = box.querySelector('[data-dp-prev]');
+    const next = box.querySelector('[data-dp-next]');
+    if (prev) prev.addEventListener('click', () => { stop(); go(cur - 1); start(); });
+    if (next) next.addEventListener('click', () => { stop(); go(cur + 1); start(); });
+    thumbs.forEach((t) => {
+      t.addEventListener('click', () => {
+        stop();
+        go(parseInt(t.dataset.dpThumb || '0', 10));
+        start();
+      });
+    });
+    let tx = 0;
+    box.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; stop(); }, { passive: true });
+    box.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - tx;
+      if (Math.abs(dx) > 32) go(dx < 0 ? cur + 1 : cur - 1);
+      start();
+    }, { passive: true });
+    let timer = null;
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const start = () => { stop(); timer = setInterval(() => go(cur + 1), 5400); };
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+    start();
+  });
 
-    const syncModalWhatsApp = () => {
-      if (!activeItem) return;
+  // Individual Destination Page: Personalized Origin City Quote Box
+  const dpQuote = document.querySelector('[data-destp-quote]');
+  if (dpQuote) {
+    const destName  = dpQuote.dataset.destName || 'este destino';
+    const destSlug  = dpQuote.dataset.destSlug || '';
+    const destBadge = dpQuote.dataset.destBadge || 'Aéreo';
+    const destMode  = dpQuote.dataset.destMode || 'aereo';
+    const destSpots = dpQuote.dataset.destSpots || '2';
+
+    const elOrigin  = document.getElementById('dp-origin');
+    const elCustomW = document.getElementById('dp-origin-custom-wrap');
+    const elCustom  = document.getElementById('dp-origin-custom');
+    const elPeople  = document.getElementById('dp-people');
+    const elSeason  = document.getElementById('dp-season');
+    const elMode    = document.getElementById('dp-mode');
+    const elPreview = document.getElementById('dp-wa-preview');
+    const elWaCta   = document.getElementById('dp-wa-cta');
+
+    const syncDestPageWA = () => {
       const isCustom = elOrigin && elOrigin.value === 'Otra ciudad de Colombia';
       if (elCustomW) elCustomW.hidden = !isCustom;
-      const origin = getModalOrigin();
+      const origin = (isCustom && elCustom && elCustom.value.trim())
+        ? elCustom.value.trim()
+        : (elOrigin ? elOrigin.value : 'Bogotá D.C.');
       const people = elPeople ? elPeople.value : '2 personas (Pareja)';
-      const modeTxt = (activeItem.mode === 'hibrido' && elModeSel)
-        ? elModeSel.value
-        : activeItem.badge;
+      const season = elSeason ? elSeason.value : 'En 2 a 3 meses';
+      const modeTxt = (destMode === 'hibrido' && elMode) ? elMode.value : destBadge;
 
       const msg = [
-        `Hola María Cristina (MAKITRAVEL), estoy en *${origin}* y quiero viajar a *${activeItem.name}* (${modeTxt}, ${people}).`,
-        `Vi que quedan solo *${activeItem.spots} cupos con 35% OFF* a cuotas sin intereses ni cuotas de manejo.`,
+        `Hola María Cristina (MAKITRAVEL), estoy en *${origin}* y quiero viajar a *${destName}* (${modeTxt}, ${people}, temporada: ${season}).`,
+        `Vi que quedan solo *${destSpots} cupos con 35% OFF* a cuotas sin intereses ni cuotas de manejo.`,
         'Me gustaría saber costos, fechas disponibles y presupuesto completo para separar mi cupo.'
       ].join(' ');
 
       if (elPreview) {
-        elPreview.textContent = `“Estoy en ${origin} y quiero viajar a ${activeItem.name} (${people}) — quiero saber costos, cupos con 35% OFF y presupuesto.”`;
+        elPreview.textContent = `“Estoy en ${origin} y quiero viajar a ${destName} (${people} · ${season}) — quiero saber costos, cupos con 35% OFF y presupuesto.”`;
       }
       if (elWaCta) {
         elWaCta.href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
       }
     };
 
-    const closeDestModal = () => {
-      destModal.classList.remove('is-open');
-      destModal.hidden = true;
-      document.body.classList.remove('mdm-lock');
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
-    };
-
-    window.__makiOpenDest = (slug, startSlideIdx = 0) => {
-      const item = destMap.get(slug);
-      if (!item || !destPayload) return;
-      activeItem = item;
-      lastFocus = document.activeElement;
-
-      const base = destPayload.imgBase || '';
-      const ver = destPayload.ver ? `?v=${destPayload.ver}` : '';
-      const slides = item.slides || [];
-      const activeIdx = Math.max(0, Math.min(startSlideIdx, slides.length - 1));
-
-      if (elMainImg && slides[activeIdx]) {
-        elMainImg.src = `${base}${slides[activeIdx]}.webp${ver}`;
-        elMainImg.alt = `${item.name} — fotografía real MAKITRAVEL`;
-      }
-      if (elBadge) elBadge.textContent = item.badge || 'Aéreo';
-      if (elScarc) elScarc.textContent = item.scarcity || `El 35% OFF se agota · Quedan solo ${item.spots || 2} cupos esta semana`;
-      if (elRegion) elRegion.textContent = `${item.region} · Ideal para: ${item.best_for || 'Familias y parejas'}`;
-      if (elTitle) elTitle.textContent = item.headline || `Disfruta un viaje a ${item.name}`;
-      if (elStory) elStory.textContent = item.story || item.desc || '';
-
-      if (elHigh) {
-        elHigh.innerHTML = (item.highlights || []).map((h) => `<li>${h}</li>`).join('');
-      }
-      if (elInc) {
-        elInc.innerHTML = (item.includes || []).map((h) => `<li>${h}</li>`).join('');
-      }
-      if (elThumbs) {
-        elThumbs.innerHTML = slides.map((sl, i) => (
-          `<button type="button" class="mdm-thumb${i === activeIdx ? ' is-active' : ''}" data-mdm-idx="${i}" aria-label="Ver foto ${i + 1} de ${item.name}">` +
-          `<img src="${base}${sl}-480w.webp${ver}" alt="${item.name} foto ${i + 1}" width="160" height="90" loading="lazy" />` +
-          `</button>`
-        )).join('');
-        elThumbs.querySelectorAll('.mdm-thumb').forEach((tb) => {
-          tb.addEventListener('click', () => {
-            const idx = parseInt(tb.dataset.mdmIdx || '0', 10);
-            if (elMainImg && slides[idx]) elMainImg.src = `${base}${slides[idx]}.webp${ver}`;
-            elThumbs.querySelectorAll('.mdm-thumb').forEach((x, xi) => x.classList.toggle('is-active', xi === idx));
-          });
-        });
-      }
-
-      if (elModeW) elModeW.hidden = item.mode !== 'hibrido';
-      if (elOrigin) {
-        const synced = document.getElementById('dest-origin-select')?.value;
-        if (synced) elOrigin.value = synced;
-      }
-
-      syncModalWhatsApp();
-      destModal.hidden = false;
-      requestAnimationFrame(() => destModal.classList.add('is-open'));
-      document.body.classList.add('mdm-lock');
-      if (elClose) elClose.focus();
-      trackEvent('dest_popup_open', slug);
-    };
-
-    [elOrigin, elPeople, elModeSel].forEach((el) => el && el.addEventListener('change', syncModalWhatsApp));
-    if (elCustom) elCustom.addEventListener('input', syncModalWhatsApp);
+    [elOrigin, elPeople, elSeason, elMode].forEach((el) => el && el.addEventListener('change', syncDestPageWA));
+    if (elCustom) elCustom.addEventListener('input', syncDestPageWA);
     if (elWaCta) {
-      elWaCta.addEventListener('click', () => {
-        if (activeItem) trackEvent('whatsapp_click', 'dest-popup:' + activeItem.slug);
-      });
+      elWaCta.addEventListener('click', () => trackEvent('whatsapp_click', 'dest-page:' + destSlug));
     }
-    if (elGoto) {
-      elGoto.addEventListener('click', () => {
-        const bfDest = document.getElementById('bf-dest');
-        const bfOrigin = document.getElementById('bf-origin');
-        if (bfDest && activeItem && activeItem.bf_value) bfDest.value = activeItem.bf_value;
-        if (bfOrigin && elOrigin) bfOrigin.value = elOrigin.value;
-        closeDestModal();
-        const target = document.getElementById('cotizar');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-    }
-    if (elClose) elClose.addEventListener('click', closeDestModal);
-    destModal.addEventListener('click', (e) => {
-      if (e.target === destModal) closeDestModal();
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !destModal.hidden) closeDestModal();
-    });
+    syncDestPageWA();
   }
 
   // Smooth GPU Scroll Reveal for Destination Cards (below-the-fold only, zero CLS)
