@@ -17,6 +17,13 @@ class PowerCode_Theme_Builder {
         add_action('wp_ajax_powercode_apply_preset', [$self, 'ajax_apply_preset']);
         add_action('wp_ajax_powercode_export_theme', [$self, 'ajax_export_theme']);
         add_action('wp_ajax_powercode_import_theme', [$self, 'ajax_import_theme']);
+
+        // Ocultar esquema nativo de WordPress ("Por defecto, Fresco, Café, Ectoplasma...")
+        // y reemplazarlo por el Editor de Colores de Tema de POWERCode en profile.php / user-edit.php
+        add_action('admin_init', [$self, 'replace_wp_color_scheme_picker'], 20);
+        add_action('personal_options_update', [$self, 'save_user_theme_colors']);
+        add_action('edit_user_profile_update', [$self, 'save_user_theme_colors']);
+        add_action('admin_head', [$self, 'output_user_theme_css'], 999);
     }
 
     /**
@@ -431,4 +438,206 @@ class PowerCode_Theme_Builder {
         update_option(PowerCode_Settings::OPTION_KEY, $settings);
         wp_send_json_success(['message' => 'Tema importado y aplicado correctamente']);
     }
+
+    /**
+     * Reemplaza el selector nativo de esquemas de color de WordPress
+     * por el Editor de Colores de Tema POWERCode en profile.php / user-edit.php.
+     */
+    public function replace_wp_color_scheme_picker() {
+        remove_action('admin_color_scheme_picker', 'admin_color_scheme_picker');
+        add_action('admin_color_scheme_picker', [$this, 'render_user_theme_color_picker']);
+    }
+
+    /**
+     * Renderiza el Editor de Colores de Tema POWERCode en el perfil del usuario.
+     */
+    public function render_user_theme_color_picker($user_id) {
+        $presets = self::get_presets();
+        $saved_preset = get_user_meta($user_id, '_powercode_user_theme_preset', true);
+        if (!$saved_preset) {
+            $saved_preset = 'brand_default';
+        }
+        $custom = get_user_meta($user_id, '_powercode_user_custom_colors', true);
+        if (!is_array($custom)) {
+            $custom = [];
+        }
+        $settings = PowerCode_Settings::get_settings();
+        $c_primary = !empty($custom['primary_color']) ? $custom['primary_color'] : ($settings['primary_color'] ?? '#007A8C');
+        $c_accent  = !empty($custom['accent_color'])  ? $custom['accent_color']  : ($settings['accent_color'] ?? '#14EFFF');
+        $c_sidebar = !empty($custom['sidebar_bg'])    ? $custom['sidebar_bg']    : ($settings['sidebar_bg'] ?? '#021428');
+
+        wp_nonce_field('powercode_user_theme_save', 'powercode_user_theme_nonce');
+        ?>
+        <style>
+            .pc-user-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 10px; max-width: 780px; margin-bottom: 14px; }
+            .pc-user-theme-opt { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border: 2px solid #cbd5e1; border-radius: 10px; background: #fff; cursor: pointer; transition: border-color .18s, box-shadow .18s; }
+            .pc-user-theme-opt:hover { border-color: #6366f1; }
+            .pc-user-theme-opt input[type="radio"] { margin: 0 6px 0 0; }
+            .pc-user-theme-opt.is-selected { border-color: #007A8C; box-shadow: 0 0 0 3px rgba(0, 122, 140, .16); }
+            .pc-user-theme-name { font-weight: 700; font-size: 13px; color: #0f172a; display: flex; align-items: center; }
+            .pc-user-swatches { display: flex; height: 18px; border-radius: 5px; overflow: hidden; border: 1px solid rgba(15,23,42,.12); }
+            .pc-user-swatches span { flex: 1; display: block; }
+            .pc-user-custom-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 12px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; max-width: 752px; }
+            .pc-user-custom-row label { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: #334155; }
+            .pc-user-custom-row input[type="color"] { width: 34px; height: 28px; padding: 0; border: 1px solid #cbd5e1; border-radius: 6px; cursor: pointer; background: none; }
+        </style>
+        <div class="pc-user-theme-wrap">
+            <p class="description" style="margin:0 0 10px;">Personaliza los colores de tu Panel de Control con la paleta de <strong>POWERCode</strong> (solo aplica a tu sesión).</p>
+            <div class="pc-user-theme-grid">
+                <label class="pc-user-theme-opt <?php echo $saved_preset === 'brand_default' ? 'is-selected' : ''; ?>">
+                    <span class="pc-user-theme-name">
+                        <input type="radio" name="powercode_user_theme_preset" value="brand_default" <?php checked($saved_preset, 'brand_default'); ?> />
+                        Marca por defecto
+                    </span>
+                    <span class="pc-user-swatches">
+                        <span style="background:<?php echo esc_attr($settings['sidebar_bg'] ?? '#021428'); ?>"></span>
+                        <span style="background:<?php echo esc_attr($settings['primary_color'] ?? '#007A8C'); ?>"></span>
+                        <span style="background:<?php echo esc_attr($settings['accent_color'] ?? '#14EFFF'); ?>"></span>
+                    </span>
+                </label>
+                <?php foreach ($presets as $pkey => $pdata) : ?>
+                    <label class="pc-user-theme-opt <?php echo $saved_preset === $pkey ? 'is-selected' : ''; ?>">
+                        <span class="pc-user-theme-name">
+                            <input type="radio" name="powercode_user_theme_preset" value="<?php echo esc_attr($pkey); ?>" <?php checked($saved_preset, $pkey); ?> />
+                            <?php echo esc_html($pdata['name']); ?>
+                        </span>
+                        <span class="pc-user-swatches">
+                            <span style="background:<?php echo esc_attr($pdata['sidebar_bg']); ?>"></span>
+                            <span style="background:<?php echo esc_attr($pdata['primary_color']); ?>"></span>
+                            <span style="background:<?php echo esc_attr($pdata['accent_color']); ?>"></span>
+                            <span style="background:<?php echo esc_attr($pdata['main_bg']); ?>"></span>
+                        </span>
+                    </label>
+                <?php endforeach; ?>
+                <label class="pc-user-theme-opt <?php echo $saved_preset === 'custom' ? 'is-selected' : ''; ?>">
+                    <span class="pc-user-theme-name">
+                        <input type="radio" name="powercode_user_theme_preset" value="custom" <?php checked($saved_preset, 'custom'); ?> />
+                        Colores personalizados
+                    </span>
+                    <span class="pc-user-swatches">
+                        <span style="background:<?php echo esc_attr($c_sidebar); ?>"></span>
+                        <span style="background:<?php echo esc_attr($c_primary); ?>"></span>
+                        <span style="background:<?php echo esc_attr($c_accent); ?>"></span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="pc-user-custom-row">
+                <label>Principal <input type="color" name="powercode_user_primary" value="<?php echo esc_attr($c_primary); ?>" /></label>
+                <label>Acento <input type="color" name="powercode_user_accent" value="<?php echo esc_attr($c_accent); ?>" /></label>
+                <label>Barra lateral <input type="color" name="powercode_user_sidebar" value="<?php echo esc_attr($c_sidebar); ?>" /></label>
+                <span class="description">Si eliges <strong>Colores personalizados</strong>, se aplicarán estos 3 tonos al guardar tu perfil.</span>
+            </div>
+        </div>
+        <script>
+        (function(){
+            var opts = document.querySelectorAll('.pc-user-theme-opt input[type="radio"]');
+            opts.forEach(function(r){
+                r.addEventListener('change', function(){
+                    document.querySelectorAll('.pc-user-theme-opt').forEach(function(l){ l.classList.remove('is-selected'); });
+                    var parent = r.closest('.pc-user-theme-opt');
+                    if (parent) parent.classList.add('is-selected');
+                });
+            });
+        })();
+        </script>
+        <?php
+    }
+
+    /**
+     * Guarda la paleta POWERCode elegida por el usuario en su perfil.
+     */
+    public function save_user_theme_colors($user_id) {
+        if (!current_user_can('edit_user', $user_id)) {
+            return;
+        }
+        if (empty($_POST['powercode_user_theme_nonce']) || !wp_verify_nonce($_POST['powercode_user_theme_nonce'], 'powercode_user_theme_save')) {
+            return;
+        }
+        $preset = isset($_POST['powercode_user_theme_preset']) ? sanitize_key($_POST['powercode_user_theme_preset']) : 'brand_default';
+        $presets = self::get_presets();
+        if ($preset !== 'brand_default' && $preset !== 'custom' && !isset($presets[$preset])) {
+            $preset = 'brand_default';
+        }
+        update_user_meta($user_id, '_powercode_user_theme_preset', $preset);
+
+        $custom = [
+            'primary_color' => sanitize_hex_color($_POST['powercode_user_primary'] ?? '') ?: '#007A8C',
+            'accent_color'  => sanitize_hex_color($_POST['powercode_user_accent'] ?? '')  ?: '#14EFFF',
+            'sidebar_bg'    => sanitize_hex_color($_POST['powercode_user_sidebar'] ?? '') ?: '#021428',
+        ];
+        update_user_meta($user_id, '_powercode_user_custom_colors', $custom);
+    }
+
+    /**
+     * Inyecta las variables CSS del tema POWERCode elegido por el usuario actual.
+     */
+    public function output_user_theme_css() {
+        $user_id = get_current_user_id();
+        if (!$user_id) {
+            return;
+        }
+        $preset = get_user_meta($user_id, '_powercode_user_theme_preset', true);
+        if (!$preset || $preset === 'brand_default') {
+            return;
+        }
+
+        $vars = [];
+        if ($preset === 'custom') {
+            $custom = get_user_meta($user_id, '_powercode_user_custom_colors', true);
+            if (is_array($custom)) {
+                if (!empty($custom['primary_color'])) {
+                    $vars['--pc-color-primary'] = $custom['primary_color'];
+                    $vars['--pc-sidebar-active-bg'] = $custom['primary_color'];
+                    $vars['--pc-link-color'] = $custom['primary_color'];
+                }
+                if (!empty($custom['accent_color'])) {
+                    $vars['--pc-color-accent'] = $custom['accent_color'];
+                    $vars['--pcx-accent'] = $custom['accent_color'];
+                }
+                if (!empty($custom['sidebar_bg'])) {
+                    $vars['--pc-sidebar-bg'] = $custom['sidebar_bg'];
+                    $vars['--pc-topbar-bg'] = $custom['sidebar_bg'];
+                }
+            }
+        } else {
+            $presets = self::get_presets();
+            if (isset($presets[$preset])) {
+                $p = $presets[$preset];
+                $map = [
+                    'primary_color'       => '--pc-color-primary',
+                    'secondary_color'     => '--pc-color-secondary',
+                    'accent_color'        => '--pc-color-accent',
+                    'sidebar_bg'          => '--pc-sidebar-bg',
+                    'sidebar_text'        => '--pc-sidebar-text',
+                    'sidebar_active_bg'   => '--pc-sidebar-active-bg',
+                    'sidebar_active_text' => '--pc-sidebar-active-text',
+                    'topbar_bg'           => '--pc-topbar-bg',
+                    'topbar_text'         => '--pc-topbar-text',
+                    'main_bg'             => '--pc-main-bg',
+                    'card_bg'             => '--pc-card-bg',
+                    'card_border'         => '--pc-card-border',
+                    'link_color'          => '--pc-link-color',
+                ];
+                foreach ($map as $k => $css_var) {
+                    if (!empty($p[$k])) {
+                        $vars[$css_var] = $p[$k];
+                    }
+                }
+                if (!empty($p['accent_color'])) {
+                    $vars['--pcx-accent'] = $p['accent_color'];
+                }
+            }
+        }
+
+        if (empty($vars)) {
+            return;
+        }
+        echo '<style id="powercode-user-theme-vars">:root{';
+        foreach ($vars as $prop => $val) {
+            echo esc_html($prop) . ':' . esc_attr($val) . ' !important;';
+        }
+        echo '}</style>';
+    }
 }
+

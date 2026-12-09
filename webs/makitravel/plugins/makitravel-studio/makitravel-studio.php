@@ -896,3 +896,67 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_dequeue_script( 'uagb-script' );
 	}
 }, 999 );
+
+/**
+ * Integración nativa con POWERCode Admin Panel de Control (Rol Editor + Admin)
+ * Expone Flyers y Popups + Cotizaciones directamente en el Dashboard del cliente.
+ */
+add_filter( 'powercode_panel_quick_links', function ( $links ) {
+	if ( current_user_can( 'edit_pages' ) ) {
+		array_unshift(
+			$links,
+			[
+				'label' => 'Flyers y Popups',
+				'url'   => admin_url( 'edit.php?post_type=maki_flyer' ),
+				'icon'  => 'image',
+			],
+			[
+				'label' => 'Subir Nuevo Flyer',
+				'url'   => admin_url( 'post-new.php?post_type=maki_flyer' ),
+				'icon'  => 'plus',
+			],
+			[
+				'label' => 'Cotizaciones MAKITRAVEL',
+				'url'   => admin_url( 'admin.php?page=makitravel-metrics' ),
+				'icon'  => 'chart',
+			]
+		);
+	}
+	return $links;
+} );
+
+add_filter( 'powercode_panel_hero_actions', function ( $actions ) {
+	if ( current_user_can( 'edit_pages' ) ) {
+		$actions[] = [
+			'label' => 'Subir Nuevo Flyer',
+			'url'   => admin_url( 'post-new.php?post_type=maki_flyer' ),
+			'icon'  => 'image',
+			'class' => 'pcx-btn pcx-btn-soft',
+		];
+	}
+	return $actions;
+} );
+
+add_filter( 'powercode_panel_next_steps', function ( $steps ) {
+	if ( current_user_can( 'edit_pages' ) ) {
+		array_unshift(
+			$steps,
+			[
+				'title' => 'Gestionar Flyers y Promociones',
+				'desc'  => 'Sube nuevos anuncios que aparecen en Inicio y en las 15 páginas de destinos.',
+				'url'   => admin_url( 'edit.php?post_type=maki_flyer' ),
+				'icon'  => 'image',
+				'color' => 'is-gold',
+			],
+			[
+				'title' => 'Ver Cotizaciones y Clics WhatsApp',
+				'desc'  => 'Revisa tus solicitudes con radicado y clics en flyers.',
+				'url'   => admin_url( 'admin.php?page=makitravel-metrics' ),
+				'icon'  => 'chart',
+				'color' => 'is-sky',
+			]
+		);
+	}
+	return $steps;
+} );
+

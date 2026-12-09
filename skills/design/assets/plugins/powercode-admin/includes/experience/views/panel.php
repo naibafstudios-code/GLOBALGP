@@ -107,6 +107,33 @@ $delta_badge = function ($delta) {
 
             <div class="pcx-quick">
                 <p class="pcx-nav-title">Accesos rápidos</p>
+                <?php
+                // Auto-descubrimiento de Custom Post Types accesibles para el rol actual (ej: Flyers, Catálogos, etc.)
+                $pcx_extra_links = apply_filters('powercode_panel_quick_links', []);
+                $pcx_existing_urls = array_map(function ($it) { return isset($it['url']) ? $it['url'] : ''; }, $pcx_extra_links);
+                $pcx_cpts = get_post_types(['_builtin' => false, 'show_ui' => true], 'objects');
+                foreach ($pcx_cpts as $pcx_pt) {
+                    $cap_check = isset($pcx_pt->cap->edit_posts) ? $pcx_pt->cap->edit_posts : 'edit_posts';
+                    if (!current_user_can($cap_check)) {
+                        continue;
+                    }
+                    $pt_url = admin_url('edit.php?post_type=' . $pcx_pt->name);
+                    if (!in_array($pt_url, $pcx_existing_urls, true)) {
+                        $pcx_extra_links[] = [
+                            'label' => $pcx_pt->labels->menu_name ?: $pcx_pt->label,
+                            'url'   => $pt_url,
+                            'icon'  => 'spark',
+                        ];
+                    }
+                }
+                foreach ($pcx_extra_links as $pcx_link) :
+                    if (empty($pcx_link['label']) || empty($pcx_link['url'])) continue;
+                    $pcx_ico = !empty($pcx_link['icon']) ? $pcx_link['icon'] : 'spark';
+                ?>
+                    <a class="pcx-nav-item" href="<?php echo esc_url($pcx_link['url']); ?>">
+                        <?php echo PowerCode_Experience::icon($pcx_ico); ?><span><?php echo esc_html($pcx_link['label']); ?></span>
+                    </a>
+                <?php endforeach; ?>
                 <a class="pcx-nav-item" href="<?php echo esc_url(admin_url('post-new.php')); ?>">
                     <?php echo PowerCode_Experience::icon('plus'); ?><span>Nuevo artículo</span>
                 </a>
@@ -177,6 +204,15 @@ $delta_badge = function ($delta) {
                         <a class="pcx-btn pcx-btn-accent" href="<?php echo esc_url(admin_url('post-new.php')); ?>">
                             <?php echo PowerCode_Experience::icon('plus', 18); ?> Escribir un artículo
                         </a>
+                        <?php foreach (apply_filters('powercode_panel_hero_actions', []) as $pcx_ha) :
+                            if (empty($pcx_ha['label']) || empty($pcx_ha['url'])) continue;
+                            $ha_cls = !empty($pcx_ha['class']) ? $pcx_ha['class'] : 'pcx-btn pcx-btn-soft';
+                            $ha_ico = !empty($pcx_ha['icon']) ? $pcx_ha['icon'] : 'spark';
+                        ?>
+                            <a class="<?php echo esc_attr($ha_cls); ?>" href="<?php echo esc_url($pcx_ha['url']); ?>">
+                                <?php echo PowerCode_Experience::icon($ha_ico, 18); ?> <?php echo esc_html($pcx_ha['label']); ?>
+                            </a>
+                        <?php endforeach; ?>
                     </div>
                 </div>
                 <div class="pcx-hero-pifa">
@@ -366,6 +402,20 @@ $delta_badge = function ($delta) {
                             <p>Hecho en menos de 10 minutos</p>
                         </div>
                     </header>
+                    <?php foreach (apply_filters('powercode_panel_next_steps', []) as $pcx_ns) :
+                        if (empty($pcx_ns['title']) || empty($pcx_ns['url'])) continue;
+                        $ns_ico   = !empty($pcx_ns['icon']) ? $pcx_ns['icon'] : 'spark';
+                        $ns_color = !empty($pcx_ns['color']) ? $pcx_ns['color'] : 'is-gold';
+                    ?>
+                        <a class="pcx-next" href="<?php echo esc_url($pcx_ns['url']); ?>">
+                            <span class="pcx-next-ico <?php echo esc_attr($ns_color); ?>"><?php echo PowerCode_Experience::icon($ns_ico, 22); ?></span>
+                            <span>
+                                <strong><?php echo esc_html($pcx_ns['title']); ?></strong>
+                                <?php if (!empty($pcx_ns['desc'])) : ?><small><?php echo esc_html($pcx_ns['desc']); ?></small><?php endif; ?>
+                            </span>
+                            <?php echo PowerCode_Experience::icon('chevron', 18); ?>
+                        </a>
+                    <?php endforeach; ?>
                     <a class="pcx-next" href="<?php echo esc_url($panel_url . '#guia'); ?>">
                         <span class="pcx-next-ico is-green"><?php echo PowerCode_Experience::icon('compass', 22); ?></span>
                         <span>

@@ -142,6 +142,16 @@ Consulta siempre [`references/08-rendimiento-accesibilidad-100-pagespeed.md`](re
   - Enlaces repetidos (*"Leer guía completa"*) deben incluir `<span class="screen-reader-text">: Título</span>`.
   - Incluir `/llms.txt` válido en Markdown con H1.
 
+### 17. FUNCIONALIDADES EXTRA DEL CLIENTE → ROL EDITOR + PANEL DE CONTROL POWERCODE + EDITOR DE COLORES EN PERFIL (OBLIGATORIO EN TODAS LAS WEBS)
+Dado que entregamos a nuestros clientes el acceso con rol **`editor`** sobre el **Panel de Control visual de POWERCode Admin**, **toda funcionalidad extra que solicite el cliente** (Flyers y Popups, Promociones, Catálogos, Cotizaciones/Métricas, Reservas, Propiedades, Menús, Testimonios, etc.) debe cumplir obligatoriamente 4 requisitos:
+1. **Permisos completos para el rol `editor`:** Registrar CPTs con `'capability_type' => 'page'` (o `'post'`) + `'map_meta_cap' => true` y páginas de menú con capacidad `'edit_pages'` o `'edit_posts'` (NUNCA restringir módulos de negocio del cliente a `'manage_options'`).
+2. **Integración directa en el Panel de Control de POWERCode (`admin.php?page=pc-panel`):** Exponer la funcionalidad mediante los hooks nativos de `powercode-admin`:
+   - `powercode_panel_quick_links` (aparece en la barra lateral *Accesos rápidos* del panel; además `panel.php` auto-descubre CPTs accesibles para el rol actual).
+   - `powercode_panel_hero_actions` (botón principal junto a *Escribir un artículo* en el Hero del panel).
+   - `powercode_panel_next_steps` (tarjetas de acción rápida en *Tu siguiente paso*).
+3. **Protección Role Guard sin falsos bloqueos:** Garantizar que `PowerCode_Permission_Guard` permita al `editor` abrir el módulo con `HTTP 200`, mientras mantiene bloqueados (HTTP 403) los ajustes técnicos (`plugins`, `themes`, `users`, `tools`, `options`, `powercode-settings`).
+4. **Perfil White-Label con Editor de Colores POWERCode:** Ocultar siempre el selector nativo de esquemas de color de WordPress (*Por defecto, Fresco, Luminoso, Azul, Café, Ectoplasma, Medianoche, Océano, Amanecer*) en `profile.php` / `user-edit.php` y reemplazarlo por el **Editor de Colores de Tema de POWERCode** (`PowerCode_Theme_Builder`, presets corporativos + 3 colores personalizados por sesión de usuario).
+
 ---
 
 ## FLUJO DE TRABAJO PASO A PASO (OPTIMIZADO Y RÁPIDO)
