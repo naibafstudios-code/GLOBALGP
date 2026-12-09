@@ -2520,4 +2520,186 @@ body.admin-bar .site-header { top: 32px; }
   .dest-origin-bar { max-width: 100%; }
 }
 
+/* ============================================================
+   MODERN HIGH-CONVERSION TRIGGERS (TEMU COLOR PSYCHOLOGY)
+   ============================================================ */
+.dslider-deal-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+.deal-tag-red {
+  display: inline-flex;
+  align-items: center;
+  background: #D91E2A;
+  color: #FFFFFF;
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+.deal-off-orange {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #FF8A1E;
+  letter-spacing: -0.01em;
+}
+.deal-spots-solid {
+  display: inline-flex;
+  align-items: center;
+  background: #FB7701;
+  color: #FFFFFF;
+  font-size: 0.69rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: 4px;
+  line-height: 1.2;
+}
+.dslider-proof-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+}
+.deal-rank-txt {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #FF9F43;
+}
+.deal-rating-txt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.84);
+}
+.btn-deal-cta {
+  background: linear-gradient(135deg, #FB7701 0%, #FF5500 100%);
+  color: #FFFFFF;
+  border: none;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(251, 119, 1, 0.35);
+}
+.btn-deal-cta:hover {
+  background: linear-gradient(135deg, #FF8A1E 0%, #FB7701 100%);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Individual Destination Page: Dual Bar (Red + Emerald Green) */
+.deal-dual-bar {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  border-radius: 7px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+.deal-dual-red {
+  background: #D91E2A;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+}
+.deal-dual-green {
+  background: #0D7A3F;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Hero Ranking + Stars + Urgency Row */
+.deal-hero-proof {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+.deal-rank-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(90deg, #FEF3C7 0%, #FDE68A 100%);
+  color: #92400E;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  padding: 5px 11px;
+  border-radius: 5px;
+}
+.deal-hero-stars {
+  font-size: 0.88rem;
+  color: #FBBF24;
+  font-weight: 700;
+}
+.deal-hero-stars strong { color: #FFFFFF; }
+.deal-off-outline {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #FB7701;
+  color: #FFAD5C;
+  background: rgba(251, 119, 1, 0.14);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 5px;
+}
+
+/* Mega Oferta Orange Countdown Bar inside Quote Card */
+.deal-countdown-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  background: linear-gradient(90deg, #FB7701 0%, #FF5500 100%);
+  color: #FFFFFF;
+  border-radius: 10px;
+  padding: 11px 16px;
+  margin: -6px -6px 18px;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(251, 119, 1, 0.25);
+}
+.deal-cd-title { font-style: italic; font-weight: 800; font-size: 0.98rem; }
+.deal-cd-sep { opacity: 0.55; }
+.deal-cd-timer { font-weight: 700; }
+.deal-cd-timer strong {
+  background: rgba(0, 0, 0, 0.22);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.deal-cd-spots {
+  margin-left: auto;
+  background: #FFFFFF;
+  color: #C2410C;
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 5px;
+}
+@media (max-width: 680px) {
+  .deal-cd-spots { margin-left: 0; }
+  .deal-dual-bar { width: 100%; }
+  .deal-dual-red, .deal-dual-green { width: 100%; }
+}
+
+
 

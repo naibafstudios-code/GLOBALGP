@@ -351,6 +351,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
         <div class="dest-catalog-grid" id="dest-catalog-grid">
           <?php foreach ( $dest_catalog as $d ) :
             $dest_url   = home_url( '/destino/' . $d['slug'] . '/' );
+            $sp         = function_exists( 'maki_get_dest_social_proof' ) ? maki_get_dest_social_proof( $d['slug'] ) : [ 'ribbon' => 'Oferta de temporada', 'rank' => 'DESTINO RECOMENDADO', 'sold' => '150+ viajeros', 'rating' => '4.9' ];
             $mode_icons = ( 'aereo' === $d['mode'] )
               ? $ico_plane
               : ( ( 'hibrido' === $d['mode'] ) ? ( $ico_plane . '<span class="mode-plus">+</span>' . $ico_car ) : $ico_car );
@@ -400,17 +401,21 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
               </div>
 
               <div class="dslider-body">
-                <span class="dslider-region"><?php echo esc_html( $d['region'] ); ?></span>
+                <div class="dslider-deal-row">
+                  <span class="deal-tag-red"><?php echo esc_html( $sp['ribbon'] ); ?></span>
+                  <span class="deal-off-orange">-35% OFF</span>
+                  <span class="deal-spots-solid">SOLO <?php echo intval( $d['spots'] ); ?> CUPOS</span>
+                </div>
                 <h3><a href="<?php echo esc_url( $dest_url ); ?>" class="dslider-title-link"><?php echo esc_html( $d['name'] ); ?></a></h3>
                 <p><?php echo esc_html( $d['desc'] ); ?></p>
-                <div class="dslider-scarcity">
-                  <span class="dslider-scarcity-dot" aria-hidden="true"></span>
-                  <span>Quedan solo <strong><?php echo intval( $d['spots'] ); ?> cupos</strong> con 35% OFF esta semana</span>
+                <div class="dslider-proof-row">
+                  <span class="deal-rank-txt"><?php echo esc_html( $sp['rank'] ); ?></span>
+                  <span class="deal-rating-txt">★★★★★ <?php echo esc_html( $sp['rating'] ); ?> · <?php echo esc_html( $sp['sold'] ); ?></span>
                 </div>
                 <div class="dslider-foot">
                   <a href="<?php echo esc_url( $dest_url ); ?>" class="dslider-meta dslider-more-link">Ver página completa →</a>
-                  <button type="button" class="btn btn-cyan btn-sm" data-wa-dest="<?php echo esc_attr( $d['name'] . ' (' . $d['badge'] . ')' ); ?>">
-                    Cotizar
+                  <button type="button" class="btn btn-deal-cta btn-sm" data-wa-dest="<?php echo esc_attr( $d['name'] . ' (' . $d['badge'] . ')' ); ?>">
+                    Cotizar -35%
                   </button>
                 </div>
               </div>

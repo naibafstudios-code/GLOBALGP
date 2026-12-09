@@ -733,6 +733,24 @@
     syncDestPageWA();
   }
 
+  // Live Daily Mega Oferta Countdown Timer (zero bloat)
+  const cdEls = document.querySelectorAll('[data-maki-countdown]');
+  if (cdEls.length) {
+    const tickCd = () => {
+      const now = new Date();
+      const end = new Date(now);
+      end.setHours(23, 59, 59, 999);
+      const diff = Math.max(0, Math.floor((end - now) / 1000));
+      const h = String(Math.floor(diff / 3600)).padStart(2, '0');
+      const m = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+      const s = String(diff % 60).padStart(2, '0');
+      const txt = `${h}:${m}:${s}`;
+      cdEls.forEach((el) => { el.textContent = txt; });
+    };
+    tickCd();
+    setInterval(tickCd, 1000);
+  }
+
   // Smooth GPU Scroll Reveal for Destination Cards (below-the-fold only, zero CLS)
   if ('IntersectionObserver' in window && destCards.length) {
     document.documentElement.classList.add('js-reveal-ready');

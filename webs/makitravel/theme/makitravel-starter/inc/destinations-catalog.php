@@ -695,3 +695,31 @@ function maki_get_destination_by_slug( $slug ) {
 	}
 	return null;
 }
+
+/**
+ * Gatillos psicológicos y prueba social por destino (estilo alta conversión).
+ *
+ * @param string $slug Slug del destino.
+ * @return array<string, string>
+ */
+function maki_get_dest_social_proof( $slug ) {
+	$map = [
+		'puntacana'   => [ 'ribbon' => 'Oferta de temporada', 'rank' => '#1 DESTINO MÁS ELEGIDO',     'sold' => '340+ viajeros', 'rating' => '4.9' ],
+		'sanandres'   => [ 'ribbon' => 'Más reservado',       'rank' => '#2 FAVORITO EN COLOMBIA',    'sold' => '410+ viajeros', 'rating' => '4.9' ],
+		'santamarta'  => [ 'ribbon' => 'Oferta de temporada', 'rank' => 'MÁS RECOMPRADO EN CARIBE',   'sold' => '290+ viajeros', 'rating' => '4.9' ],
+		'cartagena'   => [ 'ribbon' => 'Escapada top',        'rank' => '#1 ESCAPADA ROMÁNTICA',      'sold' => '260+ viajeros', 'rating' => '4.9' ],
+		'tolu'        => [ 'ribbon' => 'Ideal familias',      'rank' => 'FAVORITO CON NIÑOS',         'sold' => '195+ viajeros', 'rating' => '4.9' ],
+		'cancun'      => [ 'ribbon' => 'Mega oferta',         'rank' => 'TOP INTERNACIONAL 2026',     'sold' => '230+ viajeros', 'rating' => '4.9' ],
+		'guajira'     => [ 'ribbon' => 'Cupo limitado 4x4',   'rank' => 'EXPERIENCIA MEJOR VALORADA', 'sold' => '145+ viajeros', 'rating' => '5.0' ],
+		'curazao'     => [ 'ribbon' => 'Sin visa',            'rank' => 'TENDENCIA SIN VISA',         'sold' => '180+ viajeros', 'rating' => '4.9' ],
+		'panama'      => [ 'ribbon' => 'Ciudad + Playa',      'rank' => 'MEJOR CALIDAD-PRECIO',       'sold' => '210+ viajeros', 'rating' => '4.8' ],
+		'brasil'      => [ 'ribbon' => 'Oferta de temporada', 'rank' => 'TOP SUDAMÉRICA SIN VISA',    'sold' => '165+ viajeros', 'rating' => '4.9' ],
+		'ejecafetero' => [ 'ribbon' => 'Aéreo o Terrestre',   'rank' => '#1 EN PUENTES Y FAMILIAS',   'sold' => '380+ viajeros', 'rating' => '5.0' ],
+		'santander'   => [ 'ribbon' => 'Aventura + Cultura',  'rank' => 'MÁS RECOMENDADO EN PAREJA',  'sold' => '175+ viajeros', 'rating' => '4.9' ],
+		'doradal'     => [ 'ribbon' => 'Plan familiar',       'rank' => '#1 PARA VIAJAR CON NIÑOS',   'sold' => '240+ viajeros', 'rating' => '4.9' ],
+		'quindiocali' => [ 'ribbon' => 'Ruta combinada',      'rank' => '2 DESTINOS EN 1 VIAJE',      'sold' => '130+ viajeros', 'rating' => '4.9' ],
+		'laslajas'    => [ 'ribbon' => 'A tu ritmo',          'rank' => 'FAVORITO ADULTOS MAYORES',   'sold' => '120+ viajeros', 'rating' => '5.0' ],
+	];
+	return $map[ $slug ] ?? [ 'ribbon' => 'Oferta de temporada', 'rank' => 'DESTINO RECOMENDADO', 'sold' => '150+ viajeros', 'rating' => '4.9' ];
+}
+

@@ -21,6 +21,7 @@ if ( empty( $dest ) || ! is_array( $dest ) ) {
 
 $img_uri        = MAKI_THEME_URI . '/assets/img';
 $origin_cities  = maki_get_origin_cities();
+$sp             = function_exists( 'maki_get_dest_social_proof' ) ? maki_get_dest_social_proof( $dest['slug'] ) : [ 'ribbon' => 'Oferta de temporada', 'rank' => 'DESTINO RECOMENDADO', 'sold' => '180+ viajeros', 'rating' => '4.9' ];
 $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_section_flyers() : [];
 $all_dests      = maki_get_destinations_catalog();
 $related_dests  = [];
@@ -41,7 +42,7 @@ $wa_base_msg = sprintf(
 get_header();
 ?>
 <main id="contenido-principal" class="destp-main">
-  <!-- HERO COMPACTO DE DESTINO CON MIGAS DE PAN Y ESCASES -->
+  <!-- HERO COMPACTO DE DESTINO CON MIGAS DE PAN Y GATILLOS DE ALTA CONVERSIÓN -->
   <section class="destp-hero">
     <div class="container">
       <nav class="destp-crumbs" aria-label="Ruta de navegación">
@@ -52,14 +53,23 @@ get_header();
         <span aria-current="page"><?php echo esc_html( $dest['name'] ); ?></span>
       </nav>
 
-      <div class="destp-scarcity-banner">
-        <span class="destp-pulse" aria-hidden="true"></span>
-        <span><?php echo esc_html( $dest['scarcity'] ); ?></span>
+      <!-- Barra Dual estilo Temu: Rojo Oferta + Verde Garantía -->
+      <div class="deal-dual-bar">
+        <span class="deal-dual-red"><?php echo esc_html( $sp['ribbon'] ); ?></span>
+        <span class="deal-dual-green">✓ Cuotas 0% interés ni manejo &nbsp;|&nbsp; ✓ Asistencia médica incluida &nbsp;|&nbsp; ✓ Sin tarjeta obligatoria</span>
       </div>
 
       <span class="destp-kicker"><?php echo esc_html( $dest['region'] . ' · ' . $dest['badge'] ); ?></span>
       <h1 class="destp-h1"><?php echo esc_html( $dest['headline'] ); ?></h1>
       <p class="destp-lead"><?php echo esc_html( $dest['story'] ); ?></p>
+
+      <!-- Fila de Ranking + Estrellas + Urgencia Naranja -->
+      <div class="deal-hero-proof">
+        <span class="deal-rank-ribbon">🏆 <?php echo esc_html( $sp['rank'] ); ?></span>
+        <span class="deal-hero-stars">★★★★★ <strong><?php echo esc_html( $sp['rating'] ); ?></strong> (<?php echo esc_html( $sp['sold'] ); ?>)</span>
+        <span class="deal-off-outline">35% DE DESCUENTO últimos días</span>
+        <span class="deal-spots-solid">SOLO QUEDAN <?php echo intval( $dest['spots'] ); ?> CUPOS</span>
+      </div>
 
       <div class="destp-facts">
         <div class="destp-fact">
@@ -122,7 +132,7 @@ get_header();
             </div>
           </div>
 
-          <!-- COTIZADOR PERSONALIZADO CON CIUDAD MÁS CERCANA -->
+          <!-- COTIZADOR PERSONALIZADO CON MEGA OFERTA COUNTDOWN Y CIUDAD MÁS CERCANA -->
           <section class="destp-quote-card" id="cotizar-destino"
             data-destp-quote
             data-dest-name="<?php echo esc_attr( $dest['name'] ); ?>"
@@ -131,15 +141,19 @@ get_header();
             data-dest-mode="<?php echo esc_attr( $dest['mode'] ); ?>"
             data-dest-spots="<?php echo intval( $dest['spots'] ); ?>"
           >
+            <!-- Barra Naranja Mega Oferta + Contador en Vivo -->
+            <div class="deal-countdown-bar">
+              <span class="deal-cd-title">Mega oferta <strong>-35% OFF</strong></span>
+              <span class="deal-cd-sep" aria-hidden="true">|</span>
+              <span class="deal-cd-timer">Tarifa preferencial termina en <strong data-maki-countdown>02:14:59</strong></span>
+              <span class="deal-cd-spots">Solo <?php echo intval( $dest['spots'] ); ?> cupos</span>
+            </div>
+
             <div class="destp-quote-top">
               <div>
-                <span class="destp-quote-kicker">Cotización Gratuita y Personalizada</span>
+                <span class="destp-quote-kicker">Cotización Gratuita · Atención Directa de María Cristina</span>
                 <h2>Cotiza tu viaje a <?php echo esc_html( $dest['name'] ); ?> desde tu ciudad</h2>
                 <p>Indícanos en qué ciudad estás para calcularte tiquetes, traslados, hotel verificado y tu <strong>35% OFF a cuotas sin intereses ni cuotas de manejo</strong>.</p>
-              </div>
-              <div class="destp-spots-box">
-                <strong>Solo <?php echo intval( $dest['spots'] ); ?> cupos</strong>
-                <span>con 35% OFF esta semana</span>
               </div>
             </div>
 
