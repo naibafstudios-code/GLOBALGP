@@ -380,7 +380,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
                     </div>
                   <?php endforeach; ?>
                   <span class="dslider-tap-hint" aria-hidden="true">
-                    Ver destino y cupos →
+                    Ver plan y reservar →
                   </span>
                 </div>
 
@@ -404,7 +404,7 @@ $section_flyers = function_exists( 'maki_get_section_flyers' ) ? maki_get_sectio
                 <div class="dslider-deal-row">
                   <span class="deal-tag-red"><?php echo esc_html( $sp['ribbon'] ); ?></span>
                   <span class="deal-off-orange">-35% OFF</span>
-                  <span class="deal-spots-solid">SOLO <?php echo intval( $d['spots'] ); ?> CUPOS</span>
+                  <span class="deal-spots-solid">ÚLTIMAS <?php echo intval( $d['spots'] ); ?> RESERVAS</span>
                 </div>
                 <h3><a href="<?php echo esc_url( $dest_url ); ?>" class="dslider-title-link"><?php echo esc_html( $d['name'] ); ?></a></h3>
                 <p><?php echo esc_html( $d['desc'] ); ?></p>

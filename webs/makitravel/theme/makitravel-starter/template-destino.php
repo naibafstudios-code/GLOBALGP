@@ -33,7 +33,7 @@ foreach ( $all_dests as $cand ) {
 $related_dests = array_slice( $related_dests, 0, 3 );
 
 $wa_base_msg = sprintf(
-	'Hola María Cristina (MAKITRAVEL), estoy en *Bogotá D.C.* y quiero viajar a *%s* (%s, 2 personas). Vi que quedan solo *%d cupos con 35%% OFF* a cuotas sin intereses ni manejo; me gustaría saber costos, fechas disponibles y presupuesto completo.',
+	'Hola María Cristina (MAKITRAVEL), estoy en *Bogotá D.C.* y quiero viajar a *%s* (%s, 2 personas). Vi que quedan las *últimas %d reservas con 35%% OFF* a cuotas sin intereses ni manejo; me gustaría saber costos, fechas disponibles y presupuesto completo.',
 	$dest['name'],
 	$dest['badge'],
 	intval( $dest['spots'] )
@@ -67,8 +67,8 @@ get_header();
       <div class="deal-hero-proof">
         <span class="deal-rank-ribbon">🏆 <?php echo esc_html( $sp['rank'] ); ?></span>
         <span class="deal-hero-stars">★★★★★ <strong><?php echo esc_html( $sp['rating'] ); ?></strong> (<?php echo esc_html( $sp['sold'] ); ?>)</span>
-        <span class="deal-off-outline">35% DE DESCUENTO últimos días</span>
-        <span class="deal-spots-solid">SOLO QUEDAN <?php echo intval( $dest['spots'] ); ?> CUPOS</span>
+        <span class="deal-off-outline">35% OFF parejas, familias o grupos</span>
+        <span class="deal-spots-solid">ÚLTIMAS <?php echo intval( $dest['spots'] ); ?> RESERVAS</span>
       </div>
 
       <div class="destp-facts">
@@ -132,8 +132,8 @@ get_header();
             </div>
           </div>
 
-          <!-- COTIZADOR PERSONALIZADO CON MEGA OFERTA COUNTDOWN Y CIUDAD MÁS CERCANA -->
-          <section class="destp-quote-card" id="cotizar-destino"
+          <!-- CONSOLA PROFESIONAL DE COTIZACIÓN (SIMÉTRICA CON FROSTED BLUR) -->
+          <section class="destp-quote-card destp-console" id="cotizar-destino"
             data-destp-quote
             data-dest-name="<?php echo esc_attr( $dest['name'] ); ?>"
             data-dest-slug="<?php echo esc_attr( $dest['slug'] ); ?>"
@@ -141,75 +141,96 @@ get_header();
             data-dest-mode="<?php echo esc_attr( $dest['mode'] ); ?>"
             data-dest-spots="<?php echo intval( $dest['spots'] ); ?>"
           >
-            <!-- Barra Naranja Mega Oferta + Contador en Vivo -->
+            <!-- Barra Superior: Mega Oferta + Contador en Vivo -->
             <div class="deal-countdown-bar">
               <span class="deal-cd-title">Mega oferta <strong>-35% OFF</strong></span>
               <span class="deal-cd-sep" aria-hidden="true">|</span>
               <span class="deal-cd-timer">Tarifa preferencial termina en <strong data-maki-countdown>02:14:59</strong></span>
-              <span class="deal-cd-spots">Solo <?php echo intval( $dest['spots'] ); ?> cupos</span>
+              <span class="deal-cd-spots">Últimas <?php echo intval( $dest['spots'] ); ?> reservas (familias y grupos)</span>
             </div>
 
-            <div class="destp-quote-top">
+            <!-- Cabecera Limpia + Selector Modalidad (Híbrido) -->
+            <div class="destp-console-head">
               <div>
                 <span class="destp-quote-kicker">Cotización Gratuita · Atención Directa de María Cristina</span>
-                <h2>Cotiza tu viaje a <?php echo esc_html( $dest['name'] ); ?> desde tu ciudad</h2>
-                <p>Indícanos en qué ciudad estás para calcularte tiquetes, traslados, hotel verificado y tu <strong>35% OFF a cuotas sin intereses ni cuotas de manejo</strong>.</p>
+                <h2>Cotiza tu viaje a <?php echo esc_html( $dest['name'] ); ?></h2>
               </div>
-            </div>
-
-            <div class="destp-form-grid">
-              <div class="destp-field">
-                <label for="dp-origin">¿En qué ciudad estás? (ciudad más cercana)</label>
-                <select id="dp-origin" data-origin-sync>
-                  <?php foreach ( $origin_cities as $city ) : ?>
-                    <option value="<?php echo esc_attr( $city ); ?>"><?php echo esc_html( $city ); ?></option>
-                  <?php endforeach; ?>
-                </select>
-              </div>
-
-              <div class="destp-field">
-                <label for="dp-people">¿Cuántas personas viajan?</label>
-                <select id="dp-people">
-                  <option value="1 persona">1 persona</option>
-                  <option value="2 personas (Pareja)" selected>2 personas (Pareja)</option>
-                  <option value="3 a 5 personas (Familia)">3 a 5 personas (Familia)</option>
-                  <option value="Grupo (6+ personas)">Grupo (6+ personas)</option>
-                </select>
-              </div>
-
-              <div class="destp-field">
-                <label for="dp-season">¿Cuándo te gustaría viajar?</label>
-                <select id="dp-season">
-                  <option value="Próximo mes">Próximo mes</option>
-                  <option value="En 2 a 3 meses" selected>En 2 a 3 meses (Ideal 35% OFF)</option>
-                  <option value="Vacaciones de mitad de año">Vacaciones de mitad de año</option>
-                  <option value="Fin de año / Diciembre">Fin de año / Diciembre</option>
-                  <option value="Fechas flexibles">Fechas flexibles (busco mejor precio)</option>
-                </select>
-              </div>
-
               <?php if ( 'hibrido' === $dest['mode'] ) : ?>
-                <div class="destp-field">
-                  <label for="dp-mode">¿Cómo prefieres viajar? (Híbrido)</label>
-                  <select id="dp-mode">
-                    <option value="En Avión (Aéreo)">En Avión (Aéreo)</option>
-                    <option value="Por Carretera (Terrestre)">Por Carretera (Terrestre)</option>
-                    <option value="Aéreo o Terrestre (comparar ambos)">Comparar Aéreo y Terrestre</option>
+                <div class="destp-mode-switch">
+                  <label for="dp-mode" class="screen-reader-text">Modalidad de viaje</label>
+                  <select id="dp-mode" aria-label="Elegir modalidad Aéreo o Terrestre">
+                    <option value="En Avión (Aéreo)">✈ En Avión (Aéreo)</option>
+                    <option value="Por Carretera (Terrestre)">🚌 Por Carretera (Terrestre)</option>
+                    <option value="Aéreo o Terrestre (comparar ambos)">✈ + 🚌 Comparar ambos</option>
                   </select>
                 </div>
               <?php endif; ?>
             </div>
 
-            <div class="destp-field" id="dp-origin-custom-wrap" hidden style="margin-top:10px;">
+            <!-- Panel Simétrico de 3 Bloques Iguales (Origen -> Destino | Temporada | Viajeros) -->
+            <div class="destp-console-grid">
+              <!-- Bloque 1: Origen -> Destino emparejado -->
+              <div class="destp-cell destp-cell--route">
+                <div class="destp-route-half">
+                  <label for="dp-origin">Origen (tu ciudad)</label>
+                  <div class="destp-input-wrap">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+                    <select id="dp-origin" data-origin-sync>
+                      <?php foreach ( $origin_cities as $city ) : ?>
+                        <option value="<?php echo esc_attr( $city ); ?>"><?php echo esc_html( $city ); ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                  </div>
+                </div>
+                <span class="destp-route-icon" aria-hidden="true">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5A1.5 1.5 0 0 0 11.5 2 1.5 1.5 0 0 0 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+                </span>
+                <div class="destp-route-half destp-route-dest">
+                  <span class="destp-cell-lbl">Destino</span>
+                  <strong class="destp-dest-locked"><?php echo esc_html( $dest['name'] ); ?></strong>
+                </div>
+              </div>
+
+              <!-- Bloque 2: Temporada -->
+              <div class="destp-cell">
+                <label for="dp-season">Temporada de viaje</label>
+                <div class="destp-input-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                  <select id="dp-season">
+                    <option value="Próximo mes">Próximo mes</option>
+                    <option value="En 2 a 3 meses" selected>En 2 a 3 meses (-35%)</option>
+                    <option value="Vacaciones de mitad de año">Mitad de año</option>
+                    <option value="Fin de año / Diciembre">Fin de año / Dic</option>
+                    <option value="Fechas flexibles">Fechas flexibles</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Bloque 3: Viajeros -->
+              <div class="destp-cell">
+                <label for="dp-people">Viajeros</label>
+                <div class="destp-input-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  <select id="dp-people">
+                    <option value="1 persona">1 persona</option>
+                    <option value="2 personas (Pareja)" selected>2 personas (Pareja)</option>
+                    <option value="3 a 5 personas (Familia)">3 a 5 (Familia)</option>
+                    <option value="Grupo (6+ personas)">Grupo (6+)</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="destp-field destp-custom-city" id="dp-origin-custom-wrap" hidden>
               <label for="dp-origin-custom">Escribe tu ciudad o municipio más cercano</label>
               <input type="text" id="dp-origin-custom" placeholder="Ej: Facatativá, Sogamoso, Palmira, Chía..." />
             </div>
 
-            <div class="destp-wa-preview" id="dp-wa-preview">
-              “Estoy en Bogotá D.C. y quiero viajar a <?php echo esc_html( $dest['name'] ); ?> (2 personas) — me gustaría saber costos, fechas disponibles y presupuesto completo con el 35% OFF.”
-            </div>
-
-            <div class="destp-quote-actions">
+            <!-- Barra Inferior de Garantías + CTA Principal -->
+            <div class="destp-console-footer">
+              <div class="destp-wa-preview" id="dp-wa-preview">
+                “Estoy en Bogotá D.C. y quiero viajar a <?php echo esc_html( $dest['name'] ); ?> (2 personas) — me gustaría saber costos, disponibilidad con 35% OFF y presupuesto.”
+              </div>
               <a
                 id="dp-wa-cta"
                 href="https://wa.me/573114941373?text=<?php echo rawurlencode( $wa_base_msg ); ?>"
@@ -217,9 +238,14 @@ get_header();
                 rel="noopener noreferrer"
                 class="btn btn-wa btn-lg destp-wa-big"
               >
-                Asegurar mi Cupo 35% OFF por WhatsApp
+                Asegurar mi Reserva 35% OFF por WhatsApp
               </a>
-              <span class="destp-wa-sub">✓ Consulta 100% Gratuita · ✓ Sin tarjeta de crédito obligatoria · ✓ Respuesta directa de María Cristina</span>
+              <div class="destp-micro-perks">
+                <span>✓ Tiquetes y hotel verificado</span>
+                <span>✓ Maleta 10 kg</span>
+                <span>✓ Asistencia médica</span>
+                <span>✓ Cuotas 0% sin tarjeta</span>
+              </div>
             </div>
           </section>
 

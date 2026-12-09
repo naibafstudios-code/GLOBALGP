@@ -67,9 +67,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	// Enqueue deferred theme JS
 	wp_enqueue_script(
 		'maki-main-js',
-		MAKI_THEME_URI . '/assets/js/main.v131.min.js',
+		MAKI_THEME_URI . '/assets/js/main.v132.min.js',
 		[],
-		'1.3.1',
+		'1.3.2',
 		[ 'in_footer' => true, 'strategy' => 'defer' ]
 	);
 
